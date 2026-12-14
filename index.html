@@ -96,7 +96,7 @@
       transform: translateY(-4px);
     }
     .hand-card.selected {
-      transform: translateY(-7px) scale(1.03);
+      transform: translateY(-6px) scale(1.02);
       box-shadow: 0 0 0 3px #f3e5ab, 0 12px 24px rgba(212, 175, 55, 0.55);
       z-index: 10;
     }
@@ -188,7 +188,7 @@
       <div class="absolute -left-20 top-1/4 w-64 h-64 rounded-full bg-rose-600/10 blur-3xl"></div>
       <div class="absolute -right-20 bottom-1/4 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl"></div>
 
-      <!-- Center Grand Crest: Standing Mirror Arch + Crossed Assassin Knives + Jester Cap Silhouette -->
+      <!-- Center Grand Crest -->
       <svg class="w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] opacity-[0.16]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="title-crest-gold" x1="0" y1="0" x2="1" y2="1">
@@ -304,7 +304,7 @@
         </p>
       </div>
 
-      <!-- Mode Selection Buttons (Always Side-by-Side) -->
+      <!-- Mode Selection Buttons -->
       <div class="w-full max-w-lg grid grid-cols-2 gap-3 sm:gap-5 px-1">
         <button type="button" onclick="openCpuSelectScreen()"
           class="group rounded-2xl bg-gradient-to-b from-amber-500/20 via-slate-900/95 to-slate-950 border-2 border-[#d4af37] hover:border-[#f3e5ab] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-2 sm:gap-2.5 shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:shadow-[0_0_32px_rgba(212,175,55,0.5)] active:scale-[0.98] transition cursor-pointer">
@@ -543,10 +543,10 @@
   </section>
 
   <!-- ==================== 4. GAME SCREEN (#game-screen) ==================== -->
-  <div id="game-screen" style="display: none;" class="flex-col justify-between h-[100dvh] w-screen overflow-hidden p-2 sm:p-2.5 gap-1.5">
+  <div id="game-screen" style="display: none;" class="flex-col justify-between h-[100dvh] w-screen overflow-hidden p-2 sm:p-2.5 lg:p-5 gap-1.5 lg:gap-4">
 
     <!-- BLOCK 1: #top-header (3-Column: Left Home / Center Deck & Grave / Right Rules & Audio) -->
-    <header id="top-header" class="shrink-0 w-full max-w-2xl mx-auto h-[42px] sm:h-[46px] rounded-xl bg-slate-900/95 border border-amber-500/35 px-2.5 sm:px-3.5 grid grid-cols-3 items-center gap-2 shadow-md">
+    <header id="top-header" class="shrink-0 w-full max-w-2xl lg:max-w-6xl mx-auto h-[42px] sm:h-[46px] lg:h-[52px] rounded-xl bg-slate-900/95 border border-amber-500/35 px-2.5 sm:px-3.5 lg:px-5 grid grid-cols-3 items-center gap-2 shadow-md">
       <!-- Left: Home & Room Code -->
       <div class="flex items-center justify-start gap-1.5 sm:gap-2 min-w-0">
         <button type="button" onclick="confirmLeaveToTitle()"
@@ -585,101 +585,117 @@
       </div>
     </header>
 
-    <!-- BLOCK 2: #cpu-panel (Opponent Panel) -->
-    <section id="cpu-panel" class="shrink-0 w-full max-w-2xl mx-auto rounded-xl bg-slate-900/90 border-2 border-amber-500/35 px-2.5 sm:px-3.5 py-1.5 flex items-center gap-2.5 sm:gap-3 shadow-lg transition-all duration-300">
-      <div class="flex flex-col gap-1 shrink-0">
-        <div class="flex items-center gap-2">
-          <div id="cpu-avatar-box" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950 border-2 border-yellow-400/80 p-0.5 flex items-center justify-center shrink-0 shadow-inner"></div>
-          <div class="leading-tight">
-            <div class="flex items-center gap-1">
-              <span id="cpu-name-label" class="text-xs sm:text-sm font-extrabold text-[#f3e5ab] whitespace-nowrap">執事セバスチャン</span>
-              <span id="cpu-first-badge" class="hidden px-1.5 py-0.5 rounded bg-[#d4af37] text-[#0b0f19] text-[9px] font-black">先攻</span>
-            </div>
-            <div class="flex items-center gap-1 mt-0.5">
-              <span id="cpu-hearts" class="flex items-center gap-0.5"></span>
-              <span id="cpu-hp-text" class="text-[10px] sm:text-xs font-bold text-slate-300">(5/5)</span>
+    <!-- Main Content Wrapper (Mobile: Single Column / PC lg+: Left Opponent & Field, Right 2x2 Hand) -->
+    <div class="flex-1 min-h-0 w-full max-w-2xl lg:max-w-6xl mx-auto flex flex-col justify-between gap-1.5 lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-5 lg:items-stretch">
+
+      <!-- BLOCK 2: #cpu-panel (Opponent Panel - Top Left on PC) -->
+      <section id="cpu-panel" class="shrink-0 w-full rounded-xl bg-slate-900/90 border-2 border-amber-500/35 px-2.5 sm:px-3.5 lg:p-4 py-1.5 flex items-center gap-2.5 sm:gap-3 lg:gap-3.5 shadow-lg transition-all duration-300 lg:col-start-1 lg:col-span-7 lg:row-start-1">
+        <div class="flex flex-col gap-1 shrink-0">
+          <div class="flex items-center gap-2">
+            <div id="cpu-avatar-box" class="w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-xl bg-slate-950 border-2 border-yellow-400/80 p-0.5 flex items-center justify-center shrink-0 shadow-inner"></div>
+            <div class="leading-tight">
+              <div class="flex items-center gap-1">
+                <span id="cpu-name-label" class="text-xs sm:text-sm font-extrabold text-[#f3e5ab] whitespace-nowrap">執事セバスチャン</span>
+                <span id="cpu-first-badge" class="hidden px-1.5 py-0.5 rounded bg-[#d4af37] text-[#0b0f19] text-[9px] font-black">先攻</span>
+              </div>
+              <div class="flex items-center gap-1 mt-0.5">
+                <span id="cpu-hearts" class="flex items-center gap-0.5"></span>
+                <span id="cpu-hp-text" class="text-[10px] sm:text-xs font-bold text-slate-300">(5/5)</span>
+              </div>
             </div>
           </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="cpu-hand-count" class="px-1.5 py-0.5 rounded bg-slate-950 border border-amber-500/40 text-[10px] font-extrabold text-[#f3e5ab]">
+              手札 4枚
+            </span>
+            <span id="cpu-style-badge" class="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-[9px] sm:text-[10px] font-bold text-slate-300">
+              論理派
+            </span>
+          </div>
         </div>
-        <div class="flex items-center justify-between gap-2">
-          <span id="cpu-hand-count" class="px-1.5 py-0.5 rounded bg-slate-950 border border-amber-500/40 text-[10px] font-extrabold text-[#f3e5ab]">
-            手札 4枚
+
+        <!-- Speech / Status Bubble -->
+        <div class="flex-1 min-w-0 bg-slate-950/90 border border-amber-500/30 rounded-xl px-2.5 sm:px-3 lg:px-3.5 py-1.5 lg:py-2.5 flex items-center min-h-[44px] sm:min-h-[50px] lg:min-h-[68px]">
+          <p id="cpu-speech" class="whitespace-normal break-words text-xs sm:text-sm leading-snug text-slate-100 w-full">
+            「お相手いたしましょう。礼儀正しく、しかし冷徹に参ります。」
+          </p>
+        </div>
+      </section>
+
+      <!-- BLOCK 3: #arena-panel (Battle Field - Bottom Left 7-Col Slot on PC) -->
+      <main id="arena-panel" class="flex-1 min-h-0 w-full flex flex-col justify-between gap-1.5 lg:gap-4 p-2 sm:p-3 lg:p-5 rounded-xl border border-amber-500/30 bg-slate-900/80 shadow-xl relative overflow-hidden lg:col-start-1 lg:col-span-7 lg:row-start-2">
+
+        <!-- Turn Owner Indicator (Top of Arena) -->
+        <div id="turn-owner-bar" class="w-full py-1 lg:py-2 px-3 rounded-lg bg-amber-950/60 border border-[#f3e5ab]/75 text-center text-xs sm:text-sm lg:text-base font-black text-[#f3e5ab] tracking-wider shrink-0 shadow">
+          あなたのターン
+        </div>
+
+        <!-- Transient Centered Turn Toast -->
+        <div id="turn-toast" class="pointer-events-none absolute inset-x-0 top-9 lg:top-12 z-20 flex justify-center px-3"></div>
+        <!-- Transient Result Popup Banner -->
+        <div id="result-banner" class="pointer-events-none absolute inset-x-0 top-9 lg:top-12 z-20 flex justify-center px-3"></div>
+
+        <!-- Row B: #battlefield-row (Mobile: Top Opponent Card / Center Declaration / Bottom Player Card | PC: Left Opponent / Compact Center Declaration / Right Player) -->
+        <div id="battlefield-row" class="flex flex-col lg:flex-row items-center justify-evenly lg:justify-around gap-1.5 lg:gap-3 flex-1 min-h-0">
+          <!-- Upper (Mobile) / Left (PC) Slot: Opponent Field Card -->
+          <div class="flex flex-row lg:flex-col items-center justify-center shrink-0 gap-2 lg:gap-0">
+            <span id="opp-slot-label" class="w-11 sm:w-12 lg:w-auto text-right lg:text-center text-xs sm:text-sm font-extrabold text-slate-300 lg:mb-1.5">相手</span>
+            <div id="cpu-field-card" class="w-[76px] h-[102px] sm:w-[88px] sm:h-[118px] lg:w-[136px] lg:h-[184px] xl:w-[152px] xl:h-[204px] rounded-xl border-2 border-dashed border-slate-600/75 bg-slate-950/70 flex items-center justify-center">
+              <span class="text-xs lg:text-sm text-slate-500 font-bold">未配置</span>
+            </div>
+            <span aria-hidden="true" class="w-11 sm:w-12 lg:hidden"></span>
+          </div>
+
+          <!-- Center Box: Declaration Display (Mobile: Unchanged Size & Position / PC: Compact) -->
+          <div class="w-full max-w-[260px] sm:max-w-xs lg:w-[164px] xl:w-[184px] lg:max-w-none lg:flex-none min-w-0 flex flex-col items-center justify-center text-center px-1 lg:px-0">
+            <div class="w-full rounded-xl bg-slate-950/95 border-2 border-amber-500/55 px-2.5 sm:px-4 lg:px-2.5 py-1.5 sm:py-2.5 lg:py-2 shadow-lg">
+              <div class="text-[10px] sm:text-xs lg:text-[11px] font-bold text-amber-400">現在の宣言</div>
+              <div id="declaration-text" class="text-base sm:text-xl lg:text-lg xl:text-xl font-black text-[#f3e5ab] mt-0.5 truncate">
+                宣言待ち...
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower (Mobile) / Right (PC) Slot: Player Field Card -->
+          <div class="flex flex-row lg:flex-col items-center justify-center shrink-0 gap-2 lg:gap-0">
+            <span class="w-11 sm:w-12 lg:w-auto text-right lg:text-center text-xs sm:text-sm font-extrabold text-[#d4af37] lg:mb-1.5">あなた</span>
+            <div id="player-field-card" class="w-[76px] h-[102px] sm:w-[88px] sm:h-[118px] lg:w-[136px] lg:h-[184px] xl:w-[152px] xl:h-[204px] rounded-xl border-2 border-dashed border-amber-500/55 bg-slate-950/70 flex items-center justify-center">
+              <span class="text-xs lg:text-sm text-slate-500 font-bold">未配置</span>
+            </div>
+            <span aria-hidden="true" class="w-11 sm:w-12 lg:hidden"></span>
+          </div>
+        </div>
+
+        <!-- Row C (Mobile Only): #action-controls-mobile -->
+        <div id="action-controls-mobile" class="w-full shrink-0 lg:hidden"></div>
+      </main>
+
+      <!-- BLOCK 4: #player-panel (Player Hand - Right 5-Col Full-Height Slot on PC with Action Controls Above Hand) -->
+      <section id="player-panel" class="shrink-0 w-full rounded-xl bg-slate-900/95 border-2 border-amber-500/40 px-2.5 sm:px-3.5 lg:p-4 py-1.5 sm:py-2 flex flex-col lg:justify-between gap-1.5 lg:gap-3 shadow-2xl transition-all duration-300 lg:col-start-8 lg:col-span-5 lg:row-start-1 lg:row-span-2">
+        <div class="flex items-center justify-between gap-2 lg:border-b lg:border-amber-500/20 lg:pb-2.5">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span id="player-name-label" class="text-xs sm:text-sm lg:text-base font-extrabold text-[#f3e5ab]">あなた</span>
+            <span id="player-hearts" class="flex items-center gap-0.5"></span>
+            <span id="player-hp-text" class="text-[11px] sm:text-xs lg:text-sm font-bold text-slate-300">(5/5)</span>
+          </div>
+          <span id="player-role-badge" class="px-2 lg:px-3 py-0.5 lg:py-1 rounded-md bg-[#d4af37] text-[#0b0f19] text-[10px] sm:text-xs lg:text-sm font-black">
+            先攻 (親)
           </span>
-          <span id="cpu-style-badge" class="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-[9px] sm:text-[10px] font-bold text-slate-300">
-            論理派
-          </span>
-        </div>
-      </div>
-
-      <!-- Speech / Status Bubble -->
-      <div class="flex-1 min-w-0 bg-slate-950/90 border border-amber-500/30 rounded-xl px-2.5 sm:px-3 py-1.5 flex items-center min-h-[44px] sm:min-h-[50px]">
-        <p id="cpu-speech" class="whitespace-normal break-words text-xs sm:text-sm leading-snug text-slate-100 w-full">
-          「お相手いたしましょう。礼儀正しく、しかし冷徹に参ります。」
-        </p>
-      </div>
-    </section>
-
-    <!-- BLOCK 3: #arena-panel (Center Battle Arena) -->
-    <main id="arena-panel" class="flex-1 min-h-0 w-full max-w-2xl mx-auto flex flex-col justify-between gap-1.5 p-2 sm:p-3 rounded-xl border border-amber-500/30 bg-slate-900/80 shadow-xl relative overflow-hidden">
-
-      <!-- Turn Owner Indicator (Top of Arena) -->
-      <div id="turn-owner-bar" class="w-full py-1 px-3 rounded-lg bg-amber-950/60 border border-[#f3e5ab]/75 text-center text-xs sm:text-sm font-black text-[#f3e5ab] tracking-wider shrink-0 shadow">
-        あなたのターン
-      </div>
-
-      <!-- Transient Centered Turn Toast -->
-      <div id="turn-toast" class="pointer-events-none absolute inset-x-0 top-9 z-20 flex justify-center px-3"></div>
-      <!-- Transient Result Popup Banner -->
-      <div id="result-banner" class="pointer-events-none absolute inset-x-0 top-9 z-20 flex justify-center px-3"></div>
-
-      <!-- Row B: #battlefield-row -->
-      <div id="battlefield-row" class="flex items-center justify-between gap-2.5 sm:gap-4 flex-1 min-h-0 my-auto">
-        <!-- Left Slot: Opponent Field Card -->
-        <div class="flex flex-col items-center justify-center shrink-0">
-          <span id="opp-slot-label" class="text-[10px] sm:text-xs font-extrabold text-slate-300 mb-0.5">相手場札</span>
-          <div id="cpu-field-card" class="w-[70px] h-[94px] sm:w-[84px] sm:h-[114px] rounded-xl border-2 border-dashed border-slate-600/75 bg-slate-950/70 flex items-center justify-center">
-            <span class="text-[11px] text-slate-500 font-bold">未配置</span>
-          </div>
         </div>
 
-        <!-- Center Box: Declaration Display -->
-        <div class="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-1">
-          <div class="w-full rounded-xl bg-slate-950/95 border-2 border-amber-500/55 px-2.5 sm:px-4 py-2 sm:py-3 shadow-lg">
-            <div class="text-[10px] sm:text-xs font-bold text-amber-400">現在の宣言</div>
-            <div id="declaration-text" class="text-base sm:text-xl font-black text-[#f3e5ab] mt-0.5 truncate">
-              宣言待ち...
-            </div>
-          </div>
+        <!-- Action Controls (PC Only: Placed Above Hand on Right Panel, Fixed Height to Prevent Hand Shift) -->
+        <div id="action-controls-pc" class="hidden lg:flex lg:items-center lg:h-[48px] w-full shrink-0"></div>
+
+        <div id="player-hand-grid" class="w-full lg:max-w-[356px] lg:mx-auto lg:h-[298px] xl:h-[326px] lg:content-start grid grid-cols-4 lg:grid-cols-2 gap-2 sm:gap-3 lg:gap-2.5 pt-0.5 lg:pt-0 lg:my-auto"></div>
+
+        <!-- Desktop-Only Subtle Hand Status Bar -->
+        <div class="hidden lg:flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2.5">
+          <span>あなたの手札</span>
+          <span id="pc-hand-status" class="font-bold text-[#f3e5ab]">カードを選択してください</span>
         </div>
+      </section>
 
-        <!-- Right Slot: Player Field Card -->
-        <div class="flex flex-col items-center justify-center shrink-0">
-          <span class="text-[10px] sm:text-xs font-extrabold text-[#d4af37] mb-0.5">あなた場札</span>
-          <div id="player-field-card" class="w-[70px] h-[94px] sm:w-[84px] sm:h-[114px] rounded-xl border-2 border-dashed border-amber-500/55 bg-slate-950/70 flex items-center justify-center">
-            <span class="text-[11px] text-slate-500 font-bold">未配置</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Row C: #action-controls -->
-      <div id="action-controls" class="w-full shrink-0"></div>
-    </main>
-
-    <!-- BLOCK 4: #player-panel -->
-    <section id="player-panel" class="shrink-0 w-full max-w-2xl mx-auto rounded-xl bg-slate-900/95 border-2 border-amber-500/40 px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex flex-col gap-1.5 shadow-2xl transition-all duration-300">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <span id="player-name-label" class="text-xs sm:text-sm font-extrabold text-[#f3e5ab]">あなた</span>
-          <span id="player-hearts" class="flex items-center gap-0.5"></span>
-          <span id="player-hp-text" class="text-[11px] sm:text-xs font-bold text-slate-300">(5/5)</span>
-        </div>
-        <span id="player-role-badge" class="px-2 py-0.5 rounded-md bg-[#d4af37] text-[#0b0f19] text-[10px] sm:text-xs font-black">
-          先攻 (親)
-        </span>
-      </div>
-
-      <div id="player-hand-grid" class="grid grid-cols-4 gap-2 sm:gap-3 pt-0.5"></div>
-    </section>
+    </div>
 
   </div>
 
@@ -715,6 +731,12 @@
         </button>
       </div>
       <div id="declare-picker-grid" class="space-y-2"></div>
+      <div class="pt-1">
+        <button type="button" onclick="confirmDeclareSelection()"
+          class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 active:scale-[0.99] text-[#0b0f19] font-black text-sm sm:text-base shadow-lg cursor-pointer transition">
+          確定
+        </button>
+      </div>
     </div>
   </div>
 
@@ -853,7 +875,7 @@
   </div>
 
   <script>
-    /* Your web app's Firebase configuration */
+    /* Firebase Configuration */
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyB-s9xqsXzC6PMb2vKprecskFR3gcXqdCA",
       authDomain: "phantom-auction.firebaseapp.com",
@@ -1045,7 +1067,7 @@
       soundOff: '<svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
       heartFull: '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#be123c]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
       heartEmpty: '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
-      cardBackEmblem: '<svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#d4af37]/85 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 19 12 12 22 5 12 12 2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',
+      cardBackEmblem: '<svg class="w-7 h-7 sm:w-8 sm:h-8 lg:w-11 lg:h-11 text-[#d4af37]/85 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 19 12 12 22 5 12 12 2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',
 
       avatarSebastian: (cls = 'w-full h-full') => createCustomSvg('avatarSebastian', cls),
       avatarLupin: (cls = 'w-full h-full') => createCustomSvg('avatarLupin', cls),
@@ -1415,7 +1437,6 @@
         declareTabCategory: 'high',
         declareSelectId: '10',
         declarePendingId: '10',
-        declareConfirmArmed: false,
         flipLeadNext: false,
         flipRespNext: false
       }
@@ -2072,7 +2093,6 @@
           declareTabCategory: 'high',
           declareSelectId: '10',
           declarePendingId: '10',
-          declareConfirmArmed: false,
           flipLeadNext: false,
           flipRespNext: false
         }
@@ -2129,14 +2149,12 @@
       if (game.phase !== 'player_lead') return;
       AudioFX.tap();
       game.ui.declarePendingId = game.ui.declareSelectId || '10';
-      game.ui.declareConfirmArmed = false;
       renderDeclarePickerGrid();
       const overlay = document.getElementById('declare-picker-overlay');
       if (overlay) overlay.classList.remove('hidden');
     };
 
     window.closeDeclarePicker = function () {
-      game.ui.declareConfirmArmed = false;
       const overlay = document.getElementById('declare-picker-overlay');
       if (overlay) overlay.classList.add('hidden');
     };
@@ -2191,147 +2209,111 @@
     window.selectDeclareCard = function (cardId) {
       if (game.phase !== 'player_lead') return;
       AudioFX.tap();
-      if (game.ui.declareConfirmArmed && game.ui.declarePendingId === cardId) {
-        game.ui.declareSelectId = cardId;
-        game.ui.declareTabCategory = getCategoryForCardId(cardId);
-        game.ui.declareConfirmArmed = false;
-        closeDeclarePicker();
-        renderGameScreen();
-        return;
-      }
       game.ui.declarePendingId = cardId;
-      game.ui.declareConfirmArmed = true;
       renderDeclarePickerGrid();
     };
 
+    window.confirmDeclareSelection = function () {
+      if (game.phase !== 'player_lead') return;
+      AudioFX.tap();
+      const chosenId = game.ui.declarePendingId || game.ui.declareSelectId || '10';
+      game.ui.declareSelectId = chosenId;
+      game.ui.declareTabCategory = getCategoryForCardId(chosenId);
+      closeDeclarePicker();
+      renderGameScreen();
+    };
+
+    /* ---------- Player Turn Actions (Lead, Open, Doubt) ---------- */
     window.submitPlayerLead = async function () {
       if (game.phase !== 'player_lead') return;
-      const idx = game.ui.selectedHandIndex;
-      if (idx === null || idx < 0 || idx >= game.player.hand.length) return;
+      if (game.ui.selectedHandIndex === null) return;
       if (onlineState.submittingAction) return;
 
-      closeDeclarePicker();
-      const declareId = game.ui.declareSelectId || '10';
-      const actualCard = game.player.hand[idx];
-      const newHand = game.player.hand.filter((_, i) => i !== idx);
-
       AudioFX.place();
+      const idx = game.ui.selectedHandIndex;
+      const actualCard = game.player.hand.splice(idx, 1)[0];
+      const declareId = game.ui.declareSelectId || actualCard;
+      game.ui.selectedHandIndex = null;
 
       if (game.mode === 'online') {
         onlineState.submittingAction = true;
+        onlineState.localActualLeadCard = actualCard;
         try {
-          onlineState.localActualLeadCard = actualCard;
-          game.player.hand = newHand;
-          game.ui.selectedHandIndex = null;
-          game.phase = 'cpu_response';
-          game.field = {
-            leadCard: actualCard,
-            declareId: declareId,
-            leadRevealed: false,
-            respCard: null,
-            respRevealed: false
-          };
-          renderGameScreen();
-
           const handField = onlineState.role === 'host' ? 'hostHand' : 'guestHand';
           await fbApi.updateDoc(getRoomDocRef(onlineState.roomCode), {
-            [handField]: newHand,
             phase: 'response',
             declareId: declareId,
-            leadCardRevealed: null,
-            respAction: null,
-            respCard: null,
+            [handField]: game.player.hand,
             updatedAt: Date.now()
           });
         } catch (err) {
-          console.error('Online submit lead error:', err);
-          showTurnToast('送信エラーが発生しました', 'crimson');
+          console.error('Online lead error:', err);
+          game.player.hand.splice(idx, 0, actualCard);
+          renderGameScreen();
         } finally {
           onlineState.submittingAction = false;
         }
         return;
       }
 
-      // CPU Mode
-      game.player.hand = newHand;
-      game.ui.selectedHandIndex = null;
-      game.field = {
-        leadCard: actualCard,
-        declareId: declareId,
-        leadRevealed: false,
-        respCard: null,
-        respRevealed: false
-      };
+      game.field.leadCard = actualCard;
+      game.field.declareId = declareId;
+      game.field.leadRevealed = false;
       game.phase = 'cpu_response';
-
-      const dText = formatDeclareText(getDef(declareId));
-      showTurnToast(`「${dText}」を宣言！`, 'gold');
       renderGameScreen();
       scheduleCpuResponse();
     };
 
     window.submitPlayerOpen = async function () {
       if (game.phase !== 'player_response') return;
-      const idx = game.ui.selectedHandIndex;
-      if (idx === null || idx < 0 || idx >= game.player.hand.length) return;
+      if (game.ui.selectedHandIndex === null) return;
       if (onlineState.submittingAction) return;
 
-      const respCard = game.player.hand[idx];
-      const newHand = game.player.hand.filter((_, i) => i !== idx);
+      AudioFX.place();
+      const idx = game.ui.selectedHandIndex;
+      const respCard = game.player.hand.splice(idx, 1)[0];
+      game.ui.selectedHandIndex = null;
 
       if (game.mode === 'online') {
         onlineState.submittingAction = true;
         try {
-          AudioFX.place();
-          game.player.hand = newHand;
-          game.ui.selectedHandIndex = null;
-          game.phase = 'resolving';
-          game.field.respCard = respCard;
-          renderGameScreen();
-
           const handField = onlineState.role === 'host' ? 'hostHand' : 'guestHand';
           await fbApi.updateDoc(getRoomDocRef(onlineState.roomCode), {
-            [handField]: newHand,
             phase: 'reveal',
             respAction: 'open',
             respCard: respCard,
+            [handField]: game.player.hand,
             updatedAt: Date.now()
           });
         } catch (err) {
-          console.error('Online submit open error:', err);
-          showTurnToast('送信エラーが発生しました', 'crimson');
+          console.error('Online open error:', err);
+          game.player.hand.splice(idx, 0, respCard);
+          renderGameScreen();
         } finally {
           onlineState.submittingAction = false;
         }
         return;
       }
 
-      // CPU Mode
-      game.player.hand = newHand;
-      game.ui.selectedHandIndex = null;
-      game.field.respCard = respCard;
       game.phase = 'resolving';
+      game.field.respCard = respCard;
+      const opp = OPPONENTS[game.cpu.key];
+      document.getElementById('cpu-speech').textContent = opp.lines.believe;
 
-      AudioFX.place();
-      showTurnToast('オープン！カードを公開！', 'gold');
-      renderGameScreen();
-
-      pendingTimer = setTimeout(() => {
-        resolveOpenBattle(game.field.leadCard, respCard);
-      }, 450);
+      resolveOpenBattle(game.field.leadCard, respCard, (outcome) => {
+        finishCpuTurn(outcome);
+      });
     };
 
     window.submitPlayerDoubt = async function () {
       if (game.phase !== 'player_response') return;
       if (onlineState.submittingAction) return;
 
+      game.ui.selectedHandIndex = null;
+
       if (game.mode === 'online') {
         onlineState.submittingAction = true;
         try {
-          game.ui.selectedHandIndex = null;
-          game.phase = 'resolving';
-          renderGameScreen();
-
           await fbApi.updateDoc(getRoomDocRef(onlineState.roomCode), {
             phase: 'reveal',
             respAction: 'doubt',
@@ -2339,762 +2321,685 @@
             updatedAt: Date.now()
           });
         } catch (err) {
-          console.error('Online submit doubt error:', err);
-          showTurnToast('送信エラーが発生しました', 'crimson');
+          console.error('Online doubt error:', err);
+          renderGameScreen();
         } finally {
           onlineState.submittingAction = false;
         }
         return;
       }
 
-      // CPU Mode
-      game.ui.selectedHandIndex = null;
       game.phase = 'resolving';
-      renderGameScreen();
-
-      resolveDoubtBattle(game.field.leadCard, game.field.declareId, 'player');
+      resolveDoubtBattle(game.field.leadCard, game.field.declareId, 'player', (outcome) => {
+        finishCpuTurn(outcome);
+      });
     };
 
-    /* ---------- CPU AI Decision & Execution ---------- */
+    /* ---------- CPU AI Decision Logic ---------- */
+    function countUnseenCopies(cardId) {
+      const inGrave = game.grave.filter(c => c === cardId).length;
+      const inCpuHand = game.cpu.hand.filter(c => c === cardId).length;
+      return Math.max(0, 2 - inGrave - inCpuHand);
+    }
+
     function scheduleCpuLead() {
       if (pendingTimer) clearTimeout(pendingTimer);
       pendingTimer = setTimeout(() => {
-        if (game.mode !== 'cpu' || game.phase !== 'cpu_lead') return;
-        executeCpuLead();
-      }, 850);
-    }
+        if (game.phase !== 'cpu_lead') return;
+        const opp = OPPONENTS[game.cpu.key];
+        const hand = game.cpu.hand;
+        if (!hand.length) return;
 
-    function executeCpuLead() {
-      const opp = OPPONENTS[game.cpu.key];
-      const { cardIndex, declareId, isBluff } = decideCpuLeadAction();
-      const actualCard = game.cpu.hand.splice(cardIndex, 1)[0];
-      game.cpu.handCount = game.cpu.hand.length;
+        let chosenIdx = Math.floor(Math.random() * hand.length);
+        // Morgana prefers playing Jester/Specials when available
+        if (game.cpu.key === 'morgana') {
+          const specialIdx = hand.findIndex(c => ['jester', 'assassin', 'mirror'].includes(c));
+          if (specialIdx !== -1 && Math.random() < 0.65) chosenIdx = specialIdx;
+        }
 
-      game.field = {
-        leadCard: actualCard,
-        declareId: declareId,
-        leadRevealed: false,
-        respCard: null,
-        respRevealed: false
-      };
-      game.phase = 'player_response';
+        const actualCard = hand.splice(chosenIdx, 1)[0];
+        game.cpu.handCount = hand.length;
 
-      const dText = formatDeclareText(getDef(declareId));
-      document.getElementById('cpu-speech').textContent = isBluff
-        ? opp.lines.bluff(dText)
-        : opp.lines.truth(dText);
+        let declareId = actualCard;
+        const isJester = actualCard === 'jester';
+        const doBluff = isJester || (Math.random() < opp.bluffRate);
 
-      AudioFX.place();
-      showTurnToast(`相手の宣言：「${dText}」`, 'crimson');
-      renderGameScreen();
-    }
+        if (doBluff) {
+          const highPool = ['8', '9', '10', 'assassin'];
+          const validBluffs = highPool.filter(id => id !== actualCard && countUnseenCopies(id) > 0);
+          if (validBluffs.length > 0) {
+            declareId = validBluffs[Math.floor(Math.random() * validBluffs.length)];
+          } else {
+            const fallbackPool = CARD_DEFS.map(d => d.id).filter(id => id !== actualCard);
+            declareId = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+          }
+        }
 
-    function decideCpuLeadAction() {
-      const opp = OPPONENTS[game.cpu.key];
-      const hand = game.cpu.hand;
-      let idx = 0;
+        AudioFX.place();
+        game.field.leadCard = actualCard;
+        game.field.declareId = declareId;
+        game.field.leadRevealed = false;
+        game.phase = 'player_response';
 
-      const jesterIdx = hand.indexOf('jester');
-      if (jesterIdx !== -1 && (game.cpu.key === 'morgana' || Math.random() < opp.bluffRate)) {
-        idx = jesterIdx;
-      } else {
-        idx = Math.floor(Math.random() * hand.length);
-      }
+        const dText = formatDeclareText(getDef(declareId));
+        document.getElementById('cpu-speech').textContent = (actualCard === declareId)
+          ? opp.lines.truth(dText)
+          : opp.lines.bluff(dText);
 
-      const actual = hand[idx];
-      if (actual === 'jester') {
-        const bluffChoices = ['10', '9', '8', 'assassin', '7'];
-        const decl = bluffChoices[Math.floor(Math.random() * bluffChoices.length)];
-        return { cardIndex: idx, declareId: decl, isBluff: true };
-      }
-
-      if (['1', '2', '3', '4'].includes(actual) && Math.random() < opp.bluffRate + 0.15) {
-        const bluffChoices = ['7', '8', '9', '10', 'assassin', 'mirror'];
-        const decl = bluffChoices[Math.floor(Math.random() * bluffChoices.length)];
-        return { cardIndex: idx, declareId: decl, isBluff: decl !== actual };
-      }
-
-      if (Math.random() < opp.bluffRate * 0.55) {
-        const allIds = CARD_DEFS.map(c => c.id).filter(id => id !== actual);
-        const decl = allIds[Math.floor(Math.random() * allIds.length)];
-        return { cardIndex: idx, declareId: decl, isBluff: true };
-      }
-
-      return { cardIndex: idx, declareId: actual, isBluff: false };
+        renderGameScreen();
+      }, 950);
     }
 
     function scheduleCpuResponse() {
       if (pendingTimer) clearTimeout(pendingTimer);
       pendingTimer = setTimeout(() => {
-        if (game.mode !== 'cpu' || game.phase !== 'cpu_response') return;
-        executeCpuResponse();
-      }, 950);
-    }
+        if (game.phase !== 'cpu_response') return;
+        const opp = OPPONENTS[game.cpu.key];
+        const declId = game.field.declareId;
+        const unseen = countUnseenCopies(declId);
 
-    function executeCpuResponse() {
-      const opp = OPPONENTS[game.cpu.key];
-      const decision = decideCpuResponseAction();
-
-      if (decision.action === 'doubt') {
-        game.phase = 'resolving';
-        document.getElementById('cpu-speech').textContent = opp.lines.doubtCall;
-        renderGameScreen();
-        resolveDoubtBattle(game.field.leadCard, game.field.declareId, 'cpu');
-      } else {
-        const respCard = game.cpu.hand.splice(decision.cardIndex, 1)[0];
-        game.cpu.handCount = game.cpu.hand.length;
-        game.field.respCard = respCard;
-        game.phase = 'resolving';
-
-        document.getElementById('cpu-speech').textContent = opp.lines.believe;
-        AudioFX.place();
-        showTurnToast('相手がオープンを選択！', 'crimson');
-        renderGameScreen();
-
-        pendingTimer = setTimeout(() => {
-          resolveOpenBattle(game.field.leadCard, respCard);
-        }, 480);
-      }
-    }
-
-    function decideCpuResponseAction() {
-      const opp = OPPONENTS[game.cpu.key];
-      const declId = game.field.declareId;
-      const hand = game.cpu.hand;
-
-      const knownCopies = game.grave.filter(id => id === declId).length + hand.filter(id => id === declId).length;
-      if (knownCopies >= 2) {
-        return { action: 'doubt' };
-      }
-
-      let doubtProb = opp.doubtBase;
-      if (knownCopies === 1) doubtProb += 0.25;
-      if (declId === '10' || declId === '9') doubtProb += 0.14;
-      if (declId === 'jester') doubtProb = 0.05;
-      if (game.cpu.hp <= 2) doubtProb -= 0.08;
-
-      if (Math.random() < Math.min(0.88, Math.max(0.08, doubtProb))) {
-        return { action: 'doubt' };
-      }
-
-      let bestIdx = 0;
-      let bestScore = -999;
-      hand.forEach((cid, i) => {
-        const res = evaluateOpenOutcome(declId, cid);
-        let score = 0;
-        if (res === 'resp_win') score = 100 - (getDef(cid).power || 0);
-        else if (res === 'draw') score = 40;
-        else score = -(getDef(cid).power || 5);
-        if (score > bestScore) {
-          bestScore = score;
-          bestIdx = i;
+        let doubtProb = opp.doubtBase;
+        if (unseen === 0) {
+          // Impossible declaration (all 2 copies already in grave or CPU hand)
+          doubtProb = game.cpu.key === 'sebastian' ? 0.96 : 0.85;
+        } else if (unseen === 1) {
+          doubtProb += game.cpu.key === 'sebastian' ? 0.28 : 0.14;
         }
-      });
+        if (['9', '10', 'assassin'].includes(declId)) {
+          doubtProb += 0.10;
+        }
+        if (declId === 'jester') {
+          doubtProb = 0.06;
+        }
 
-      return { action: 'open', cardIndex: bestIdx };
+        if (Math.random() < Math.min(0.96, doubtProb)) {
+          game.phase = 'resolving';
+          document.getElementById('cpu-speech').textContent = opp.lines.doubtCall;
+          resolveDoubtBattle(game.field.leadCard, declId, 'cpu', (outcome) => {
+            finishCpuTurn(outcome);
+          });
+          return;
+        }
+
+        // Open battle: choose smartest card from CPU hand against declared card
+        const hand = game.cpu.hand;
+        let bestIdx = 0;
+        let bestScore = -999;
+
+        hand.forEach((cid, idx) => {
+          const outcome = evaluateOpenMatchup(declId, cid);
+          let score = 0;
+          if (outcome.winner === 'resp') {
+            score = 100 - getDef(cid).power; // Win using lowest winning power
+          } else if (outcome.winner === 'draw') {
+            score = 40;
+          } else {
+            score = -getDef(cid).power; // Discard weakest card if losing
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            bestIdx = idx;
+          }
+        });
+
+        const respCard = hand.splice(bestIdx, 1)[0];
+        game.cpu.handCount = hand.length;
+        game.phase = 'resolving';
+        game.field.respCard = respCard;
+        document.getElementById('cpu-speech').textContent = opp.lines.believe;
+
+        resolveOpenBattle(game.field.leadCard, respCard, (outcome) => {
+          finishCpuTurn(outcome);
+        });
+      }, 1050);
     }
 
-    /* ---------- Battle Evaluation & Resolution ---------- */
-    function evaluateOpenOutcome(leadId, respId) {
-      if (leadId === 'mirror' || respId === 'mirror') return 'draw';
-      if (leadId === 'jester' && respId === 'jester') return 'draw';
-      if (leadId === 'assassin' && respId === 'assassin') return 'draw';
-
-      if (leadId === 'jester') return 'resp_win';
-      if (respId === 'jester') return 'lead_win';
-
+    /* ---------- Battle Resolution & Animations ---------- */
+    function evaluateOpenMatchup(leadId, respId) {
+      if (leadId === 'mirror' || respId === 'mirror') {
+        return { winner: 'draw', reason: '鏡の反射で強制引き分け！' };
+      }
+      if (leadId === 'jester' && respId === 'jester') {
+        return { winner: 'draw', reason: '道化師同士で引き分け！' };
+      }
+      if (leadId === 'jester') {
+        return { winner: 'resp', reason: '道化師は正面勝負で敗北！' };
+      }
+      if (respId === 'jester') {
+        return { winner: 'lead', reason: '道化師は正面勝負で敗北！' };
+      }
+      if (leadId === 'assassin' && respId === 'assassin') {
+        return { winner: 'draw', reason: '暗殺者同士で引き分け！' };
+      }
       if (leadId === 'assassin') {
-        const p = getDef(respId).power;
-        return p >= 8 ? 'lead_win' : 'resp_win';
+        const rDef = getDef(respId);
+        if (rDef.power >= 8) {
+          return { winner: 'lead', reason: `暗殺者が「${rDef.name}」を暗殺！` };
+        }
+        return { winner: 'resp', reason: `「${rDef.name}」が暗殺者を返り討ち！` };
       }
       if (respId === 'assassin') {
-        const p = getDef(leadId).power;
-        return p >= 8 ? 'resp_win' : 'lead_win';
+        const lDef = getDef(leadId);
+        if (lDef.power >= 8) {
+          return { winner: 'resp', reason: `暗殺者が「${lDef.name}」を暗殺！` };
+        }
+        return { winner: 'lead', reason: `「${lDef.name}」が暗殺者を返り討ち！` };
       }
 
-      const leadPow = getDef(leadId).power;
-      const respPow = getDef(respId).power;
-      if (leadPow > respPow) return 'lead_win';
-      if (respPow > leadPow) return 'resp_win';
-      return 'draw';
+      const lPow = getDef(leadId).power;
+      const rPow = getDef(respId).power;
+      if (lPow > rPow) {
+        return { winner: 'lead', reason: `${lPow} が ${rPow} に勝利！` };
+      }
+      if (rPow > lPow) {
+        return { winner: 'resp', reason: `${rPow} が ${lPow} に勝利！` };
+      }
+      return { winner: 'draw', reason: `同数値（${lPow}）のため引き分け！` };
     }
 
-    function resolveOpenBattle(leadCardId, respCardId, onOnlineDone = null) {
-      AudioFX.flip();
-      game.field.leadCard = leadCardId;
-      game.field.respCard = respCardId;
+    function resolveOpenBattle(leadId, respId, onComplete) {
       game.field.leadRevealed = true;
       game.field.respRevealed = true;
       game.ui.flipLeadNext = true;
       game.ui.flipRespNext = true;
+      AudioFX.flip();
       renderGameScreen();
 
       pendingTimer = setTimeout(() => {
-        const raw = evaluateOpenOutcome(leadCardId, respCardId);
-        const leadIsPlayer = game.lead === 'player';
+        const res = evaluateOpenMatchup(leadId, respId);
+        const leadSide = game.lead;
+        const respSide = leadSide === 'player' ? 'cpu' : 'player';
+        const winnerSide = res.winner === 'draw' ? 'draw' : (res.winner === 'lead' ? leadSide : respSide);
+        const dmg = winnerSide === 'draw' ? 0 : 1;
+        const statType = (winnerSide === leadSide && leadId !== game.field.declareId) ? 'bluffWin' : null;
 
-        let winner = 'draw';
-        let dmg = 0;
-        let bannerText = '引き分け！（0ダメージ）';
-        let bannerTone = 'gold';
-
-        if (raw === 'lead_win') {
-          winner = leadIsPlayer ? 'player' : 'cpu';
-          dmg = 1;
-        } else if (raw === 'resp_win') {
-          winner = leadIsPlayer ? 'cpu' : 'player';
-          dmg = 1;
+        if (dmg > 0) {
+          AudioFX.hit();
+          if (winnerSide === 'cpu') triggerScreenShake();
         }
 
-        if (winner === 'player') {
-          AudioFX.hit();
-          triggerScreenShake();
-          bannerText = 'あなたの勝利！ 相手に1ダメージ！';
-          bannerTone = 'gold';
+        if (winnerSide === 'player') {
+          showResultBanner(`${res.reason}（相手に1ダメージ）`, 'gold');
           if (game.mode === 'cpu') {
-            game.cpu.hp = Math.max(0, game.cpu.hp - 1);
             document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.turnLose;
           }
-        } else if (winner === 'cpu') {
-          AudioFX.hit();
-          triggerScreenShake();
-          bannerText = '相手の勝利！ あなたに1ダメージ！';
-          bannerTone = 'crimson';
+        } else if (winnerSide === 'cpu') {
+          showResultBanner(`${res.reason}（あなたに1ダメージ）`, 'crimson');
           if (game.mode === 'cpu') {
-            game.player.hp = Math.max(0, game.player.hp - 1);
             document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.turnWin;
           }
         } else {
+          showResultBanner(`${res.reason}（0ダメージ）`, 'slate');
           if (game.mode === 'cpu') {
             document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.turnDraw;
           }
         }
 
-        showResultBanner(bannerText, bannerTone);
-        renderGameScreen();
-
-        if (game.mode === 'online') {
-          if (typeof onOnlineDone === 'function') {
-            setTimeout(() => {
-              onOnlineDone({ winner, dmg, statType: null });
-            }, 1350);
-          }
-          return;
-        }
-
         pendingTimer = setTimeout(() => {
-          game.grave.push(leadCardId, respCardId);
-          finishTurnAndContinue();
-        }, 1450);
+          onComplete({ winner: winnerSide, dmg, statType });
+        }, 1250);
       }, 650);
     }
 
-    function resolveDoubtBattle(leadCardId, declareId, doubterSide, onOnlineDone = null) {
-      const callerLabel = doubterSide === 'player' ? 'あなたがダウトを宣言！' : '相手がダウトを宣言！';
-      triggerDoubtCutin(callerLabel);
+    function resolveDoubtBattle(leadId, declareId, doubterSide, onComplete) {
+      AudioFX.doubt();
+      triggerDoubtCutin(doubterSide);
 
       pendingTimer = setTimeout(() => {
-        AudioFX.flip();
-        game.field.leadCard = leadCardId;
         game.field.leadRevealed = true;
         game.ui.flipLeadNext = true;
+        AudioFX.flip();
         renderGameScreen();
 
         pendingTimer = setTimeout(() => {
-          const isTruth = leadCardId === declareId;
-          const isJester = leadCardId === 'jester';
           const leadSide = doubterSide === 'player' ? 'cpu' : 'player';
-
-          let winner = 'draw';
+          let winnerSide = null;
           let dmg = 1;
           let statType = null;
           let bannerText = '';
           let bannerTone = 'gold';
+          let cpuLine = '';
 
-          if (isJester) {
-            winner = leadSide;
+          if (leadId === 'jester') {
+            winnerSide = leadSide;
             dmg = 2;
             statType = 'bluffWin';
-            AudioFX.hit();
-            triggerScreenShake();
             if (doubterSide === 'player') {
-              bannerText = '道化師の罠発動！ あなたに2ダメージ！';
+              bannerText = '道化師の罠発動！あなたに2ダメージ！';
               bannerTone = 'crimson';
-              if (game.mode === 'cpu') {
-                game.player.hp = Math.max(0, game.player.hp - 2);
-                document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.jesterTrapWin;
-              }
+              if (game.mode === 'cpu') cpuLine = OPPONENTS[game.cpu.key].lines.jesterTrapWin;
             } else {
-              bannerText = '道化師の罠発動！ 相手に2ダメージ！';
+              bannerText = '道化師の罠発動！相手に2ダメージ！';
               bannerTone = 'gold';
-              if (game.mode === 'cpu') {
-                game.cpu.hp = Math.max(0, game.cpu.hp - 2);
-                game.stats.bluffWin += 1;
-                document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.jesterTrapLose;
-              }
+              if (game.mode === 'cpu') cpuLine = OPPONENTS[game.cpu.key].lines.jesterTrapLose;
             }
-          } else if (isTruth) {
-            winner = leadSide;
+          } else if (leadId === declareId) {
+            winnerSide = leadSide;
             dmg = 1;
-            AudioFX.hit();
-            triggerScreenShake();
             if (doubterSide === 'player') {
-              bannerText = '宣言通り（真実）！ あなたに1ダメージ！';
+              bannerText = '宣言通り（真実）！あなたに1ダメージ！';
               bannerTone = 'crimson';
-              if (game.mode === 'cpu') {
-                game.player.hp = Math.max(0, game.player.hp - 1);
-                document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.truthDefended;
-              }
+              if (game.mode === 'cpu') cpuLine = OPPONENTS[game.cpu.key].lines.truthDefended;
             } else {
-              bannerText = '真実を証明！ 相手に1ダメージ！';
+              bannerText = '宣言通り（真実）！相手に1ダメージ！';
               bannerTone = 'gold';
-              if (game.mode === 'cpu') {
-                game.cpu.hp = Math.max(0, game.cpu.hp - 1);
-                document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.doubtLose;
-              }
+              if (game.mode === 'cpu') cpuLine = OPPONENTS[game.cpu.key].lines.doubtLose;
             }
           } else {
-            winner = doubterSide;
+            winnerSide = doubterSide;
             dmg = 1;
             statType = 'doubtWin';
-            AudioFX.hit();
-            triggerScreenShake();
             if (doubterSide === 'player') {
-              bannerText = 'ダウト成功！ 嘘を見破り相手に1ダメージ！';
+              bannerText = '嘘を見破った！相手に1ダメージ！';
               bannerTone = 'gold';
-              if (game.mode === 'cpu') {
-                game.cpu.hp = Math.max(0, game.cpu.hp - 1);
-                game.stats.doubtWin += 1;
-                document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.bluffCaught;
-              }
+              if (game.mode === 'cpu') cpuLine = OPPONENTS[game.cpu.key].lines.bluffCaught;
             } else {
-              bannerText = '嘘を見破られた！ あなたに1ダメージ！';
+              bannerText = 'ブラフを見破られた！あなたに1ダメージ！';
               bannerTone = 'crimson';
-              if (game.mode === 'cpu') {
-                game.player.hp = Math.max(0, game.player.hp - 1);
-                document.getElementById('cpu-speech').textContent = OPPONENTS[game.cpu.key].lines.doubtWin;
-              }
+              if (game.mode === 'cpu') cpuLine = OPPONENTS[game.cpu.key].lines.doubtWin;
             }
           }
 
+          AudioFX.hit();
+          if (winnerSide === 'cpu') triggerScreenShake();
           showResultBanner(bannerText, bannerTone);
-          renderGameScreen();
-
-          if (game.mode === 'online') {
-            if (typeof onOnlineDone === 'function') {
-              setTimeout(() => {
-                onOnlineDone({ winner, dmg, statType });
-              }, 1350);
-            }
-            return;
+          if (game.mode === 'cpu' && cpuLine) {
+            document.getElementById('cpu-speech').textContent = cpuLine;
           }
 
           pendingTimer = setTimeout(() => {
-            game.grave.push(leadCardId);
-            finishTurnAndContinue();
-          }, 1450);
-        }, 620);
-      }, 950);
+            onComplete({ winner: winnerSide, dmg, statType });
+          }, 1250);
+        }, 550);
+      }, 850);
     }
 
-    function finishTurnAndContinue() {
-      if (checkMatchEnd()) return;
+    function finishCpuTurn(outcome) {
+      if (outcome.winner === 'player') {
+        game.cpu.hp = Math.max(0, game.cpu.hp - outcome.dmg);
+      } else if (outcome.winner === 'cpu') {
+        game.player.hp = Math.max(0, game.player.hp - outcome.dmg);
+      }
+
+      if (outcome.statType === 'bluffWin' && game.lead === 'player') {
+        game.stats.bluffWin += 1;
+      } else if (outcome.statType === 'doubtWin' && game.lead === 'cpu') {
+        game.stats.doubtWin += 1;
+      }
+
+      if (game.field.leadCard) game.grave.push(game.field.leadCard);
+      if (game.field.respCard) game.grave.push(game.field.respCard);
+
+      renderGameScreen();
+
+      if (game.cpu.hp <= 0 || game.player.hp <= 0) {
+        game.phase = 'gameover';
+        const playerWon = game.player.hp > 0 && game.cpu.hp <= 0;
+        const opp = OPPONENTS[game.cpu.key];
+        document.getElementById('cpu-speech').textContent = playerWon ? opp.lines.lose : opp.lines.win;
+        renderGameScreen();
+        openResultModal(
+          playerWon,
+          playerWon ? `${opp.name}との心理戦を制しました！` : `${opp.name}に敗北しました…`
+        );
+        return;
+      }
+
       game.turn += 1;
       game.lead = game.lead === 'player' ? 'cpu' : 'player';
       startNewTurn();
     }
 
-    function checkMatchEnd() {
-      if (game.player.hp <= 0 || game.cpu.hp <= 0) {
-        game.phase = 'gameover';
-        renderGameScreen();
-        const playerWon = game.player.hp > 0 && game.cpu.hp <= 0;
-        const oppName = OPPONENTS[game.cpu.key]?.name || '相手';
-        if (game.mode === 'cpu') {
-          document.getElementById('cpu-speech').textContent = playerWon
-            ? OPPONENTS[game.cpu.key].lines.lose
-            : OPPONENTS[game.cpu.key].lines.win;
-        }
-        openResultModal(
-          playerWon,
-          playerWon ? `${oppName}との心理戦を制しました！` : `${oppName}にライフを削り切られました…`
-        );
-        return true;
-      }
-      return false;
+    /* ---------- Visual Effects (Toast, Banner, Doubt Cut-in, Shake) ---------- */
+    function triggerScreenShake() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      root.classList.remove('animate-shake');
+      void root.offsetWidth;
+      root.classList.add('animate-shake');
     }
 
-    function openResultModal(playerWon, reasonText) {
-      if (playerWon) AudioFX.win();
-      else AudioFX.lose();
-
-      const badge = document.getElementById('result-badge');
-      const title = document.getElementById('result-title');
-      const desc = document.getElementById('result-desc');
-
-      if (playerWon) {
-        badge.textContent = 'VICTORY';
-        badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#d4af37] text-[#0b0f19]';
-        title.textContent = 'あなたの勝利！';
-        title.className = 'text-2xl sm:text-3xl font-black text-[#f3e5ab]';
-      } else {
-        badge.textContent = 'DEFEAT';
-        badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#881337] border border-[#f3e5ab]/70 text-white';
-        title.textContent = '敗北…';
-        title.className = 'text-2xl sm:text-3xl font-black text-rose-300';
-      }
-
-      desc.textContent = reasonText;
-      document.getElementById('stat-turn').textContent = String(game.turn);
-      document.getElementById('stat-bluff').textContent = String(game.stats.bluffWin);
-      document.getElementById('stat-doubt').textContent = String(game.stats.doubtWin);
-
-      const rematchBtn = document.getElementById('result-rematch-btn');
-      rematchBtn.disabled = false;
-      rematchBtn.textContent = 'もう一度戦う';
-
-      document.getElementById('result-modal').classList.remove('hidden');
+    function showTurnToast(text, tone = 'gold') {
+      const el = document.getElementById('turn-toast');
+      if (!el) return;
+      const cls = tone === 'crimson'
+        ? 'bg-[#4c0519]/95 border-[#be123c] text-rose-100'
+        : 'bg-slate-950/95 border-[#d4af37] text-[#f3e5ab]';
+      el.innerHTML = `<div class="px-4 py-1.5 rounded-full border-2 ${cls} text-xs sm:text-sm font-black shadow-xl animate-toast">${text}</div>`;
     }
 
-    window.handleResultRematch = async function () {
-      AudioFX.tap();
-      if (game.mode === 'online') {
-        if (!onlineState.active || !onlineState.roomCode) return;
-        onlineState.rematchRequestedByMe = true;
-        const rematchBtn = document.getElementById('result-rematch-btn');
-        rematchBtn.disabled = true;
-        rematchBtn.textContent = '相手の承諾待ち...';
-        const field = onlineState.role === 'host' ? 'rematch.host' : 'rematch.guest';
-        try {
-          await fbApi.updateDoc(getRoomDocRef(onlineState.roomCode), {
-            [field]: true,
-            updatedAt: Date.now()
-          });
-        } catch (err) {
-          console.error('Rematch request error:', err);
-        }
-        return;
-      }
+    function showResultBanner(text, tone = 'gold') {
+      const el = document.getElementById('result-banner');
+      if (!el) return;
+      const cls = tone === 'crimson'
+        ? 'bg-[#4c0519]/95 border-[#be123c] text-rose-100'
+        : tone === 'slate'
+        ? 'bg-slate-900/95 border-slate-400 text-slate-100'
+        : 'bg-slate-950/95 border-[#f3e5ab] text-[#f3e5ab]';
+      el.innerHTML = `<div class="px-4 py-1.5 rounded-full border-2 ${cls} text-xs sm:text-sm font-black shadow-2xl animate-toast">${text}</div>`;
+    }
 
-      document.getElementById('result-modal').classList.add('hidden');
-      AudioFX.start();
-      initCpuGame(game.cpu.key);
-    };
+    function triggerDoubtCutin(doubterSide) {
+      const overlay = document.getElementById('doubt-cutin');
+      const inner = document.getElementById('doubt-cutin-inner');
+      const label = document.getElementById('doubt-caller-label');
+      if (!overlay || !inner || !label) return;
 
-    /* ---------- Card & UI Rendering ---------- */
-    function renderHeartsHtml(hp) {
+      label.textContent = doubterSide === 'player'
+        ? 'あなたがダウトを宣言！'
+        : '相手がダウトを宣言！';
+
+      overlay.classList.remove('hidden', 'animate-doubt-fade');
+      inner.classList.remove('animate-doubt-slam');
+      void overlay.offsetWidth;
+      overlay.classList.add('animate-doubt-fade');
+      inner.classList.add('animate-doubt-slam');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 1150);
+    }
+
+    /* ---------- UI Rendering ---------- */
+    function renderHeartsHtml(hp, max = 5) {
       let html = '';
-      for (let i = 1; i <= 5; i++) {
-        html += i <= hp ? SVG_ICONS.heartFull : SVG_ICONS.heartEmpty;
+      for (let i = 0; i < max; i++) {
+        html += i < hp ? SVG_ICONS.heartFull : SVG_ICONS.heartEmpty;
       }
       return html;
     }
 
-    function renderCardHtml(cardId, options = {}) {
-      const def = getDef(cardId);
-      if (!def) return '';
-      const { isHand = false, index = -1, selected = false, interactive = false, flip = false } = options;
+    function renderCardFaceHtml(cardId, options = {}) {
+      const { isField = false, flipAnim = false, dimmed = false } = options;
+      const flipCls = flipAnim ? 'animate-card-flip' : '';
 
-      const sizeCls = isHand
-        ? 'w-full h-[90px] sm:h-[110px] p-1.5 sm:p-2'
-        : 'w-[70px] h-[94px] sm:w-[84px] sm:h-[114px] p-1.5';
-
-      const flipCls = flip ? 'animate-card-flip' : '';
-      const selCls = selected ? 'selected' : '';
-      const handCls = isHand
-        ? `hand-card ${interactive ? 'cursor-pointer' : 'opacity-75 cursor-default'}`
-        : '';
-      const clickAttr = isHand && interactive ? `onclick="selectHandCard(${index})"` : '';
-
-      if (def.kind === 'number') {
-        const isHigh = def.power >= 8;
-        const frameCls = isHigh
-          ? 'border-[#d4af37] bg-gradient-to-b from-amber-950/75 via-slate-900 to-slate-950 text-[#f3e5ab]'
-          : 'border-slate-500/85 bg-gradient-to-b from-slate-800/90 via-slate-900 to-slate-950 text-slate-100';
-        const suitColorCls = isHigh ? 'text-[#d4af37]' : 'text-slate-400';
-        const suitSvg = SVG_ICONS[def.suitKey]('w-3.5 h-3.5 sm:w-4 sm:h-4');
-
+      if (cardId === 'hidden') {
         return `
-          <div ${clickAttr} class="relative rounded-xl border-2 ${frameCls} ${sizeCls} ${handCls} ${selCls} ${flipCls} flex flex-col justify-between shadow-lg">
-            <div class="w-full flex justify-end ${suitColorCls}">
-              ${suitSvg}
-            </div>
-            <div class="flex-1 flex items-center justify-center">
-              <span class="font-cinzel text-2xl sm:text-3xl font-black leading-none tracking-tight">${def.name}</span>
-            </div>
-            <div class="h-1.5"></div>
+          <div class="w-full h-full rounded-xl card-back flex items-center justify-center ${flipCls}">
+            ${SVG_ICONS.cardBackEmblem}
           </div>
         `;
       }
 
-      // Special Cards (Assassin, Mirror, Jester)
-      let specialFrame = 'border-rose-500/85 bg-gradient-to-b from-rose-950/85 to-slate-950 text-rose-200';
-      let badgeCls = 'bg-rose-500/25 text-rose-200 border-rose-500/50';
-      if (def.id === 'mirror') {
-        specialFrame = 'border-purple-400/85 bg-gradient-to-b from-purple-950/90 to-slate-950 text-purple-200';
-        badgeCls = 'bg-purple-500/25 text-purple-200 border-purple-400/50';
-      } else if (def.id === 'jester') {
-        specialFrame = 'border-amber-400/85 bg-gradient-to-b from-amber-950/85 to-slate-950 text-amber-200';
-        badgeCls = 'bg-amber-500/25 text-amber-200 border-amber-400/50';
+      const def = getDef(cardId);
+      if (!def) return '';
+
+      if (def.kind === 'number') {
+        const isHigh = def.power >= 8;
+        const borderCls = isHigh
+          ? 'border-[#d4af37] bg-gradient-to-b from-amber-950/55 via-slate-900 to-slate-950'
+          : 'border-slate-500/85 bg-gradient-to-b from-slate-800/75 via-slate-900 to-slate-950';
+        const suitColorCls = isHigh ? 'text-[#d4af37]' : 'text-slate-400';
+        const numColorCls = isHigh ? 'text-[#f3e5ab]' : 'text-slate-100';
+        const suitSize = isField ? 'w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5' : 'w-3.5 h-3.5 sm:w-4 sm:h-4';
+        const numSize = isField ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-3xl sm:text-4xl lg:text-[2.35rem]';
+
+        return `
+          <div class="w-full h-full rounded-xl border-2 ${borderCls} p-1.5 sm:p-2 flex flex-col justify-between items-center relative shadow-lg ${flipCls} ${dimmed ? 'opacity-65' : ''}">
+            <div class="w-full flex justify-end">
+              <span class="${suitColorCls}">${SVG_ICONS[def.suitKey](suitSize)}</span>
+            </div>
+            <div class="my-auto font-cinzel ${numSize} font-black ${numColorCls} leading-none tracking-tight">
+              ${def.name}
+            </div>
+            <div class="h-1"></div>
+          </div>
+        `;
       }
 
-      const artSize = isHand ? 'w-7 h-7 sm:w-9 sm:h-9' : 'w-7 h-7 sm:w-9 sm:h-9';
-      const artSvg = SVG_ICONS[def.iconKey](artSize);
+      // Special Cards
+      let specialTheme = 'border-rose-500/85 bg-gradient-to-b from-rose-950/85 to-slate-950 text-rose-200';
+      let pillTheme = 'bg-rose-950/90 text-rose-200 border-rose-500/50';
+      if (def.id === 'mirror') {
+        specialTheme = 'border-purple-400/85 bg-gradient-to-b from-purple-950/90 to-slate-950 text-purple-200';
+        pillTheme = 'bg-purple-950/90 text-purple-200 border-purple-400/50';
+      } else if (def.id === 'jester') {
+        specialTheme = 'border-amber-400/85 bg-gradient-to-b from-amber-950/85 to-slate-950 text-amber-200';
+        pillTheme = 'bg-amber-950/90 text-amber-200 border-amber-400/50';
+      }
+
+      const topIconSize = isField ? 'w-3.5 h-3.5 lg:w-4 lg:h-4' : 'w-3.5 h-3.5';
+      const mainIconSize = isField ? 'w-8 h-8 sm:w-10 sm:h-10 lg:w-14 lg:h-14' : 'w-8 h-8 sm:w-10 sm:h-10 lg:w-10 lg:h-10';
+      const nameSize = isField ? 'text-[11px] sm:text-xs lg:text-sm' : 'text-[11px] sm:text-xs';
 
       return `
-        <div ${clickAttr} class="relative rounded-xl border-2 ${specialFrame} ${sizeCls} ${handCls} ${selCls} ${flipCls} flex flex-col justify-between shadow-lg">
+        <div class="w-full h-full rounded-xl border-2 ${specialTheme} p-1.5 flex flex-col justify-between shadow-lg ${flipCls}">
           <div class="flex items-center justify-between gap-1">
-            <span class="px-1 py-0.5 rounded border ${badgeCls} text-[8px] sm:text-[9px] font-black leading-none">${def.badge}</span>
+            <div class="${topIconSize} shrink-0">${SVG_ICONS[def.iconKey]('w-full h-full')}</div>
+            <span class="px-1 py-0.5 rounded border ${pillTheme} text-[8px] font-black leading-none">${def.badge}</span>
           </div>
           <div class="flex flex-col items-center justify-center my-auto">
-            ${artSvg}
-            <div class="text-[11px] sm:text-xs font-black mt-0.5 leading-none">${def.name}</div>
+            <div class="${mainIconSize}">${SVG_ICONS[def.iconKey]('w-full h-full')}</div>
+            <div class="${nameSize} font-black leading-tight mt-0.5">${def.name}</div>
           </div>
-          <div class="text-center rounded bg-black/55 border border-white/10 py-0.5 px-1 text-[8px] font-bold truncate leading-none">
+          <div class="text-center rounded bg-black/60 border border-white/10 py-0.5 px-1 text-[8px] sm:text-[9px] font-bold truncate">
             ${def.pill}
           </div>
         </div>
       `;
     }
 
-    function renderCardBackHtml(flip = false) {
+    function renderActionControlsHtml() {
+      if (game.phase === 'player_lead') {
+        const declDef = getDef(game.ui.declareSelectId || '10');
+        const declName = formatDeclareText(declDef);
+        const canSubmit = game.ui.selectedHandIndex !== null;
+
+        return `
+          <div class="w-full flex items-center gap-2">
+            <button type="button" onclick="openDeclarePicker()"
+              class="flex-1 min-w-0 py-2 sm:py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border-2 border-[#d4af37]/80 flex items-center justify-between gap-2 cursor-pointer transition shadow">
+              <span class="text-[11px] sm:text-xs font-bold text-slate-300 shrink-0">宣言: <strong class="text-sm sm:text-base font-black text-[#f3e5ab]">「${declName}」</strong></span>
+              <span class="px-2 py-0.5 rounded-lg bg-[#d4af37]/20 border border-[#d4af37] text-[11px] font-black text-[#f3e5ab] shrink-0">選択</span>
+            </button>
+            <button type="button" onclick="submitPlayerLead()" ${canSubmit ? '' : 'disabled'}
+              class="py-2 sm:py-2.5 px-4 sm:px-5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed text-[#0b0f19] font-black text-xs sm:text-sm shadow-lg cursor-pointer transition shrink-0">
+              宣言する
+            </button>
+          </div>
+        `;
+      }
+
+      if (game.phase === 'player_response') {
+        const canOpen = game.ui.selectedHandIndex !== null;
+        return `
+          <div class="w-full grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="submitPlayerOpen()" ${canOpen ? '' : 'disabled'}
+              class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-950/95 via-slate-900 to-amber-950/95 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed border-2 border-[#d4af37] text-[#f3e5ab] font-black text-xs sm:text-sm shadow-lg cursor-pointer transition">
+              オープン！
+            </button>
+            <button type="button" onclick="submitPlayerDoubt()"
+              class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#4c0519] via-[#881337] to-[#be123c] hover:brightness-110 border-2 border-[#f3e5ab] text-white font-black text-xs sm:text-sm shadow-[0_0_18px_rgba(190,18,60,0.45)] cursor-pointer transition">
+              ダウト！
+            </button>
+          </div>
+        `;
+      }
+
+      const waitMsg = (game.phase === 'cpu_lead' || game.phase === 'cpu_response')
+        ? '相手の選択を待っています...'
+        : game.phase === 'resolving'
+        ? '判定中...'
+        : '対戦終了';
+
       return `
-        <div class="w-[70px] h-[94px] sm:w-[84px] sm:h-[114px] rounded-xl card-back ${flip ? 'animate-card-flip' : ''} flex items-center justify-center">
-          ${SVG_ICONS.cardBackEmblem}
+        <div class="w-full py-2.5 px-3 rounded-xl bg-slate-950/85 border border-slate-800 text-center text-xs font-bold text-slate-400">
+          ${waitMsg}
         </div>
       `;
     }
 
     function renderGameScreen() {
-      const isOnline = game.mode === 'online';
+      // Top Header Counters
+      document.getElementById('deck-rem').textContent = game.deck.length;
+      document.getElementById('grave-rem').textContent = game.grave.length;
 
-      // Header room badge & counters
       const roomBadge = document.getElementById('header-room-badge');
-      if (isOnline && onlineState.roomCode) {
+      if (game.mode === 'online' && onlineState.roomCode) {
         roomBadge.classList.remove('hidden');
         document.getElementById('header-room-code').textContent = onlineState.roomCode;
       } else {
         roomBadge.classList.add('hidden');
       }
-      document.getElementById('deck-rem').textContent = String(game.deck.length);
-      document.getElementById('grave-rem').textContent = String(game.grave.length);
 
-      // Opponent panel
-      const oppAvatarBox = document.getElementById('cpu-avatar-box');
-      const oppFirstBadge = document.getElementById('cpu-first-badge');
-      if (game.lead === 'cpu') oppFirstBadge.classList.remove('hidden');
-      else oppFirstBadge.classList.add('hidden');
+      // Opponent Panel
+      const cpuPanel = document.getElementById('cpu-panel');
+      const cpuAvatarBox = document.getElementById('cpu-avatar-box');
+      const cpuNameLabel = document.getElementById('cpu-name-label');
+      const cpuStyleBadge = document.getElementById('cpu-style-badge');
+      const cpuFirstBadge = document.getElementById('cpu-first-badge');
 
-      if (isOnline) {
-        document.getElementById('cpu-name-label').textContent = '対戦相手';
-        oppAvatarBox.className = 'w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950 border-2 border-[#d4af37]/80 p-0.5 flex items-center justify-center shrink-0 shadow-inner';
-        oppAvatarBox.innerHTML = SVG_ICONS.avatarFriend();
-        document.getElementById('cpu-style-badge').textContent = 'オンライン';
+      if (game.mode === 'online') {
+        cpuAvatarBox.innerHTML = SVG_ICONS.avatarFriend();
+        cpuNameLabel.textContent = 'オンライン対戦相手';
+        cpuStyleBadge.textContent = onlineState.role === 'host' ? 'ゲスト' : 'ホスト';
       } else {
-        const opp = OPPONENTS[game.cpu.key];
-        document.getElementById('cpu-name-label').textContent = opp.name;
-        oppAvatarBox.className = `w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950 border-2 ${opp.avatarBorder} p-0.5 flex items-center justify-center shrink-0 shadow-inner`;
-        oppAvatarBox.innerHTML = SVG_ICONS[opp.avatarKey]();
-        document.getElementById('cpu-style-badge').textContent = opp.style;
+        const opp = OPPONENTS[game.cpu.key] || OPPONENTS.sebastian;
+        cpuAvatarBox.innerHTML = SVG_ICONS[opp.avatarKey]('w-full h-full');
+        cpuNameLabel.textContent = opp.name;
+        cpuStyleBadge.textContent = opp.style;
       }
 
       document.getElementById('cpu-hearts').innerHTML = renderHeartsHtml(game.cpu.hp);
       document.getElementById('cpu-hp-text').textContent = `(${game.cpu.hp}/5)`;
       document.getElementById('cpu-hand-count').textContent = `手札 ${game.cpu.handCount}枚`;
 
-      // Turn Owner Bar (Top of Arena)
-      const turnOwnerBar = document.getElementById('turn-owner-bar');
-      if (game.phase === 'resolving' || game.phase === 'gameover') {
-        turnOwnerBar.textContent = '勝敗判定';
-        turnOwnerBar.className = 'w-full py-1 px-3 rounded-lg bg-slate-950/90 border border-amber-500/50 text-center text-xs sm:text-sm font-black text-amber-200 tracking-wider shrink-0 shadow';
-      } else if (game.lead === 'player') {
-        turnOwnerBar.textContent = 'あなたのターン';
-        turnOwnerBar.className = 'w-full py-1 px-3 rounded-lg bg-amber-950/60 border border-[#f3e5ab]/75 text-center text-xs sm:text-sm font-black text-[#f3e5ab] tracking-wider shrink-0 shadow';
+      if (game.lead === 'cpu') {
+        cpuFirstBadge.classList.remove('hidden');
       } else {
-        turnOwnerBar.textContent = '相手のターン';
-        turnOwnerBar.className = 'w-full py-1 px-3 rounded-lg bg-rose-950/55 border border-[#be123c]/80 text-center text-xs sm:text-sm font-black text-rose-200 tracking-wider shrink-0 shadow';
+        cpuFirstBadge.classList.add('hidden');
       }
 
-      // Active turn zone borders
-      const cpuPanel = document.getElementById('cpu-panel');
-      const playerPanel = document.getElementById('player-panel');
       cpuPanel.classList.remove('zone-active-cpu');
-      playerPanel.classList.remove('zone-active-player');
-      if (game.phase === 'player_lead' || game.phase === 'player_response') {
-        playerPanel.classList.add('zone-active-player');
-      } else if (game.phase === 'cpu_lead' || game.phase === 'cpu_response') {
+      if (game.phase === 'cpu_lead' || game.phase === 'cpu_response') {
         cpuPanel.classList.add('zone-active-cpu');
       }
 
-      // Battlefield slots
-      const cpuSlot = document.getElementById('cpu-field-card');
-      const playerSlot = document.getElementById('player-field-card');
-      const flipLead = game.ui.flipLeadNext;
-      const flipResp = game.ui.flipRespNext;
-      game.ui.flipLeadNext = false;
-      game.ui.flipRespNext = false;
-
-      if (game.lead === 'player') {
-        if (game.field.leadCard) {
-          playerSlot.className = 'flex items-center justify-center';
-          playerSlot.innerHTML = game.field.leadRevealed
-            ? renderCardHtml(game.field.leadCard, { flip: flipLead })
-            : renderCardBackHtml(false);
-        } else {
-          playerSlot.className = 'w-[70px] h-[94px] sm:w-[84px] sm:h-[114px] rounded-xl border-2 border-dashed border-amber-500/55 bg-slate-950/70 flex items-center justify-center';
-          playerSlot.innerHTML = '<span class="text-[11px] text-slate-500 font-bold">未配置</span>';
-        }
-
-        if (game.field.respCard) {
-          cpuSlot.className = 'flex items-center justify-center';
-          cpuSlot.innerHTML = game.field.respRevealed
-            ? renderCardHtml(game.field.respCard, { flip: flipResp })
-            : renderCardBackHtml(false);
-        } else {
-          cpuSlot.className = 'w-[70px] h-[94px] sm:w-[84px] sm:h-[114px] rounded-xl border-2 border-dashed border-slate-600/75 bg-slate-950/70 flex items-center justify-center';
-          cpuSlot.innerHTML = '<span class="text-[11px] text-slate-500 font-bold">未配置</span>';
-        }
+      // Turn Owner Bar (Top of Arena)
+      const turnBar = document.getElementById('turn-owner-bar');
+      if (game.phase === 'player_lead' || game.phase === 'player_response') {
+        turnBar.textContent = 'あなたのターン';
+        turnBar.className = 'w-full py-1 lg:py-2 px-3 rounded-lg bg-amber-950/60 border border-[#f3e5ab]/75 text-center text-xs sm:text-sm lg:text-base font-black text-[#f3e5ab] tracking-wider shrink-0 shadow';
+      } else if (game.phase === 'cpu_lead' || game.phase === 'cpu_response') {
+        turnBar.textContent = '相手のターン';
+        turnBar.className = 'w-full py-1 lg:py-2 px-3 rounded-lg bg-[#4c0519]/80 border border-[#be123c]/85 text-center text-xs sm:text-sm lg:text-base font-black text-rose-100 tracking-wider shrink-0 shadow';
       } else {
-        if (game.field.leadCard) {
-          cpuSlot.className = 'flex items-center justify-center';
-          cpuSlot.innerHTML = game.field.leadRevealed
-            ? renderCardHtml(game.field.leadCard, { flip: flipLead })
-            : renderCardBackHtml(false);
-        } else {
-          cpuSlot.className = 'w-[70px] h-[94px] sm:w-[84px] sm:h-[114px] rounded-xl border-2 border-dashed border-slate-600/75 bg-slate-950/70 flex items-center justify-center';
-          cpuSlot.innerHTML = '<span class="text-[11px] text-slate-500 font-bold">未配置</span>';
-        }
-
-        if (game.field.respCard) {
-          playerSlot.className = 'flex items-center justify-center';
-          playerSlot.innerHTML = game.field.respRevealed
-            ? renderCardHtml(game.field.respCard, { flip: flipResp })
-            : renderCardBackHtml(false);
-        } else {
-          playerSlot.className = 'w-[70px] h-[94px] sm:w-[84px] sm:h-[114px] rounded-xl border-2 border-dashed border-amber-500/55 bg-slate-950/70 flex items-center justify-center';
-          playerSlot.innerHTML = '<span class="text-[11px] text-slate-500 font-bold">未配置</span>';
-        }
+        turnBar.textContent = '勝敗判定';
+        turnBar.className = 'w-full py-1 lg:py-2 px-3 rounded-lg bg-slate-950/90 border border-[#d4af37]/75 text-center text-xs sm:text-sm lg:text-base font-black text-[#f3e5ab] tracking-wider shrink-0 shadow';
       }
 
-      // Declaration display
+      // Declaration Display
       const declEl = document.getElementById('declaration-text');
       if (game.field.declareId) {
-        declEl.textContent = `「${formatDeclareText(getDef(game.field.declareId))}」`;
+        const def = getDef(game.field.declareId);
+        declEl.textContent = `「${formatDeclareText(def)}」`;
       } else {
         declEl.textContent = '宣言待ち...';
       }
 
-      // Action Controls (#action-controls)
-      const actionBox = document.getElementById('action-controls');
-      if (game.phase === 'player_lead') {
-        const hasSel = game.ui.selectedHandIndex !== null;
-        const selId = game.ui.declareSelectId || '10';
-        const selDef = getDef(selId);
+      // Battlefield Slots (Opponent & Player)
+      const cpuSlot = document.getElementById('cpu-field-card');
+      const playerSlot = document.getElementById('player-field-card');
 
-        actionBox.innerHTML = `
-          <div class="grid grid-cols-5 gap-2">
-            <button type="button" onclick="openDeclarePicker()"
-              class="col-span-2 py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border-2 border-[#d4af37]/85 text-[#f3e5ab] font-black text-xs sm:text-sm shadow flex items-center justify-center gap-1.5 cursor-pointer transition min-w-0">
-              <span class="truncate">${selDef.name}</span>
-              <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/55 text-[10px] text-[#f3e5ab] shrink-0">選択</span>
-            </button>
-            <button type="button" onclick="submitPlayerLead()" ${hasSel ? '' : 'disabled'}
-              class="col-span-3 py-2 px-3 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed text-[#0b0f19] font-black text-xs sm:text-sm shadow-lg transition cursor-pointer truncate">
-              ${hasSel ? `「${selDef.name}」と宣言して伏せる` : '手札をタップして選択'}
-            </button>
-          </div>
-        `;
-      } else if (game.phase === 'player_response') {
-        const hasSel = game.ui.selectedHandIndex !== null;
-        actionBox.innerHTML = `
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="submitPlayerOpen()" ${hasSel ? '' : 'disabled'}
-              class="py-2 px-2 rounded-xl bg-gradient-to-b from-slate-800 to-slate-950 hover:from-slate-700 hover:to-slate-900 border-2 border-[#d4af37] disabled:opacity-45 disabled:cursor-not-allowed text-[#f3e5ab] font-black text-xs sm:text-sm shadow-[0_0_16px_rgba(212,175,55,0.22)] transition cursor-pointer">
-              オープン！
-            </button>
-            <button type="button" onclick="submitPlayerDoubt()"
-              class="py-2 px-2 rounded-xl bg-gradient-to-b from-[#be123c] to-[#4c0519] hover:brightness-110 border-2 border-[#f3e5ab] text-white font-black text-xs sm:text-sm shadow-[0_0_20px_rgba(190,18,60,0.55)] transition cursor-pointer">
-              ダウト！
-            </button>
-          </div>
-        `;
-      } else if (game.phase === 'cpu_lead') {
-        actionBox.innerHTML = `
-          <div class="w-full py-2 px-3 rounded-xl bg-slate-950/85 border border-slate-800 text-center text-xs sm:text-sm font-bold text-slate-300">
-            相手がカードを選択中...
-          </div>
-        `;
-      } else if (game.phase === 'cpu_response') {
-        actionBox.innerHTML = `
-          <div class="w-full py-2 px-3 rounded-xl bg-slate-950/85 border border-slate-800 text-center text-xs sm:text-sm font-bold text-[#f3e5ab]">
-            相手が「オープン」か「ダウト」を選択中...
-          </div>
-        `;
+      let cpuCardToRender = null;
+      let playerCardToRender = null;
+      let cpuFlip = false;
+      let playerFlip = false;
+
+      if (game.lead === 'player') {
+        if (game.field.leadCard) {
+          playerCardToRender = game.field.leadCard;
+          playerFlip = game.ui.flipLeadNext;
+        }
+        if (game.field.respCard) {
+          cpuCardToRender = game.field.respRevealed ? game.field.respCard : 'hidden';
+          cpuFlip = game.ui.flipRespNext;
+        }
       } else {
-        actionBox.innerHTML = `
-          <div class="w-full py-2 px-3 rounded-xl bg-slate-950/85 border border-amber-500/40 text-center text-xs sm:text-sm font-bold text-amber-300">
-            勝敗判定中...
-          </div>
-        `;
+        if (game.field.leadCard) {
+          cpuCardToRender = game.field.leadRevealed ? game.field.leadCard : 'hidden';
+          cpuFlip = game.ui.flipLeadNext;
+        }
+        if (game.field.respCard) {
+          playerCardToRender = game.field.respCard;
+          playerFlip = game.ui.flipRespNext;
+        }
       }
 
-      // Player panel
+      if (cpuCardToRender) {
+        cpuSlot.className = 'w-[76px] h-[102px] sm:w-[88px] sm:h-[118px] lg:w-[136px] lg:h-[184px] xl:w-[152px] xl:h-[204px] rounded-xl flex items-center justify-center';
+        cpuSlot.innerHTML = renderCardFaceHtml(cpuCardToRender, { isField: true, flipAnim: cpuFlip });
+      } else {
+        cpuSlot.className = 'w-[76px] h-[102px] sm:w-[88px] sm:h-[118px] lg:w-[136px] lg:h-[184px] xl:w-[152px] xl:h-[204px] rounded-xl border-2 border-dashed border-slate-600/75 bg-slate-950/70 flex items-center justify-center';
+        cpuSlot.innerHTML = '<span class="text-xs lg:text-sm text-slate-500 font-bold">未配置</span>';
+      }
+
+      if (playerCardToRender) {
+        playerSlot.className = 'w-[76px] h-[102px] sm:w-[88px] sm:h-[118px] lg:w-[136px] lg:h-[184px] xl:w-[152px] xl:h-[204px] rounded-xl flex items-center justify-center';
+        playerSlot.innerHTML = renderCardFaceHtml(playerCardToRender, {
+          isField: true,
+          flipAnim: playerFlip,
+          dimmed: game.lead === 'player' && !game.field.leadRevealed
+        });
+      } else {
+        playerSlot.className = 'w-[76px] h-[102px] sm:w-[88px] sm:h-[118px] lg:w-[136px] lg:h-[184px] xl:w-[152px] xl:h-[204px] rounded-xl border-2 border-dashed border-amber-500/55 bg-slate-950/70 flex items-center justify-center';
+        playerSlot.innerHTML = '<span class="text-xs lg:text-sm text-slate-500 font-bold">未配置</span>';
+      }
+
+      game.ui.flipLeadNext = false;
+      game.ui.flipRespNext = false;
+
+      // Action Controls (Mobile & PC)
+      const controlsHtml = renderActionControlsHtml();
+      document.getElementById('action-controls-mobile').innerHTML = controlsHtml;
+      document.getElementById('action-controls-pc').innerHTML = controlsHtml;
+
+      // Player Panel
+      const playerPanel = document.getElementById('player-panel');
       document.getElementById('player-hearts').innerHTML = renderHeartsHtml(game.player.hp);
       document.getElementById('player-hp-text').textContent = `(${game.player.hp}/5)`;
 
       const roleBadge = document.getElementById('player-role-badge');
       if (game.lead === 'player') {
         roleBadge.textContent = '先攻 (親)';
-        roleBadge.className = 'px-2 py-0.5 rounded-md bg-[#d4af37] text-[#0b0f19] text-[10px] sm:text-xs font-black';
+        roleBadge.className = 'px-2 lg:px-3 py-0.5 lg:py-1 rounded-md bg-[#d4af37] text-[#0b0f19] text-[10px] sm:text-xs lg:text-sm font-black';
       } else {
         roleBadge.textContent = '後攻 (子)';
-        roleBadge.className = 'px-2 py-0.5 rounded-md bg-slate-800 border border-[#d4af37]/75 text-[#f3e5ab] text-[10px] sm:text-xs font-black';
+        roleBadge.className = 'px-2 lg:px-3 py-0.5 lg:py-1 rounded-md bg-slate-800 border border-amber-500/50 text-[#f3e5ab] text-[10px] sm:text-xs lg:text-sm font-black';
       }
 
-      // Player hand grid
-      const handGrid = document.getElementById('player-hand-grid');
-      const canSelectHand = game.phase === 'player_lead' || game.phase === 'player_response';
-      handGrid.innerHTML = game.player.hand.map((cid, idx) => renderCardHtml(cid, {
-        isHand: true,
-        index: idx,
-        selected: game.ui.selectedHandIndex === idx,
-        interactive: canSelectHand
-      })).join('');
-    }
+      playerPanel.classList.remove('zone-active-player');
+      const isPlayerTurn = game.phase === 'player_lead' || game.phase === 'player_response';
+      if (isPlayerTurn) {
+        playerPanel.classList.add('zone-active-player');
+      }
 
-    /* ---------- Modals & Visual Effects ---------- */
-    function renderDeckModalGrid() {
-      const grid = document.getElementById('deck-counter-grid');
-      if (!grid) return;
-      grid.innerHTML = CARD_DEFS.map(def => {
-        const inGrave = game.grave.filter(id => id === def.id).length;
-        const hiddenRem = Math.max(0, 2 - inGrave);
+      // Player Hand Grid
+      const handGrid = document.getElementById('player-hand-grid');
+      handGrid.innerHTML = game.player.hand.map((cid, idx) => {
+        const isSelected = game.ui.selectedHandIndex === idx;
         return `
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-xs sm:text-sm font-black text-[#f3e5ab]">${def.name}</span>
-              <span class="text-[10px] font-bold text-slate-400">${def.pill}</span>
-            </div>
-            <div class="mt-1.5 flex items-center justify-between text-[11px] font-bold">
-              <span class="text-amber-300">未公開: ${hiddenRem}</span>
-              <span class="text-slate-400">墓地: ${inGrave}</span>
-            </div>
-          </div>
+          <button type="button" onclick="selectHandCard(${idx})" ${isPlayerTurn ? '' : 'disabled'}
+            class="hand-card ${isSelected ? 'selected' : ''} w-full h-[106px] sm:h-[124px] lg:h-[144px] xl:h-[158px] rounded-xl cursor-pointer disabled:cursor-default focus:outline-none">
+            ${renderCardFaceHtml(cid, { isField: false })}
+          </button>
         `;
       }).join('');
+
+      const pcStatus = document.getElementById('pc-hand-status');
+      if (pcStatus) {
+        if (!isPlayerTurn) {
+          pcStatus.textContent = '待機中';
+        } else if (game.ui.selectedHandIndex !== null) {
+          const selDef = getDef(game.player.hand[game.ui.selectedHandIndex]);
+          pcStatus.textContent = `選択中: ${selDef ? selDef.name : ''}`;
+        } else {
+          pcStatus.textContent = 'カードを選択してください';
+        }
+      }
     }
 
-    window.openDeckModal = function () {
-      AudioFX.tap();
-      renderDeckModalGrid();
-      document.getElementById('deck-modal').classList.remove('hidden');
-    };
-
-    window.closeDeckModal = function () {
-      AudioFX.tap();
-      document.getElementById('deck-modal').classList.add('hidden');
-    };
-
+    /* ---------- Modals (Rules, Deck Counter, Match Result) ---------- */
     window.openRulesModal = function () {
       AudioFX.tap();
       document.getElementById('rules-modal').classList.remove('hidden');
@@ -3105,70 +3010,98 @@
       document.getElementById('rules-modal').classList.add('hidden');
     };
 
-    function triggerDoubtCutin(callerText) {
-      AudioFX.doubt();
-      const overlay = document.getElementById('doubt-cutin');
-      const inner = document.getElementById('doubt-cutin-inner');
-      const label = document.getElementById('doubt-caller-label');
+    window.openDeckModal = function () {
+      AudioFX.tap();
+      const grid = document.getElementById('deck-counter-grid');
+      if (grid) {
+        grid.innerHTML = CARD_DEFS.map(def => {
+          const inGrave = game.grave.filter(c => c === def.id).length;
+          const unseen = Math.max(0, 2 - inGrave);
+          return `
+            <div class="rounded-xl bg-slate-950 border ${unseen === 0 ? 'border-slate-800 opacity-50' : 'border-amber-500/40'} p-2 flex flex-col items-center text-center gap-1">
+              <div class="text-xs sm:text-sm font-black text-[#f3e5ab]">${def.name}</div>
+              <div class="text-[11px] font-bold text-slate-300">未公開: <span class="text-[#f3e5ab] font-black">${unseen}</span>/2</div>
+              <div class="text-[10px] text-slate-400">墓地: ${inGrave}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('deck-modal').classList.remove('hidden');
+    };
 
-      label.textContent = callerText;
-      overlay.classList.remove('hidden', 'animate-doubt-fade');
-      inner.classList.remove('animate-doubt-slam');
-      void overlay.offsetWidth;
-      overlay.classList.add('animate-doubt-fade');
-      inner.classList.add('animate-doubt-slam');
+    window.closeDeckModal = function () {
+      AudioFX.tap();
+      document.getElementById('deck-modal').classList.add('hidden');
+    };
 
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-        overlay.classList.remove('animate-doubt-fade');
-        inner.classList.remove('animate-doubt-slam');
-      }, 1150);
+    function openResultModal(playerWon, desc) {
+      const badge = document.getElementById('result-badge');
+      const title = document.getElementById('result-title');
+      const descEl = document.getElementById('result-desc');
+
+      if (playerWon) {
+        AudioFX.win();
+        badge.textContent = 'VICTORY';
+        badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#d4af37] text-[#0b0f19]';
+        title.textContent = 'あなたの勝利！';
+        title.className = 'text-2xl sm:text-3xl font-black text-[#f3e5ab]';
+      } else {
+        AudioFX.lose();
+        badge.textContent = 'DEFEAT';
+        badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#881337] text-white';
+        title.textContent = '敗北…';
+        title.className = 'text-2xl sm:text-3xl font-black text-rose-300';
+      }
+
+      descEl.textContent = desc;
+      document.getElementById('stat-turn').textContent = game.turn;
+      document.getElementById('stat-bluff').textContent = game.stats.bluffWin;
+      document.getElementById('stat-doubt').textContent = game.stats.doubtWin;
+
+      const rematchBtn = document.getElementById('result-rematch-btn');
+      rematchBtn.disabled = false;
+      rematchBtn.textContent = 'もう一度戦う';
+
+      document.getElementById('result-modal').classList.remove('hidden');
     }
 
-    function showTurnToast(text, tone = 'gold') {
-      const box = document.getElementById('turn-toast');
-      if (!box) return;
-      const borderCls = tone === 'crimson'
-        ? 'border-[#be123c] bg-[#4c0519]/95 text-rose-100'
-        : 'border-[#f3e5ab] bg-slate-950/95 text-[#f3e5ab]';
-      box.innerHTML = `
-        <div class="animate-toast px-4 py-1.5 rounded-full border-2 ${borderCls} text-xs sm:text-sm font-black shadow-2xl">
-          ${text}
-        </div>
-      `;
-    }
+    window.handleResultRematch = async function () {
+      AudioFX.tap();
+      if (game.mode === 'online' && onlineState.active) {
+        if (onlineState.rematchRequestedByMe) return;
+        onlineState.rematchRequestedByMe = true;
+        const rematchBtn = document.getElementById('result-rematch-btn');
+        rematchBtn.disabled = true;
+        rematchBtn.textContent = '相手の承諾待ち...';
+        try {
+          const field = onlineState.role === 'host' ? 'rematch.host' : 'rematch.guest';
+          await fbApi.updateDoc(getRoomDocRef(onlineState.roomCode), {
+            [field]: true,
+            updatedAt: Date.now()
+          });
+        } catch (err) {
+          console.error('Rematch request error:', err);
+          onlineState.rematchRequestedByMe = false;
+          rematchBtn.disabled = false;
+          rematchBtn.textContent = 'もう一度戦う';
+        }
+        return;
+      }
 
-    function showResultBanner(text, tone = 'gold') {
-      const box = document.getElementById('result-banner');
-      if (!box) return;
-      const borderCls = tone === 'crimson'
-        ? 'border-[#f3e5ab] bg-gradient-to-r from-[#4c0519] via-[#be123c] to-[#4c0519] text-white'
-        : 'border-[#f3e5ab] bg-gradient-to-r from-slate-950 via-amber-950 to-slate-950 text-[#f3e5ab]';
-      box.innerHTML = `
-        <div class="animate-toast px-4 py-2 rounded-xl border-2 ${borderCls} text-xs sm:text-base font-black shadow-2xl">
-          ${text}
-        </div>
-      `;
-    }
-
-    function triggerScreenShake() {
-      const root = document.getElementById('app-root');
-      if (!root) return;
-      root.classList.remove('animate-shake');
-      void root.offsetWidth;
-      root.classList.add('animate-shake');
-    }
+      document.getElementById('result-modal').classList.add('hidden');
+      AudioFX.start();
+      initCpuGame(selectedCpuKey);
+    };
 
     /* ---------- Initial Boot ---------- */
     window.addEventListener('DOMContentLoaded', () => {
       syncAudioButtons();
-      const sebAvatar = document.getElementById('select-avatar-sebastian');
-      const lupAvatar = document.getElementById('select-avatar-lupin');
-      const morAvatar = document.getElementById('select-avatar-morgana');
-      if (sebAvatar) sebAvatar.innerHTML = SVG_ICONS.avatarSebastian();
-      if (lupAvatar) lupAvatar.innerHTML = SVG_ICONS.avatarLupin();
-      if (morAvatar) morAvatar.innerHTML = SVG_ICONS.avatarMorgana();
-      showScreen('title-screen');
+      const sebBox = document.getElementById('select-avatar-sebastian');
+      const lupBox = document.getElementById('select-avatar-lupin');
+      const morBox = document.getElementById('select-avatar-morgana');
+      if (sebBox) sebBox.innerHTML = SVG_ICONS.avatarSebastian('w-full h-full');
+      if (lupBox) lupBox.innerHTML = SVG_ICONS.avatarLupin('w-full h-full');
+      if (morBox) morBox.innerHTML = SVG_ICONS.avatarMorgana('w-full h-full');
       initFirebase();
     });
   </script>
