@@ -183,6 +183,11 @@
         0 6px 0 #4c0519,
         0 14px 28px rgba(0, 0, 0, 0.95);
     }
+
+    /* Ensure hidden modals never block screen taps even before Tailwind CDN finishes loading */
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body id="app-root" class="h-[100dvh] w-screen overflow-hidden relative">
@@ -341,7 +346,7 @@
 
     <!-- Footer -->
     <div class="text-[10px] sm:text-xs text-slate-500 font-cinzel tracking-widest z-10 shrink-0 pt-1">
-      PHANTOM AUCTION — CPU &amp; ONLINE EDITION (v4.2)
+      PHANTOM AUCTION — CPU &amp; ONLINE EDITION (v4.3)
     </div>
   </section>
 
@@ -1379,10 +1384,10 @@
     };
 
     window.openCpuSelectScreen = function () {
+      switchScreen('cpu-select');
+      selectOpponent(state.selectedOpponent || 'sebastian', true);
       AudioFX.unlock();
       AudioFX.tap();
-      selectOpponent(state.selectedOpponent || 'sebastian', true);
-      switchScreen('cpu-select');
     };
 
     window.selectOpponent = function (key, silent = false) {
@@ -1401,21 +1406,21 @@
     };
 
     window.startCpuMatchFromSelect = function () {
-      AudioFX.unlock();
-      AudioFX.start();
       state.mode = 'cpu';
       initCpuMatch();
       switchScreen('game');
+      AudioFX.unlock();
+      AudioFX.start();
     };
 
     window.openOnlineRoomScreen = async function () {
-      AudioFX.unlock();
-      AudioFX.tap();
       state.mode = 'online';
       document.getElementById('online-entry-box').classList.remove('hidden');
       document.getElementById('online-lobby-box').classList.add('hidden');
       hideOnlineMsg();
       switchScreen('online-room');
+      AudioFX.unlock();
+      AudioFX.tap();
       await initFirebaseRealtime();
     };
 
@@ -2795,4 +2800,209 @@
 
       safeTimeout(() => {
         overlay.classList.add('hidden');
-        overlay.classList.re
+        overlay.classList.remove('animate-doubt-fade');
+        inner.classList.remove('animate-doubt-slam');
+      }, 1150);
+    }
+
+    function triggerScreenShake() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      root.classList.remove('animate-shake');
+      void root.offsetWidth;
+      root.classList.add('animate-shake');
+      safeTimeout(() => {
+        root.classList.remove('animate-shake');
+      }, 450);
+    }
+
+    function finishMatch(playerWon) {
+      game.phase = 'gameover';
+      renderGameScreen();
+
+      const badge = document.getElementById('result-badge');
+      const title = document.getElementById('result-title');
+      const desc = document.getElementById('result-desc');
+
+      if (playerWon) {
+        AudioFX.win();
+        badge.textContent = 'VICTORY';
+        badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#d4af37] text-[#0b0f19]';
+        title.textContent = 'あなたの勝利！';
+        title.className = 'text-2xl sm:text-3xl font-black text-[#f3e5ab]';
+        desc.textContent = '見事な読み合いで相手のライフを0にしました！';
+      } else {
+        AudioFX.lose();
+        badge.textContent = 'DEFEAT';
+        badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-rose-600 text-white';
+        title.textContent = '敗北……';
+        title.className = 'text-2xl sm:text-3xl font-black text-rose-400';
+        desc.textContent = 'ライフが0になりました。次の勝負で雪辱を果たしましょう！';
+      }
+
+      document.getElementById('stat-turn').textContent = String(game.turn);
+      document.getElementById('stat-bluff').textContent = String(game.stats.bluffSuccess);
+      document.getElementById('stat-doubt').textContent = String(game.stats.doubtSuccess);
+
+      const rematchBtn = document.getElementById('result-rematch-btn');
+      rematchBtn.disabled = false;
+      rematchBtn.textContent = 'もう一度戦う';
+
+      document.getElementById('result-modal').classList.remove('hidden');
+    }
+
+    window.handleResultRematch = function () {
+      if (state.mode === 'cpu') {
+        AudioFX.start();
+        initCpuMatch();
+        return;
+      }
+
+      if (state.mode === 'online' && online.roomRef) {
+        AudioFX.start();
+        const rematchBtn = document.getElementById('result-rematch-btn');
+        rematchBtn.disabled = true;
+        rematchBtn.textContent = '再戦準備中...';
+
+        const deck = createShuffledDeck();
+        const hostHand = deck.splice(0, HAND_SIZE);
+        const guestHand = deck.splice(0, HAND_SIZE);
+
+        online.roomRef.update({
+          turn: 1,
+          leadRole: 'host',
+          stage: 'lead_turn',
+          hostHp: MAX_HP,
+          guestHp: MAX_HP,
+          deck: deck,
+          hostHand: hostHand,
+          guestHand: guestHand,
+          leadCard: null,
+          leadDeclare: null,
+          respCard: null,
+          actionType: null,
+          resultData: null
+        });
+      }
+    };
+
+    /* ---------- Modal Controls ---------- */
+    window.openRulesModal = function () {
+      AudioFX.tap();
+      document.getElementById('rules-modal').classList.remove('hidden');
+    };
+
+    window.closeRulesModal = function () {
+      AudioFX.tap();
+      document.getElementById('rules-modal').classList.add('hidden');
+    };
+
+    window.openDeckModal = function () {
+      AudioFX.tap();
+      const grid = document.getElementById('deck-counter-grid');
+      if (grid) {
+        grid.innerHTML = CARD_DEFS.map(def => {
+          const inMyGrave = game.playerGrave.filter(id => id === def.id).length;
+          const undisclosed = Math.max(0, 2 - inMyGrave);
+          const isSpecial = def.type === 'special';
+          return `
+            <div class="rounded-xl bg-slate-950 border ${isSpecial ? 'border-amber-500/45' : 'border-slate-800'} p-2 flex flex-col justify-between gap-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-black ${isSpecial ? 'text-[#f3e5ab]' : 'text-white'}">${def.name}</span>
+                <span class="text-[10px] font-bold text-slate-400">計2枚</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] pt-1 border-t border-slate-800/80">
+                <span class="text-sky-300 font-bold">未公開: ${undisclosed}</span>
+                <span class="text-amber-300 font-bold">自墓地: ${inMyGrave}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('deck-modal').classList.remove('hidden');
+    };
+
+    window.closeDeckModal = function () {
+      AudioFX.tap();
+      document.getElementById('deck-modal').classList.add('hidden');
+    };
+
+    window.confirmLeaveToTitle = function () {
+      if (game.phase === 'gameover') {
+        returnToTitleScreen();
+        return;
+      }
+      AudioFX.tap();
+      document.getElementById('confirm-title').textContent = 'タイトルへ戻る';
+      document.getElementById('confirm-message').textContent = '現在の対戦を終了してタイトル画面へ戻りますか？';
+      const okBtn = document.getElementById('confirm-ok-btn');
+      okBtn.onclick = function () {
+        closeConfirmModal();
+        returnToTitleScreen();
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    };
+
+    window.closeConfirmModal = function () {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    };
+
+    /* ---------- Initial Boot ---------- */
+    function bindTitleButtons() {
+      const bindTap = (id, handler) => {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.bound === '1') return;
+        el.dataset.bound = '1';
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          handler();
+        });
+      };
+      bindTap('title-cpu-btn', window.openCpuSelectScreen);
+      bindTap('title-online-btn', window.openOnlineRoomScreen);
+      bindTap('title-rules-btn', window.openRulesModal);
+      bindTap('title-sfx-btn', window.toggleAudio);
+    }
+
+    function bootApp() {
+      syncAudioButtonsUI();
+      bindTitleButtons();
+
+      // Render CPU Opponent Selection Avatars
+      const sebSlot = document.getElementById('select-avatar-sebastian');
+      const lupSlot = document.getElementById('select-avatar-lupin');
+      const morSlot = document.getElementById('select-avatar-morgana');
+      if (sebSlot) sebSlot.innerHTML = getUniqueSvg(OPPONENTS.sebastian.avatar, 'sel-seb');
+      if (lupSlot) lupSlot.innerHTML = getUniqueSvg(OPPONENTS.lupin.avatar, 'sel-lup');
+      if (morSlot) morSlot.innerHTML = getUniqueSvg(OPPONENTS.morgana.avatar, 'sel-mor');
+
+      // Allow Enter key to submit room code
+      const joinInput = document.getElementById('join-room-input');
+      if (joinInput) {
+        joinInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            joinOnlineRoom();
+          }
+        });
+      }
+
+      // Check invite URL ?room=XXXX
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = (params.get('room') || '').trim();
+        if (/^\d{4}$/.test(roomParam) && joinInput) {
+          joinInput.value = roomParam;
+          openOnlineRoomScreen();
+        }
+      } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
