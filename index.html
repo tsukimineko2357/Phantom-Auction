@@ -778,8 +778,15 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    /* Optional default Firebase config (leave null to use environment __firebase_config) */
-    const DEFAULT_FIREBASE_CONFIG = null;
+    /* Your web app's Firebase configuration */
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB-s9xqsXzC6PMb2vKprecskFR3gcXqdCA",
+      authDomain: "phantom-auction.firebaseapp.com",
+      projectId: "phantom-auction",
+      storageBucket: "phantom-auction.firebasestorage.app",
+      messagingSenderId: "571584442119",
+      appId: "1:571584442119:web:b591263b3168f489f29fa2"
+    };
 
     /* ---------- Inline SVG Icon Library (Custom Proposal Set, Unique ID Safe) ---------- */
     let svgUidSeq = 0;
