@@ -765,7 +765,7 @@
               <ul class="list-disc list-inside ml-4 text-slate-400">
                 <li>伏せ札が <strong class="text-amber-300">道化師</strong> なら罠発動！ダウトした側に <strong class="text-amber-300">2ダメージ</strong>。</li>
                 <li>宣言通り（真実）ならダウトした側に1ダメージ。</li>
-                <li>嘘（ブラフ）なら出した側に1ダメージ。</li>
+                <li>嘘（ブラフ）なら出した側に <strong class="text-rose-400">2ダメージ</strong>。</li>
               </ul>
             </li>
           </ol>
@@ -2367,15 +2367,15 @@
           }
         } else {
           winnerSide = doubterSide;
-          dmg = 1;
+          dmg = 2;
           statType = 'doubtWin';
           if (doubterSide === 'player') {
             tone = 'gold';
-            bannerText = 'ダウト成功！ 嘘を見破り相手に1ダメージ！';
+            bannerText = 'ダウト成功！ 嘘を見破り相手に2ダメージ！';
             if (game.mode === 'cpu') document.getElementById('cpu-speech').textContent = opp.lines.caught;
           } else {
             tone = 'crimson';
-            bannerText = 'ダウトされた！ 嘘がバレてあなたに1ダメージ！';
+            bannerText = 'ダウトされた！ 嘘がバレてあなたに2ダメージ！';
             if (game.mode === 'cpu') document.getElementById('cpu-speech').textContent = opp.lines.doubtWin;
           }
         }
