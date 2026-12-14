@@ -1107,7 +1107,14 @@
           doubtCall: '「おや？ その宣言には矛盾がございますな……ダウト！」',
           doubtWin: '「やはり計算通り。その嘘、見抜かせていただきました。」',
           doubtLose: '「見誤りましたか……お見事な立ち回りです。」',
+          bluffCaught: '「むむ……私のブラフを見破られるとは、お見逸れいたしました。」',
+          truthDefended: '「疑いすぎも命取りでございますよ。宣言通り、紛れもない真実です。」',
+          jesterTrapWin: '「お気の毒に……それは道化師の罠でございます。」',
+          jesterTrapLose: '「なっ……！？ 道化師の罠だったとは、不覚を取りました……！」',
           believe: '「その宣言を信じ、手札で受けて立ちましょう。」',
+          turnWin: '「こちらの札が上回りましたな。手堅く一本いただきます。」',
+          turnLose: '「くっ……読み負けましたか。見事な一手です。」',
+          turnDraw: '「ほう、互角の読み合いですな。ここは痛み分けと参りましょう。」',
           win: '「計算通りの結果でございます。」',
           lose: '「むむ……一歩及ばず、ですな。」'
         }
@@ -1126,7 +1133,14 @@
           doubtCall: '「ハハッ！ 目が泳いでるぜ！ そいつは嘘だ、ダウト！」',
           doubtWin: '「見抜いたぜ！ 怪盗の目はごまかせないのさ！」',
           doubtLose: '「チッ、マジかよ！ 素直すぎて逆に読めなかったぜ！」',
+          bluffCaught: '「おっと、バレちまったか！ さすがに目が利くじゃねえか！」',
+          truthDefended: '「ハハッ、引っかかったな！ 疑心暗鬼ってやつだぜ！」',
+          jesterTrapWin: '「ビンゴ！ 道化師のトラップにようこそ、だぜ！」',
+          jesterTrapLose: '「うわっと！？ マジかよ、道化師を仕込んでやがったのか！」',
           believe: '「面白い！ 俺の切り札とどっちが上か勝負しようぜ！」',
+          turnWin: '「ハハッ！ 勝負ありだぜ！ 俺のカードの勝ちだな！」',
+          turnLose: '「ちくしょう、そっちの方が上かよ！ 痛え一撃だぜ……！」',
+          turnDraw: '「おっと、引き分けか！ なかなか楽しませてくれるじゃねえか！」',
           win: '「怪盗のショータイムはまだまだこれからだぜ！」',
           lose: '「やられたな……だが次の手品で倍返しだ！」'
         }
@@ -1145,7 +1159,14 @@
           doubtCall: '「その言葉、偽りの香りがするわね……ダウトよ！」',
           doubtWin: '「ふふ、水晶は全てお見通しだったようね。」',
           doubtLose: '「あらあら、嘘じゃなかったの？ 意地悪な人ね……。」',
+          bluffCaught: '「まあ、私の幻惑を見破るなんて……少し見直したわ。」',
+          truthDefended: '「ふふふ、疑い深い人ね。今の言葉に偽りはなかったのに……。」',
+          jesterTrapWin: '「うふふ、道化師の罠に落ちたわね。痛いお仕置きよ？」',
+          jesterTrapLose: '「きゃっ……！ まさか道化師の罠を張っていたなんて……！」',
           believe: '「逃がさないわよ。運命の扉を開けましょう！」',
+          turnWin: '「ふふ、私の魔力の方が一枚上手だったようね。」',
+          turnLose: '「っ……！ やられたわね、次は容赦しないから。」',
+          turnDraw: '「あら、同じ運命を辿ったみたいね。次はどちらが勝つかしら？」',
           win: '「ふふふ、私の掌の上で踊らされていたのね？」',
           lose: '「きゃっ……！ なかなか鋭い目をしているじゃない。」'
         }
@@ -2637,12 +2658,12 @@
             triggerScreenShake();
             if (doubter === 'player') {
               game.player.hp = Math.max(0, game.player.hp - 2);
-              document.getElementById('cpu-speech').textContent = '「ふふ、道化師の罠にかかりましたね！ 2ダメージです！」';
+              document.getElementById('cpu-speech').textContent = op.lines.jesterTrapWin;
               showResultBanner('道化師の罠発動！ あなたに 2 ダメージ！', 'red');
             } else {
               game.cpu.hp = Math.max(0, game.cpu.hp - 2);
               game.stats.bluffWin++;
-              document.getElementById('cpu-speech').textContent = '「なっ……！？ 道化師の罠だったとは……！」';
+              document.getElementById('cpu-speech').textContent = op.lines.jesterTrapLose;
               showResultBanner('道化師の罠成功！ 相手に 2 ダメージ！', 'gold');
             }
           } else if (isTruth) {
@@ -2650,7 +2671,7 @@
             triggerScreenShake();
             if (doubter === 'player') {
               game.player.hp = Math.max(0, game.player.hp - 1);
-              document.getElementById('cpu-speech').textContent = op.lines.doubtLose;
+              document.getElementById('cpu-speech').textContent = op.lines.truthDefended;
               showResultBanner('宣言は真実だった！ あなたに 1 ダメージ', 'red');
             } else {
               game.cpu.hp = Math.max(0, game.cpu.hp - 1);
@@ -2667,7 +2688,7 @@
             } else {
               game.cpu.hp = Math.max(0, game.cpu.hp - 1);
               game.stats.doubtWin++;
-              document.getElementById('cpu-speech').textContent = op.lines.doubtWin;
+              document.getElementById('cpu-speech').textContent = op.lines.bluffCaught;
               showResultBanner('ダウト成功！ 相手の嘘を見破り 1 ダメージ！', 'gold');
             }
           }
@@ -2714,6 +2735,7 @@
     }
 
     function resolveShowdownBattleCpu() {
+      const op = OPPONENTS[game.cpu.key];
       game.field.leadRevealed = true;
       game.field.respRevealed = true;
       game.ui.flipLeadNext = true;
@@ -2735,13 +2757,16 @@
           if (game.lead === 'player' && game.field.leadCard.id !== game.field.declareId) {
             game.stats.bluffWin++;
           }
+          document.getElementById('cpu-speech').textContent = op.lines.turnLose;
           showResultBanner(`${res.reason} 相手に 1 ダメージ！`, 'gold');
         } else if (res.winner === 'cpu') {
           AudioFX.hit();
           triggerScreenShake();
           game.player.hp = Math.max(0, game.player.hp - 1);
+          document.getElementById('cpu-speech').textContent = op.lines.turnWin;
           showResultBanner(`${res.reason} あなたに 1 ダメージ`, 'red');
         } else {
+          document.getElementById('cpu-speech').textContent = op.lines.turnDraw;
           showResultBanner(`${res.reason}（ノーダメージ）`, 'cyan');
         }
 
