@@ -174,20 +174,75 @@
 
   <!-- ==================== 1. TITLE SCREEN (#title-screen) ==================== -->
   <section id="title-screen" class="flex flex-col justify-between items-center h-[100dvh] w-full px-3 sm:px-6 py-3 sm:py-5 overflow-hidden relative">
-    <!-- Subtle Geometric Background Watermarks (SVG) -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden select-none opacity-[0.04] text-[#d4af37]">
-      <svg class="absolute top-14 left-6 w-24 h-24 sm:w-36 sm:h-36 -rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 7 4 10.5 4 14.5C4 17.5 6.4 19.5 9 19.5C10.4 19.5 11.4 18.9 12 18C12.6 18.9 13.6 19.5 15 19.5C17.6 19.5 20 17.5 20 14.5C20 10.5 15 7 12 2ZM10 20L9 22H15L14 20H10Z"/></svg>
-      <svg class="absolute top-20 right-6 w-24 h-24 sm:w-36 sm:h-36 rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/></svg>
-      <svg class="absolute bottom-16 left-8 w-24 h-24 sm:w-36 sm:h-36 rotate-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L20 12L12 22L4 12L12 2Z"/></svg>
-      <svg class="absolute bottom-14 right-8 w-24 h-24 sm:w-36 sm:h-36 -rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C9.8 3 8 4.8 8 7C8 7.9 8.3 8.7 8.8 9.4C8.4 9.3 7.9 9.2 7.5 9.2C5.3 9.2 3.5 11 3.5 13.2C3.5 15.4 5.3 17.2 7.5 17.2C9.2 17.2 10.7 16.1 11.2 14.6L10 21H14L12.8 14.6C13.3 16.1 14.8 17.2 16.5 17.2C18.7 17.2 20.5 15.4 20.5 13.2C20.5 11 18.7 9.2 16.5 9.2C16.1 9.2 15.6 9.3 15.2 9.4C15.7 8.7 16 7.9 16 7C16 4.8 14.2 3 12 3Z"/></svg>
+    <!-- Special Card Motifs & Gothic Emblem Background (SVG) -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden select-none flex items-center justify-center">
+      <!-- Ambient Radial Glows (Crimson / Violet / Gold) -->
+      <div class="absolute w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full bg-purple-600/10 blur-3xl"></div>
+      <div class="absolute -left-20 top-1/4 w-64 h-64 rounded-full bg-rose-600/10 blur-3xl"></div>
+      <div class="absolute -right-20 bottom-1/4 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+      <!-- Center Grand Crest: Standing Mirror Arch + Crossed Assassin Knives + Jester Cap Silhouette -->
+      <svg class="w-[330px] h-[330px] sm:w-[500px] sm:h-[500px] opacity-[0.18]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="title-crest-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4c2"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#78550d"/>
+          </linearGradient>
+          <linearGradient id="title-crest-purple" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c084fc" stop-opacity="0.45"/>
+            <stop offset="60%" stop-color="#7e22ce" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#1e1033" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="title-crest-crimson" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fda4af"/>
+            <stop offset="50%" stop-color="#f43f5e"/>
+            <stop offset="100%" stop-color="#881337"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Outer Mystic Astrolabe Rings -->
+        <circle cx="200" cy="205" r="176" stroke="url(#title-crest-gold)" stroke-width="1" stroke-dasharray="4 6"/>
+        <circle cx="200" cy="205" r="154" stroke="url(#title-crest-gold)" stroke-width="1.4"/>
+        <polygon points="200,24 376,205 200,386 24,205" stroke="url(#title-crest-gold)" stroke-width="0.9" opacity="0.6"/>
+
+        <!-- Crossed Assassin Knives (Left-Top to Right-Bottom & Right-Top to Left-Bottom) -->
+        <g opacity="0.9">
+          <!-- Knife 1 -->
+          <path d="M56 64 C92 78, 148 124, 192 176 L176 192 C124 148, 78 92, 56 64 Z" fill="url(#title-crest-crimson)" fill-opacity="0.35" stroke="url(#title-crest-crimson)" stroke-width="1.8"/>
+          <line x1="76" y1="84" x2="184" y2="192" stroke="#ffe4e6" stroke-width="1.4"/>
+          <path d="M266 286 L326 346 L338 334 L278 274 Z" fill="#1e1b2e" stroke="url(#title-crest-gold)" stroke-width="1.8"/>
+          <path d="M254 294 L294 254" stroke="url(#title-crest-gold)" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Knife 2 -->
+          <path d="M344 64 C308 78, 252 124, 208 176 L224 192 C276 148, 322 92, 344 64 Z" fill="url(#title-crest-crimson)" fill-opacity="0.35" stroke="url(#title-crest-crimson)" stroke-width="1.8"/>
+          <line x1="324" y1="84" x2="216" y2="192" stroke="#ffe4e6" stroke-width="1.4"/>
+          <path d="M134 286 L74 346 L62 334 L122 274 Z" fill="#1e1b2e" stroke="url(#title-crest-gold)" stroke-width="1.8"/>
+          <path d="M146 294 L106 254" stroke="url(#title-crest-gold)" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Center Tall Standing Mirror Arch (Violet Glass Motif) -->
+        <path d="M136 334 L136 168 A64 64 0 0 1 264 168 L264 334 Z" fill="url(#title-crest-purple)" stroke="url(#title-crest-gold)" stroke-width="2.4"/>
+        <path d="M148 324 L148 170 A52 52 0 0 1 252 170 L252 324 Z" stroke="#c084fc" stroke-width="1.3" opacity="0.85"/>
+        <!-- Diagonal Mirror Reflections -->
+        <line x1="156" y1="186" x2="216" y2="126" stroke="#f3e8ff" stroke-width="2" opacity="0.65"/>
+        <line x1="156" y1="234" x2="244" y2="146" stroke="#f3e8ff" stroke-width="1.3" opacity="0.45"/>
+
+        <!-- Crowned Jester Three-Pronged Cap Silhouette at Top of Mirror -->
+        <path d="M152 114 C132 82, 128 54, 148 44 C162 58, 174 76, 186 96 Z" fill="#7e22ce" fill-opacity="0.45" stroke="url(#title-crest-gold)" stroke-width="1.8"/>
+        <path d="M248 114 C268 82, 272 54, 252 44 C238 58, 226 76, 214 96 Z" fill="#d4af37" fill-opacity="0.35" stroke="url(#title-crest-gold)" stroke-width="1.8"/>
+        <path d="M174 104 C182 64, 192 38, 200 38 C208 38, 218 64, 226 104 Z" fill="#d4af37" fill-opacity="0.45" stroke="url(#title-crest-gold)" stroke-width="1.8"/>
+        <circle cx="144" cy="43" r="5" fill="#fef08a"/>
+        <circle cx="200" cy="34" r="6" fill="#f43f5e" stroke="#fef08a" stroke-width="1.4"/>
+        <circle cx="256" cy="43" r="5" fill="#c084fc"/>
+      </svg>
+
+      <!-- Corner Card Suit Watermarks -->
+      <svg class="absolute top-14 left-5 w-16 h-16 sm:w-24 sm:h-24 -rotate-12 opacity-[0.05] text-[#d4af37]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 7 4 10.5 4 14.5C4 17.5 6.4 19.5 9 19.5C10.4 19.5 11.4 18.9 12 18C12.6 18.9 13.6 19.5 15 19.5C17.6 19.5 20 17.5 20 14.5C20 10.5 15 7 12 2ZM10 20L9 22H15L14 20H10Z"/></svg>
+      <svg class="absolute bottom-14 right-5 w-16 h-16 sm:w-24 sm:h-24 -rotate-12 opacity-[0.05] text-[#d4af37]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L20 12L12 22L4 12L12 2Z"/></svg>
     </div>
 
     <!-- Top Utility Bar -->
-    <div style="padding-left: 56px;" class="w-full max-w-4xl flex items-center justify-between gap-2 z-10 shrink-0">
-      <span class="px-2.5 py-1 rounded-full bg-slate-900/95 border border-amber-500/45 text-[10px] sm:text-xs font-extrabold text-[#f3e5ab] flex items-center gap-1.5 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#d4af37] animate-pulse"></span>
-        1 vs 1 BATTLE
-      </span>
+    <div style="padding-left: 56px;" class="w-full max-w-4xl flex items-center justify-end gap-2 z-10 shrink-0">
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" onclick="openRulesModal()"
           class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#f3e5ab] cursor-pointer transition shadow whitespace-nowrap flex items-center gap-1.5">
@@ -203,45 +258,81 @@
     </div>
 
     <!-- Center Emblem & Mode Entry Buttons -->
-    <div class="w-full max-w-2xl flex flex-col items-center text-center my-auto gap-5 sm:gap-7 z-10">
-      <div class="w-full px-1">
-        <div class="inline-block px-3.5 py-0.5 rounded-full bg-slate-900/90 border border-amber-500/50 text-[9px] sm:text-xs font-cinzel font-extrabold tracking-[0.2em] sm:tracking-[0.28em] text-[#d4af37] mb-1.5">
+    <div class="w-full max-w-4xl flex flex-col items-center text-center my-auto gap-7 sm:gap-10 z-10">
+      <div class="w-full px-1 flex flex-col items-center">
+        <div class="inline-block px-3.5 sm:px-4 py-1 rounded-full bg-slate-900/90 border border-amber-500/50 text-[10px] sm:text-xs font-cinzel font-extrabold tracking-[0.22em] sm:tracking-[0.3em] text-[#d4af37] mb-2.5 sm:mb-3">
           PSYCHOLOGICAL BLUFF CARD GAME
         </div>
-        <h1 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-black tracking-wider gold-gradient-text leading-tight">
+        <h1 class="font-cinzel text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-black tracking-wider gold-gradient-text leading-[1.06]">
           PHANTOM AUCTION
         </h1>
-        <p class="font-serif-jp text-sm sm:text-lg font-bold text-[#f3e5ab] tracking-wider mt-1">
-          ファントム・オークション — 伏せ札ブラフ心理戦
+
+        <!-- Ornamental Divider Featuring 3 Special Card Motifs (Assassin Blade / Violet Mirror / Jester Mask) -->
+        <div class="flex items-center justify-center gap-2.5 sm:gap-3.5 my-2.5 sm:my-3.5 w-full max-w-md">
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/75 to-[#d4af37]"></div>
+          <!-- Motif 1: Assassin Dagger Emblem -->
+          <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-rose-950/80 border border-rose-400/70 flex items-center justify-center shadow-[0_0_10px_rgba(244,63,94,0.35)]" title="暗殺者モチーフ">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none">
+              <path d="M20 4C16 5 11 9 7 14L10 17C15 13 19 8 20 4Z" fill="#f8fafc" stroke="#fb7185" stroke-width="1.2"/>
+              <path d="M6 12L12 18" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8 16L4 20" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- Motif 2: Jester Two-Tone Mask Emblem -->
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-950/85 border border-[#f3e5ab]/85 flex items-center justify-center shadow-[0_0_12px_rgba(212,175,55,0.45)]" title="道化師モチーフ">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M5 10C3 7 3 4 5 3C7 5 8 7 9 9Z" fill="#a855f7"/>
+              <path d="M19 10C21 7 21 4 19 3C17 5 16 7 15 9Z" fill="#facc15"/>
+              <path d="M9 9C10 5 11 3 12 3C13 3 14 5 15 9Z" fill="#facc15"/>
+              <path d="M6 10L12 9L12 20C8.5 19 6 15.5 6 10Z" fill="#f8fafc"/>
+              <path d="M12 9L18 10C18 15.5 15.5 19 12 20Z" fill="#312e81"/>
+              <path d="M8.5 15.5Q12 18.5 15.5 15.5" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- Motif 3: Violet Standing Mirror Emblem -->
+          <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-purple-950/80 border border-purple-400/75 flex items-center justify-center shadow-[0_0_10px_rgba(192,132,252,0.4)]" title="鏡モチーフ">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none">
+              <path d="M7 20V10A5 5 0 0 1 17 10V20Z" fill="#a855f7" fill-opacity="0.45" stroke="#e9d5ff" stroke-width="1.6"/>
+              <line x1="9.5" y1="11" x2="14" y2="6.5" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent via-[#d4af37]/75 to-[#d4af37]"></div>
+        </div>
+
+        <p class="font-serif-jp text-lg sm:text-2xl md:text-[1.7rem] font-black text-[#f3e5ab] tracking-[0.12em]">
+          ファントム・オークション
+        </p>
+        <p class="font-serif-jp text-xs sm:text-sm font-bold text-amber-300/85 tracking-[0.2em] mt-1">
+          — 伏せ札ブラフ心理戦 —
         </p>
       </div>
 
-      <!-- Mode Selection Buttons (Opens Dedicated Screen) -->
-      <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 px-1">
+      <!-- Mode Selection Buttons (Always Side-by-Side) -->
+      <div class="w-full max-w-xl grid grid-cols-2 gap-2.5 sm:gap-5 px-1">
         <!-- CPU Mode Button -->
         <button type="button" onclick="openCpuSelectScreen()"
-          class="group rounded-2xl bg-gradient-to-b from-amber-500/20 via-slate-900/95 to-slate-950 border-2 border-[#d4af37] hover:border-[#f3e5ab] p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-3 shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:shadow-[0_0_32px_rgba(212,175,55,0.5)] active:scale-[0.98] transition cursor-pointer">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/15 border border-amber-400/60 flex items-center justify-center text-[#f3e5ab] group-hover:scale-105 transition">
-            <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          class="group rounded-2xl bg-gradient-to-b from-amber-500/20 via-slate-900/95 to-slate-950 border-2 border-[#d4af37] hover:border-[#f3e5ab] p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:shadow-[0_0_32px_rgba(212,175,55,0.5)] active:scale-[0.98] transition cursor-pointer">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/15 border border-amber-400/60 flex items-center justify-center text-[#f3e5ab] group-hover:scale-105 transition shrink-0">
+            <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="4" width="16" height="16" rx="2"/>
               <rect x="9" y="9" width="6" height="6"/>
               <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
             </svg>
           </div>
-          <div class="text-base sm:text-lg font-black text-[#f3e5ab] tracking-wide">CPU対戦</div>
+          <div class="text-[13px] sm:text-lg font-black text-[#f3e5ab] tracking-wide whitespace-nowrap">CPU対戦</div>
         </button>
 
         <!-- Online Mode Button -->
         <button type="button" onclick="openOnlineRoomScreen()"
-          class="group rounded-2xl bg-gradient-to-b from-sky-500/20 via-slate-900/95 to-slate-950 border-2 border-sky-400/85 hover:border-sky-300 p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-3 shadow-[0_0_24px_rgba(56,189,248,0.24)] hover:shadow-[0_0_32px_rgba(56,189,248,0.45)] active:scale-[0.98] transition cursor-pointer">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-500/15 border border-sky-400/60 flex items-center justify-center text-sky-300 group-hover:scale-105 transition">
-            <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          class="group rounded-2xl bg-gradient-to-b from-sky-500/20 via-slate-900/95 to-slate-950 border-2 border-sky-400/85 hover:border-sky-300 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 shadow-[0_0_24px_rgba(56,189,248,0.24)] hover:shadow-[0_0_32px_rgba(56,189,248,0.45)] active:scale-[0.98] transition cursor-pointer">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-sky-500/15 border border-sky-400/60 flex items-center justify-center text-sky-300 group-hover:scale-105 transition shrink-0">
+            <svg class="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
               <line x1="2" y1="12" x2="22" y2="12"/>
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
             </svg>
           </div>
-          <div class="text-base sm:text-lg font-black text-sky-200 tracking-wide">オンライン対戦</div>
+          <div class="text-[13px] sm:text-lg font-black text-sky-200 tracking-wide whitespace-nowrap">オンライン対戦</div>
         </button>
       </div>
     </div>
