@@ -635,8 +635,8 @@
         <!-- Transient Result Popup Banner -->
         <div id="result-banner" class="pointer-events-none absolute inset-x-0 top-9 lg:top-12 z-20 flex justify-center px-3"></div>
 
-        <!-- Row B: #battlefield-row (Mobile: Top Opponent Card / Center Declaration / Bottom Player Card | PC: Left Opponent / Compact Center Declaration / Right Player) -->
-        <div id="battlefield-row" class="flex flex-col lg:flex-row items-center justify-evenly lg:justify-around gap-1.5 lg:gap-3 flex-1 min-h-0">
+        <!-- Row B: #battlefield-row (Mobile: Centered Closer Cards & Compact Declaration / PC: Left Opponent / Compact Center Declaration / Right Player) -->
+        <div id="battlefield-row" class="flex flex-col lg:flex-row items-center justify-center lg:justify-around gap-2 sm:gap-2.5 lg:gap-3 flex-1 min-h-0">
           <!-- Upper (Mobile) / Left (PC) Slot: Opponent Field Card -->
           <div class="flex flex-row lg:flex-col items-center justify-center shrink-0 gap-2 lg:gap-0">
             <span id="opp-slot-label" class="w-11 sm:w-12 lg:w-auto text-right lg:text-center text-xs sm:text-sm font-extrabold text-slate-300 lg:mb-1.5">相手</span>
@@ -646,11 +646,11 @@
             <span aria-hidden="true" class="w-11 sm:w-12 lg:hidden"></span>
           </div>
 
-          <!-- Center Box: Declaration Display (Mobile: Unchanged Size & Position / PC: Compact) -->
-          <div class="w-full max-w-[260px] sm:max-w-xs lg:w-[164px] xl:w-[184px] lg:max-w-none lg:flex-none min-w-0 flex flex-col items-center justify-center text-center px-1 lg:px-0">
-            <div class="w-full rounded-xl bg-slate-950/95 border-2 border-amber-500/55 px-2.5 sm:px-4 lg:px-2.5 py-1.5 sm:py-2.5 lg:py-2 shadow-lg">
-              <div class="text-[10px] sm:text-xs lg:text-[11px] font-bold text-amber-400">現在の宣言</div>
-              <div id="declaration-text" class="text-base sm:text-xl lg:text-lg xl:text-xl font-black text-[#f3e5ab] mt-0.5 truncate">
+          <!-- Center Box: Declaration Display (Compact on both Mobile & PC) -->
+          <div class="w-full max-w-[196px] sm:max-w-[224px] lg:w-[164px] xl:w-[184px] lg:max-w-none lg:flex-none min-w-0 flex flex-col items-center justify-center text-center px-1 lg:px-0">
+            <div class="w-full rounded-xl bg-slate-950/95 border-2 border-amber-500/55 px-2.5 sm:px-3 lg:px-2.5 py-1 sm:py-1.5 lg:py-2 shadow-lg">
+              <div class="text-[9px] sm:text-[11px] font-bold text-amber-400">現在の宣言</div>
+              <div id="declaration-text" class="text-sm sm:text-base lg:text-lg xl:text-xl font-black text-[#f3e5ab] mt-0.5 truncate">
                 宣言待ち...
               </div>
             </div>
@@ -686,7 +686,7 @@
         <!-- Action Controls (PC Only: Placed Above Hand on Right Panel, Fixed Height to Prevent Hand Shift) -->
         <div id="action-controls-pc" class="hidden lg:flex lg:items-center lg:h-[48px] w-full shrink-0"></div>
 
-        <div id="player-hand-grid" class="w-full lg:max-w-[356px] lg:mx-auto lg:h-[298px] xl:h-[326px] lg:content-start grid grid-cols-4 lg:grid-cols-2 gap-2 sm:gap-3 lg:gap-2.5 pt-0.5 lg:pt-0 lg:my-auto"></div>
+        <div id="player-hand-grid" class="w-full lg:max-w-[304px] xl:max-w-[328px] lg:mx-auto lg:h-[264px] xl:h-[288px] lg:content-start grid grid-cols-4 lg:grid-cols-2 gap-2 sm:gap-3 lg:gap-2.5 pt-0.5 lg:pt-0 lg:my-auto"></div>
 
         <!-- Desktop-Only Subtle Hand Status Bar -->
         <div class="hidden lg:flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/80 pt-2.5">
@@ -1385,7 +1385,8 @@
         const urlRoom = params.get('room');
         if (urlRoom && /^\d{4}$/.test(urlRoom)) {
           showScreen('online-room-screen');
-          document.getElementById('join-room-input').value = urlRoom;
+          const joinInput = document.getElementById('join-room-input');
+          if (joinInput) joinInput.value = urlRoom;
           showOnlineBanner(`招待リンクから合言葉「${urlRoom}」を入力しました。「参加する」を押してください。`);
         }
       } catch (err) {
@@ -1527,18 +1528,137 @@
       confirmCallback = null;
     };
 
-    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-      const cb = confirmCallback;
-      closeConfirmModal();
-      if (typeof cb === 'function') cb();
-    });
-
     function closeAllModals() {
       ['rules-modal', 'deck-modal', 'result-modal', 'confirm-modal', 'declare-picker-overlay'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
     }
+
+    /* ---------- Rules, Deck Counter & Result Modals ---------- */
+    window.openRulesModal = function () {
+      AudioFX.tap();
+      const el = document.getElementById('rules-modal');
+      if (el) el.classList.remove('hidden');
+    };
+
+    window.closeRulesModal = function () {
+      AudioFX.tap();
+      const el = document.getElementById('rules-modal');
+      if (el) el.classList.add('hidden');
+    };
+
+    window.openDeckModal = function () {
+      AudioFX.tap();
+      const grid = document.getElementById('deck-counter-grid');
+      if (grid) {
+        grid.innerHTML = CARD_DEFS.map(def => {
+          const inGrave = game.grave.filter(c => c === def.id).length;
+          const unseen = Math.max(0, 2 - inGrave);
+          const isZero = unseen === 0;
+          const badgeHtml = def.kind === 'number'
+            ? `<span class="font-cinzel text-base sm:text-lg font-black ${def.power >= 8 ? 'text-[#f3e5ab]' : 'text-slate-100'}">${def.name}</span>`
+            : `<div class="flex items-center gap-1"><span class="w-4 h-4 shrink-0">${SVG_ICONS[def.iconKey]('w-full h-full')}</span><span class="text-xs font-black text-[#f3e5ab]">${def.name}</span></div>`;
+
+          return `
+            <div class="rounded-xl bg-slate-950 border ${isZero ? 'border-slate-800 opacity-50' : 'border-amber-500/40'} p-2 flex flex-col items-center justify-between gap-1 text-center">
+              <div class="h-6 flex items-center justify-center">${badgeHtml}</div>
+              <div class="w-full flex items-center justify-between text-[10px] font-bold pt-1 border-t border-slate-800/80">
+                <span class="${isZero ? 'text-slate-500' : 'text-emerald-300'}">未公開:${unseen}</span>
+                <span class="text-slate-400">墓地:${inGrave}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      const el = document.getElementById('deck-modal');
+      if (el) el.classList.remove('hidden');
+    };
+
+    window.closeDeckModal = function () {
+      AudioFX.tap();
+      const el = document.getElementById('deck-modal');
+      if (el) el.classList.add('hidden');
+    };
+
+    function openResultModal(playerWon, descText) {
+      if (playerWon) {
+        AudioFX.win();
+      } else {
+        AudioFX.lose();
+      }
+
+      const badge = document.getElementById('result-badge');
+      const title = document.getElementById('result-title');
+      const desc = document.getElementById('result-desc');
+
+      if (badge) {
+        if (playerWon) {
+          badge.textContent = 'VICTORY';
+          badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#d4af37] text-[#0b0f19]';
+        } else {
+          badge.textContent = 'DEFEAT';
+          badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#881337] border border-[#f3e5ab]/70 text-rose-100';
+        }
+      }
+      if (title) {
+        title.textContent = playerWon ? 'あなたの勝利！' : 'あなたの敗北…';
+        title.className = playerWon
+          ? 'text-2xl sm:text-3xl font-black text-[#f3e5ab]'
+          : 'text-2xl sm:text-3xl font-black text-rose-300';
+      }
+      if (desc) desc.textContent = descText || '';
+
+      const statTurn = document.getElementById('stat-turn');
+      const statBluff = document.getElementById('stat-bluff');
+      const statDoubt = document.getElementById('stat-doubt');
+      if (statTurn) statTurn.textContent = String(game.turn);
+      if (statBluff) statBluff.textContent = String(game.stats.bluffWin);
+      if (statDoubt) statDoubt.textContent = String(game.stats.doubtWin);
+
+      if (game.mode === 'cpu') {
+        const rematchBtn = document.getElementById('result-rematch-btn');
+        if (rematchBtn) {
+          rematchBtn.disabled = false;
+          rematchBtn.textContent = 'もう一度戦う';
+        }
+      }
+
+      const modal = document.getElementById('result-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    window.handleResultRematch = async function () {
+      AudioFX.tap();
+      if (game.mode === 'online') {
+        if (!fbReady || !onlineState.roomCode || !onlineState.role) return;
+        onlineState.rematchRequestedByMe = true;
+        const rematchBtn = document.getElementById('result-rematch-btn');
+        if (rematchBtn) {
+          rematchBtn.disabled = true;
+          rematchBtn.textContent = '相手の承諾待ち...';
+        }
+        try {
+          await fbApi.updateDoc(getRoomDocRef(onlineState.roomCode), {
+            [`rematch.${onlineState.role}`]: true,
+            updatedAt: Date.now()
+          });
+        } catch (err) {
+          console.error('Online rematch request error:', err);
+          onlineState.rematchRequestedByMe = false;
+          if (rematchBtn) {
+            rematchBtn.disabled = false;
+            rematchBtn.textContent = 'もう一度戦う';
+          }
+        }
+        return;
+      }
+
+      const modal = document.getElementById('result-modal');
+      if (modal) modal.classList.add('hidden');
+      AudioFX.start();
+      initCpuGame(game.cpu.key || selectedCpuKey);
+    };
 
     /* ---------- Online Matchmaking & Real-Time Firestore Sync ---------- */
     function cleanupOnlineSession() {
@@ -2351,7 +2471,6 @@
         if (!hand.length) return;
 
         let chosenIdx = Math.floor(Math.random() * hand.length);
-        // Morgana prefers playing Jester/Specials when available
         if (game.cpu.key === 'morgana') {
           const specialIdx = hand.findIndex(c => ['jester', 'assassin', 'mirror'].includes(c));
           if (specialIdx !== -1 && Math.random() < 0.65) chosenIdx = specialIdx;
@@ -2400,7 +2519,6 @@
 
         let doubtProb = opp.doubtBase;
         if (unseen === 0) {
-          // Impossible declaration (all 2 copies already in grave or CPU hand)
           doubtProb = game.cpu.key === 'sebastian' ? 0.96 : 0.85;
         } else if (unseen === 1) {
           doubtProb += game.cpu.key === 'sebastian' ? 0.28 : 0.14;
@@ -2421,7 +2539,6 @@
           return;
         }
 
-        // Open battle: choose smartest card from CPU hand against declared card
         const hand = game.cpu.hand;
         let bestIdx = 0;
         let bestScore = -999;
@@ -2430,11 +2547,11 @@
           const outcome = evaluateOpenMatchup(declId, cid);
           let score = 0;
           if (outcome.winner === 'resp') {
-            score = 100 - getDef(cid).power; // Win using lowest winning power
+            score = 100 - getDef(cid).power;
           } else if (outcome.winner === 'draw') {
             score = 40;
           } else {
-            score = -getDef(cid).power; // Discard weakest card if losing
+            score = -getDef(cid).power;
           }
           if (score > bestScore) {
             bestScore = score;
@@ -2732,7 +2849,7 @@
         const suitColorCls = isHigh ? 'text-[#d4af37]' : 'text-slate-400';
         const numColorCls = isHigh ? 'text-[#f3e5ab]' : 'text-slate-100';
         const suitSize = isField ? 'w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5' : 'w-3.5 h-3.5 sm:w-4 sm:h-4';
-        const numSize = isField ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-3xl sm:text-4xl lg:text-[2.35rem]';
+        const numSize = isField ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-3xl sm:text-4xl lg:text-[2rem] xl:text-[2.2rem]';
 
         return `
           <div class="w-full h-full rounded-xl border-2 ${borderCls} p-1.5 sm:p-2 flex flex-col justify-between items-center relative shadow-lg ${flipCls} ${dimmed ? 'opacity-65' : ''}">
@@ -2759,7 +2876,7 @@
       }
 
       const topIconSize = isField ? 'w-3.5 h-3.5 lg:w-4 lg:h-4' : 'w-3.5 h-3.5';
-      const mainIconSize = isField ? 'w-8 h-8 sm:w-10 sm:h-10 lg:w-14 lg:h-14' : 'w-8 h-8 sm:w-10 sm:h-10 lg:w-10 lg:h-10';
+      const mainIconSize = isField ? 'w-8 h-8 sm:w-10 sm:h-10 lg:w-14 lg:h-14' : 'w-8 h-8 sm:w-10 sm:h-10 lg:w-8 lg:h-8 xl:w-9 xl:h-9';
       const nameSize = isField ? 'text-[11px] sm:text-xs lg:text-sm' : 'text-[11px] sm:text-xs';
 
       return `
@@ -2980,7 +3097,7 @@
         const isSelected = game.ui.selectedHandIndex === idx;
         return `
           <button type="button" onclick="selectHandCard(${idx})" ${isPlayerTurn ? '' : 'disabled'}
-            class="hand-card ${isSelected ? 'selected' : ''} w-full h-[106px] sm:h-[124px] lg:h-[144px] xl:h-[158px] rounded-xl cursor-pointer disabled:cursor-default focus:outline-none">
+            class="hand-card ${isSelected ? 'selected' : ''} w-full h-[106px] sm:h-[124px] lg:h-[126px] xl:h-[138px] rounded-xl cursor-pointer disabled:cursor-default focus:outline-none">
             ${renderCardFaceHtml(cid, { isField: false })}
           </button>
         `;
@@ -2988,122 +3105,52 @@
 
       const pcStatus = document.getElementById('pc-hand-status');
       if (pcStatus) {
-        if (!isPlayerTurn) {
-          pcStatus.textContent = '待機中';
-        } else if (game.ui.selectedHandIndex !== null) {
-          const selDef = getDef(game.player.hand[game.ui.selectedHandIndex]);
-          pcStatus.textContent = `選択中: ${selDef ? selDef.name : ''}`;
+        if (game.phase === 'player_lead') {
+          pcStatus.textContent = game.ui.selectedHandIndex !== null
+            ? '「宣言する」を押してください'
+            : '伏せるカードを選択してください';
+        } else if (game.phase === 'player_response') {
+          pcStatus.textContent = game.ui.selectedHandIndex !== null
+            ? '「オープン！」または「ダウト！」'
+            : '勝負する札を選ぶか「ダウト！」';
+        } else if (game.phase === 'cpu_lead' || game.phase === 'cpu_response') {
+          pcStatus.textContent = '相手の行動を待っています...';
+        } else if (game.phase === 'resolving') {
+          pcStatus.textContent = '勝敗判定中...';
         } else {
-          pcStatus.textContent = 'カードを選択してください';
+          pcStatus.textContent = '対戦終了';
         }
       }
     }
 
-    /* ---------- Modals (Rules, Deck Counter, Match Result) ---------- */
-    window.openRulesModal = function () {
-      AudioFX.tap();
-      document.getElementById('rules-modal').classList.remove('hidden');
-    };
+    /* ---------- Application Initialization ---------- */
+    function initApp() {
+      const sebEl = document.getElementById('select-avatar-sebastian');
+      const lupEl = document.getElementById('select-avatar-lupin');
+      const morEl = document.getElementById('select-avatar-morgana');
+      if (sebEl) sebEl.innerHTML = SVG_ICONS.avatarSebastian('w-full h-full');
+      if (lupEl) lupEl.innerHTML = SVG_ICONS.avatarLupin('w-full h-full');
+      if (morEl) morEl.innerHTML = SVG_ICONS.avatarMorgana('w-full h-full');
 
-    window.closeRulesModal = function () {
-      AudioFX.tap();
-      document.getElementById('rules-modal').classList.add('hidden');
-    };
-
-    window.openDeckModal = function () {
-      AudioFX.tap();
-      const grid = document.getElementById('deck-counter-grid');
-      if (grid) {
-        grid.innerHTML = CARD_DEFS.map(def => {
-          const inGrave = game.grave.filter(c => c === def.id).length;
-          const unseen = Math.max(0, 2 - inGrave);
-          return `
-            <div class="rounded-xl bg-slate-950 border ${unseen === 0 ? 'border-slate-800 opacity-50' : 'border-amber-500/40'} p-2 flex flex-col items-center text-center gap-1">
-              <div class="text-xs sm:text-sm font-black text-[#f3e5ab]">${def.name}</div>
-              <div class="text-[11px] font-bold text-slate-300">未公開: <span class="text-[#f3e5ab] font-black">${unseen}</span>/2</div>
-              <div class="text-[10px] text-slate-400">墓地: ${inGrave}</div>
-            </div>
-          `;
-        }).join('');
-      }
-      document.getElementById('deck-modal').classList.remove('hidden');
-    };
-
-    window.closeDeckModal = function () {
-      AudioFX.tap();
-      document.getElementById('deck-modal').classList.add('hidden');
-    };
-
-    function openResultModal(playerWon, desc) {
-      const badge = document.getElementById('result-badge');
-      const title = document.getElementById('result-title');
-      const descEl = document.getElementById('result-desc');
-
-      if (playerWon) {
-        AudioFX.win();
-        badge.textContent = 'VICTORY';
-        badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#d4af37] text-[#0b0f19]';
-        title.textContent = 'あなたの勝利！';
-        title.className = 'text-2xl sm:text-3xl font-black text-[#f3e5ab]';
-      } else {
-        AudioFX.lose();
-        badge.textContent = 'DEFEAT';
-        badge.className = 'inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#881337] text-white';
-        title.textContent = '敗北…';
-        title.className = 'text-2xl sm:text-3xl font-black text-rose-300';
+      const confirmOkBtn = document.getElementById('confirm-ok-btn');
+      if (confirmOkBtn) {
+        confirmOkBtn.addEventListener('click', () => {
+          const cb = confirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') cb();
+        });
       }
 
-      descEl.textContent = desc;
-      document.getElementById('stat-turn').textContent = game.turn;
-      document.getElementById('stat-bluff').textContent = game.stats.bluffWin;
-      document.getElementById('stat-doubt').textContent = game.stats.doubtWin;
-
-      const rematchBtn = document.getElementById('result-rematch-btn');
-      rematchBtn.disabled = false;
-      rematchBtn.textContent = 'もう一度戦う';
-
-      document.getElementById('result-modal').classList.remove('hidden');
-    }
-
-    window.handleResultRematch = async function () {
-      AudioFX.tap();
-      if (game.mode === 'online' && onlineState.active) {
-        if (onlineState.rematchRequestedByMe) return;
-        onlineState.rematchRequestedByMe = true;
-        const rematchBtn = document.getElementById('result-rematch-btn');
-        rematchBtn.disabled = true;
-        rematchBtn.textContent = '相手の承諾待ち...';
-        try {
-          const field = onlineState.role === 'host' ? 'rematch.host' : 'rematch.guest';
-          await fbApi.updateDoc(getRoomDocRef(onlineState.roomCode), {
-            [field]: true,
-            updatedAt: Date.now()
-          });
-        } catch (err) {
-          console.error('Rematch request error:', err);
-          onlineState.rematchRequestedByMe = false;
-          rematchBtn.disabled = false;
-          rematchBtn.textContent = 'もう一度戦う';
-        }
-        return;
-      }
-
-      document.getElementById('result-modal').classList.add('hidden');
-      AudioFX.start();
-      initCpuGame(selectedCpuKey);
-    };
-
-    /* ---------- Initial Boot ---------- */
-    window.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('pointerdown', () => AudioFX.unlock(), { once: true });
       syncAudioButtons();
-      const sebBox = document.getElementById('select-avatar-sebastian');
-      const lupBox = document.getElementById('select-avatar-lupin');
-      const morBox = document.getElementById('select-avatar-morgana');
-      if (sebBox) sebBox.innerHTML = SVG_ICONS.avatarSebastian('w-full h-full');
-      if (lupBox) lupBox.innerHTML = SVG_ICONS.avatarLupin('w-full h-full');
-      if (morBox) morBox.innerHTML = SVG_ICONS.avatarMorgana('w-full h-full');
       initFirebase();
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
