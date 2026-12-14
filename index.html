@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>ファントム・オークション | Phantom Auction</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -334,7 +337,7 @@
 
     <!-- Footer -->
     <div class="text-[10px] sm:text-xs text-slate-500 font-cinzel tracking-widest z-10 shrink-0 pt-1">
-      PHANTOM AUCTION — CPU &amp; ONLINE EDITION
+      PHANTOM AUCTION — CPU &amp; ONLINE EDITION (v2.2)
     </div>
   </section>
 
@@ -2115,15 +2118,36 @@
         const leadRole = roomData.lead;
         const respRole = leadRole === 'host' ? 'guest' : 'host';
 
-        let hostHp = roomData.hostHp;
-        let guestHp = roomData.guestHp;
+        let hostHp = Number(roomData.hostHp ?? 5);
+        let guestHp = Number(roomData.guestHp ?? 5);
 
-        if (outcome.winner === 'player') {
-          if (leadRole === 'host') guestHp = Math.max(0, guestHp - outcome.dmg);
-          else hostHp = Math.max(0, hostHp - outcome.dmg);
-        } else if (outcome.winner === 'cpu') {
-          if (leadRole === 'host') hostHp = Math.max(0, hostHp - outcome.dmg);
-          else guestHp = Math.max(0, guestHp - outcome.dmg);
+        // Compute authoritative winner & damage directly from room state
+        let resolvedWinner = outcome?.winner || 'draw';
+        let resolvedDmg = Number(outcome?.dmg ?? 0);
+        let resolvedStatType = outcome?.statType || null;
+
+        if (roomData.respAction === 'doubt') {
+          if (actualLead === 'jester') {
+            resolvedWinner = 'player'; // lead wins
+            resolvedDmg = 2;
+            resolvedStatType = 'bluffWin';
+          } else if (actualLead === roomData.declareId) {
+            resolvedWinner = 'player'; // lead wins (truth)
+            resolvedDmg = 1;
+            resolvedStatType = null;
+          } else {
+            resolvedWinner = 'cpu'; // doubter wins (doubt success -> always 2 damage)
+            resolvedDmg = 2;
+            resolvedStatType = 'doubtWin';
+          }
+        }
+
+        if (resolvedWinner === 'player') {
+          if (leadRole === 'host') guestHp = Math.max(0, guestHp - resolvedDmg);
+          else hostHp = Math.max(0, hostHp - resolvedDmg);
+        } else if (resolvedWinner === 'cpu') {
+          if (leadRole === 'host') hostHp = Math.max(0, hostHp - resolvedDmg);
+          else guestHp = Math.max(0, guestHp - resolvedDmg);
         }
 
         const stats = {
@@ -2132,10 +2156,10 @@
           guestBluff: roomData.stats?.guestBluff || 0,
           guestDoubt: roomData.stats?.guestDoubt || 0
         };
-        if (outcome.statType === 'bluffWin') {
+        if (resolvedStatType === 'bluffWin') {
           if (leadRole === 'host') stats.hostBluff += 1;
           else stats.guestBluff += 1;
-        } else if (outcome.statType === 'doubtWin') {
+        } else if (resolvedStatType === 'doubtWin') {
           if (respRole === 'host') stats.hostDoubt += 1;
           else stats.guestDoubt += 1;
         }
