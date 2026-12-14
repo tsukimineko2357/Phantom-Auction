@@ -681,13 +681,13 @@
        Firebaseコンソールで取得した firebaseConfig の値を貼り付けて保存します。
        ========================================================================= */
     const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyB-s9xqsXzC6PMb2vKprecskFR3gcXqdCA",
-      authDomain: "phantom-auction.firebaseapp.com",
-      projectId: "phantom-auction",
-      storageBucket: "phantom-auction.firebasestorage.app",
-      messagingSenderId: "571584442119",
-      appId: "1:571584442119:web:b591263b3168f489f29fa2"
-    };
+     apiKey: "AIzaSyB-s9xqsXzC6PMb2vKprecskFR3gcXqdCA",
+     authDomain: "phantom-auction.firebaseapp.com",
+     projectId: "phantom-auction",
+     storageBucket: "phantom-auction.firebasestorage.app",
+     messagingSenderId: "571584442119",
+     appId: "1:571584442119:web:b591263b3168f489f29fa2"
+     };
 
     /* ---------- Web Audio Synthesizer ---------- */
     const AudioFX = (() => {
@@ -852,6 +852,8 @@
       unsub: null,
       localActualLeadCard: null, // Anti-cheat: kept strictly in parent's local memory until defender reacts!
       lastResolvedKey: null,
+      publishingRevealKey: null,
+      submittingAction: false,
       rematchRequestedByMe: false
     };
 
@@ -863,7 +865,7 @@
       const statusEl = document.getElementById('firebase-status-text');
       try {
         let firebaseConfig = null;
-        if (DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.apiKey.trim() !== '') {
+        if (DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
           firebaseConfig = DEFAULT_FIREBASE_CONFIG;
         } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
           firebaseConfig = JSON.parse(__firebase_config);
@@ -871,7 +873,7 @@
 
         if (!firebaseConfig || !firebaseConfig.apiKey) {
           statusEl.textContent = '⚠️ Firebase未設定（HTML内の DEFAULT_FIREBASE_CONFIG を設定してください）';
-          statusEl.className = 'font-extrabold text-rose-400';
+          statusEl.className = 'font-extrabold text-amber-300 truncate';
           return;
         }
 
@@ -879,7 +881,7 @@
         fbAuth = getAuth(app);
         fbDb = getFirestore(app);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && firebaseConfig !== DEFAULT_FIREBASE_CONFIG) {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
           fbUser = cred.user;
         } else {
@@ -889,7 +891,7 @@
 
         fbReady = true;
         statusEl.textContent = '🟢 オンライン接続完了';
-        statusEl.className = 'font-extrabold text-emerald-400';
+        statusEl.className = 'font-extrabold text-emerald-400 truncate';
 
         // Check URL ?room=XXXX parameter
         const params = new URLSearchParams(window.location.search);
@@ -901,8 +903,8 @@
         }
       } catch (err) {
         console.error('Firebase init error:', err);
-        statusEl.textContent = '⚠️ 接続エラー（DEFAULT_FIREBASE_CONFIG の値を確認してください）';
-        statusEl.className = 'font-extrabold text-rose-400';
+        statusEl.textContent = '⚠️ 接続エラー（設定値・承認済みドメインを確認してください）';
+        statusEl.className = 'font-extrabold text-rose-400 truncate';
       }
     }
 
@@ -1030,7 +1032,7 @@
       AudioFX.unlock();
       AudioFX.tap();
       if (!fbReady || !fbUser) {
-        showOnlineBanner('Firebaseが未設定か接続できていません。HTML内の DEFAULT_FIREBASE_CONFIG を確認してください。', true);
+        showOnlineBanner('Firebaseへの接続が完了していません。HTML内の DEFAULT_FIREBASE_CONFIG を確認してください。', true);
         return;
       }
 
@@ -1052,30 +1054,28 @@
           code = String(Math.floor(1000 + Math.random() * 9000));
         }
 
-        // Deal initial 26-card deck (4 to host, 4 to guest, 18 remaining)
         const deck = buildShuffledDeck();
         const hostHand = deck.splice(0, 4);
         const guestHand = deck.splice(0, 4);
 
         const initialRoomData = {
           roomCode: code,
-          status: 'waiting', // 'waiting' | 'playing' | 'gameover'
+          status: 'waiting',
           hostUid: fbUser.uid,
           guestUid: null,
           turn: 1,
-          leadRole: 'host', // 'host' | 'guest'
-          phase: 'declare', // 'declare' | 'react' | 'reveal'
+          leadRole: 'host',
+          phase: 'declare',
           deck: deck,
           grave: [],
           hostHp: 5,
           guestHp: 5,
           hostHand: hostHand,
           guestHand: guestHand,
-          // Anti-cheat stage 1: only declaredCard & parentPlaced are stored; actualCard stays in parent's local memory!
           parentPlaced: false,
           declaredCard: null,
-          reaction: null, // { type: 'open' | 'doubt', defenderCard: cardObj | null }
-          reveal: null,   // { roundKey: '1', actualCard: cardObj, defenderCard: cardObj | null, reactionType: 'open' | 'doubt' }
+          reaction: null,
+          reveal: null,
           rematchHost: false,
           rematchGuest: false,
           updatedAt: Date.now()
@@ -1088,6 +1088,8 @@
         onlineState.roomCode = code;
         onlineState.localActualLeadCard = null;
         onlineState.lastResolvedKey = null;
+        onlineState.publishingRevealKey = null;
+        onlineState.submittingAction = false;
         onlineState.rematchRequestedByMe = false;
 
         document.getElementById('online-entry-box').classList.add('hidden');
@@ -1097,7 +1099,7 @@
         subscribeToOnlineRoom(code);
       } catch (err) {
         console.error('Create room error:', err);
-        showOnlineBanner('ルーム作成に失敗しました。Firestoreのルールや通信状況をご確認ください。', true);
+        showOnlineBanner('ルーム作成に失敗しました。通信状況やFirestoreのルール設定をご確認ください。', true);
       } finally {
         btn.disabled = false;
       }
@@ -1107,7 +1109,7 @@
       AudioFX.unlock();
       AudioFX.tap();
       if (!fbReady || !fbUser) {
-        showOnlineBanner('Firebaseが未設定か接続できていません。HTML内の DEFAULT_FIREBASE_CONFIG を確認してください。', true);
+        showOnlineBanner('Firebaseへの接続が完了していません。HTML内の DEFAULT_FIREBASE_CONFIG を確認してください。', true);
         return;
       }
 
@@ -1142,6 +1144,8 @@
         onlineState.roomCode = raw;
         onlineState.localActualLeadCard = null;
         onlineState.lastResolvedKey = null;
+        onlineState.publishingRevealKey = null;
+        onlineState.submittingAction = false;
         onlineState.rematchRequestedByMe = false;
 
         await updateDoc(ref, {
@@ -1242,10 +1246,12 @@
       }
 
       // Check if rematch started
-      if (data.status === 'playing' && data.turn === 1 && !data.parentPlaced && !data.reveal && document.getElementById('result-modal').classList.contains('hidden') === false) {
+      if (data.status === 'playing' && data.turn === 1 && !data.parentPlaced && !data.reveal && (game.turn > 1 || game.phase === 'gameover' || !document.getElementById('result-modal').classList.contains('hidden'))) {
         document.getElementById('result-modal').classList.add('hidden');
         onlineState.lastResolvedKey = null;
+        onlineState.publishingRevealKey = null;
         onlineState.localActualLeadCard = null;
+        onlineState.submittingAction = false;
         onlineState.rematchRequestedByMe = false;
       }
 
@@ -1285,8 +1291,10 @@
 
       // Anti-cheat stage 2: If I am parent and defender just submitted reaction, publish my actualCard to `reveal`!
       if (iAmLead && data.phase === 'react' && data.reaction && !data.reveal) {
-        const actualCard = onlineState.localActualLeadCard || myHand[0];
         const roundKey = `T${data.turn}_${data.leadRole}`;
+        if (onlineState.publishingRevealKey === roundKey) return;
+        onlineState.publishingRevealKey = roundKey;
+        const actualCard = onlineState.localActualLeadCard || myHand[0];
         await updateDoc(getRoomDocRef(data.roomCode), {
           phase: 'reveal',
           reveal: {
@@ -1319,7 +1327,6 @@
         if (game.phase !== 'gameover') {
           endMatch(myHp > 0 && oppHp <= 0);
         } else {
-          // Update rematch button status if waiting for friend
           const rematchBtn = document.getElementById('result-rematch-btn');
           if (onlineState.rematchRequestedByMe) {
             rematchBtn.textContent = '⏳ 相手の再戦承諾待ち...';
@@ -1333,13 +1340,13 @@
 
       // Handle Reveal Phase simultaneously on both clients
       if (data.phase === 'reveal' && data.reveal) {
+        onlineState.submittingAction = false;
         const rKey = data.reveal.roundKey;
         if (onlineState.lastResolvedKey !== rKey) {
           onlineState.lastResolvedKey = rKey;
           game.phase = 'resolving';
           game.ui.selectedHandIndex = null;
 
-          // Populate field cards for reveal animation
           game.field.leadCard = data.reveal.actualCard;
           game.field.declareId = data.declaredCard;
           game.field.leadRevealed = false;
@@ -1360,6 +1367,8 @@
 
       // Normal Declare or React Phase
       if (data.phase === 'declare') {
+        onlineState.submittingAction = false;
+        onlineState.publishingRevealKey = null;
         game.field = { leadCard: null, declareId: null, leadRevealed: false, respCard: null, respRevealed: false };
         if (iAmLead) {
           game.phase = 'player_lead';
@@ -1381,20 +1390,29 @@
         const dStr = formatDeclareText(dDef);
         game.field.declareId = data.declaredCard;
         game.field.leadRevealed = false;
-        game.field.respCard = null;
-        game.field.respRevealed = false;
 
         if (iAmLead) {
-          // I already placed my card locally
           game.field.leadCard = onlineState.localActualLeadCard || { id: data.declaredCard };
+          game.field.respCard = null;
+          game.field.respRevealed = false;
           game.phase = 'cpu_turn';
           document.getElementById('cpu-speech').textContent = `「あなたの『${dStr}』宣言に対し、相手がオープンかダウトか考えています……」`;
           if (prevPhase !== 'cpu_turn') {
             showTurnToast('cpu', '👤 ENEMY TURN — 相手の選択待ち');
           }
-        } else {
-          // Opponent placed face-down card; placeholder hidden back until reveal
+        } else if (data.reaction) {
+          // Defender already submitted open/doubt; keep locked in 'resolving' until parent publishes 'reveal'
           game.field.leadCard = { id: 'hidden_placeholder', kind: 'hidden' };
+          game.field.respCard = data.reaction.defenderCard || null;
+          game.field.respRevealed = false;
+          game.phase = 'resolving';
+          game.ui.selectedHandIndex = null;
+          document.getElementById('cpu-speech').textContent = '「カード公開の同期を待っています……」';
+        } else {
+          onlineState.submittingAction = false;
+          game.field.leadCard = { id: 'hidden_placeholder', kind: 'hidden' };
+          game.field.respCard = null;
+          game.field.respRevealed = false;
           game.phase = 'player_react';
           AudioFX.place();
           document.getElementById('cpu-speech').textContent = `「これは『${dStr}』だ！ 勝負するか、ダウトするか選べ！」`;
@@ -1468,11 +1486,8 @@
           game.cpu.hp = newOppHp;
           renderUI();
 
-          // Host advances the room to the next turn after animation
           if (onlineState.role === 'host') {
-            const hostHp = newMyHp;
-            const guestHp = newOppHp;
-            setTimeout(() => advanceOnlineNextRound(data, hostHp, guestHp), 1350);
+            setTimeout(() => advanceOnlineNextRound(data, newMyHp, newOppHp), 1350);
           }
         }, 550);
       }, 1050);
@@ -1519,9 +1534,7 @@
         renderUI();
 
         if (onlineState.role === 'host') {
-          const hostHp = newMyHp;
-          const guestHp = newOppHp;
-          setTimeout(() => advanceOnlineNextRound(data, hostHp, guestHp), 1350);
+          setTimeout(() => advanceOnlineNextRound(data, newMyHp, newOppHp), 1350);
         }
       }, 500);
     }
@@ -1735,12 +1748,10 @@
       const isOnline = (game.mode === 'online');
       const op = OPPONENTS[game.cpu.key];
 
-      // 1. Top Header
       document.getElementById('turn-counter').textContent = game.turn;
       document.getElementById('deck-rem').textContent = game.deck.length;
       document.getElementById('grave-rem').textContent = game.grave.length;
 
-      // 2. Opponent Panel (#cpu-panel)
       if (isOnline) {
         document.getElementById('cpu-avatar-box').textContent = '👤';
         document.getElementById('cpu-name-label').textContent = '対戦相手 (フレンド)';
@@ -1770,7 +1781,6 @@
         playerRoleBadge.textContent = '⚡ 先攻 (親)';
       }
 
-      // 3. Turn Indicator Bar & Active Zone Glow
       const turnBar = document.getElementById('turn-indicator-bar');
       const turnTitle = document.getElementById('turn-title-text');
       const turnBadge = document.getElementById('turn-badge-text');
@@ -1813,7 +1823,6 @@
         cpuPanel.classList.remove('zone-active-cpu');
       }
 
-      // 4. Battlefield Row (Opponent Card / Declaration / Player Card)
       const declDef = game.field.declareId ? getDef(game.field.declareId) : null;
       const declDisplay = formatDeclareText(declDef);
 
@@ -1851,7 +1860,6 @@
         declEl.textContent = '宣言待ち...';
       }
 
-      // 5. Player Panel & Hand Grid
       document.getElementById('player-hearts').innerHTML = renderHearts(game.player.hp);
       document.getElementById('player-hp-text').textContent = `(${game.player.hp}/5)`;
 
@@ -1866,7 +1874,6 @@
         `;
       }).join('');
 
-      // Guide Pill
       const guideEl = document.getElementById('player-guide-pill');
       const selCard = game.ui.selectedHandIndex !== null ? game.player.hand[game.ui.selectedHandIndex] : null;
       if (selCard && game.phase === 'player_react') {
@@ -1886,7 +1893,6 @@
         guideEl.textContent = '⏳ 相手の行動を確認中...';
       }
 
-      // 6. Arena Row C (#action-controls)
       renderActionControls();
     }
 
@@ -1985,6 +1991,9 @@
 
     window.confirmLeadDeclare = async function () {
       if (game.phase !== 'player_lead' || game.ui.selectedHandIndex === null) return;
+      if (game.mode === 'online' && onlineState.submittingAction) return;
+      if (game.mode === 'online') onlineState.submittingAction = true;
+
       const card = game.player.hand.splice(game.ui.selectedHandIndex, 1)[0];
       const declId = game.ui.declareSelectId;
 
@@ -1998,7 +2007,6 @@
       renderUI();
 
       if (game.mode === 'online') {
-        // Anti-cheat stage 1: keep actualCard strictly in local memory, publish only declaredCard & updated hand
         onlineState.localActualLeadCard = card;
         const handField = onlineState.role === 'host' ? 'hostHand' : 'guestHand';
         try {
@@ -2010,6 +2018,7 @@
             updatedAt: Date.now()
           });
         } catch (err) {
+          onlineState.submittingAction = false;
           console.error('Online declare error:', err);
         }
       } else {
@@ -2020,6 +2029,9 @@
 
     window.confirmShowdownCard = async function () {
       if (game.phase !== 'player_react' || game.ui.selectedHandIndex === null) return;
+      if (game.mode === 'online' && onlineState.submittingAction) return;
+      if (game.mode === 'online') onlineState.submittingAction = true;
+
       const card = game.player.hand.splice(game.ui.selectedHandIndex, 1)[0];
       game.field.respCard = card;
       game.field.respRevealed = false;
@@ -2041,6 +2053,7 @@
             updatedAt: Date.now()
           });
         } catch (err) {
+          onlineState.submittingAction = false;
           console.error('Online showdown reaction error:', err);
         }
       } else {
@@ -2050,6 +2063,9 @@
 
     window.chooseDoubtNow = async function () {
       if (game.phase !== 'player_react') return;
+      if (game.mode === 'online' && onlineState.submittingAction) return;
+      if (game.mode === 'online') onlineState.submittingAction = true;
+
       game.ui.selectedHandIndex = null;
       game.phase = 'resolving';
       renderUI();
@@ -2064,6 +2080,7 @@
             updatedAt: Date.now()
           });
         } catch (err) {
+          onlineState.submittingAction = false;
           console.error('Online doubt reaction error:', err);
         }
       } else {
