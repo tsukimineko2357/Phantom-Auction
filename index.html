@@ -49,7 +49,7 @@
       filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.38));
     }
 
-    /* Title Opponent Card Glow */
+    /* Opponent Card Selection Glow */
     .opp-card-selected {
       border-color: #f3e5ab !important;
       background: linear-gradient(160deg, rgba(212, 175, 55, 0.22) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
@@ -174,199 +174,291 @@
 
   <!-- ==================== 1. TITLE SCREEN (#title-screen) ==================== -->
   <section id="title-screen" class="flex flex-col justify-between items-center h-[100dvh] w-full px-3 sm:px-6 py-3 sm:py-5 overflow-hidden relative">
-    <!-- Subtle Background Suit Watermarks -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden select-none opacity-[0.05] text-[#d4af37] font-serif">
-      <span class="absolute top-16 left-6 text-7xl sm:text-9xl -rotate-12">♠</span>
-      <span class="absolute top-24 right-8 text-7xl sm:text-9xl rotate-12">♥</span>
-      <span class="absolute bottom-20 left-10 text-7xl sm:text-9xl rotate-6">♦</span>
-      <span class="absolute bottom-16 right-8 text-7xl sm:text-9xl -rotate-12">♣</span>
+    <!-- Subtle Geometric Background Watermarks (SVG) -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden select-none opacity-[0.04] text-[#d4af37]">
+      <svg class="absolute top-14 left-6 w-24 h-24 sm:w-36 sm:h-36 -rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 7 4 10.5 4 14.5C4 17.5 6.4 19.5 9 19.5C10.4 19.5 11.4 18.9 12 18C12.6 18.9 13.6 19.5 15 19.5C17.6 19.5 20 17.5 20 14.5C20 10.5 15 7 12 2ZM10 20L9 22H15L14 20H10Z"/></svg>
+      <svg class="absolute top-20 right-6 w-24 h-24 sm:w-36 sm:h-36 rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/></svg>
+      <svg class="absolute bottom-16 left-8 w-24 h-24 sm:w-36 sm:h-36 rotate-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L20 12L12 22L4 12L12 2Z"/></svg>
+      <svg class="absolute bottom-14 right-8 w-24 h-24 sm:w-36 sm:h-36 -rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C9.8 3 8 4.8 8 7C8 7.9 8.3 8.7 8.8 9.4C8.4 9.3 7.9 9.2 7.5 9.2C5.3 9.2 3.5 11 3.5 13.2C3.5 15.4 5.3 17.2 7.5 17.2C9.2 17.2 10.7 16.1 11.2 14.6L10 21H14L12.8 14.6C13.3 16.1 14.8 17.2 16.5 17.2C18.7 17.2 20.5 15.4 20.5 13.2C20.5 11 18.7 9.2 16.5 9.2C16.1 9.2 15.6 9.3 15.2 9.4C15.7 8.7 16 7.9 16 7C16 4.8 14.2 3 12 3Z"/></svg>
     </div>
 
-    <!-- Top Utility Bar (pl-14 = 56px avoids top-left system close button) -->
-    <div style="padding-left: 56px;" class="w-full max-w-4xl flex items-center justify-between gap-1.5 z-10 shrink-0">
-      <span id="title-mode-pill" class="px-2.5 py-1 rounded-full bg-slate-900/95 border border-amber-500/45 text-[10px] sm:text-xs font-extrabold text-[#f3e5ab] flex items-center gap-1.5 whitespace-nowrap shrink-0">
+    <!-- Top Utility Bar -->
+    <div style="padding-left: 56px;" class="w-full max-w-4xl flex items-center justify-between gap-2 z-10 shrink-0">
+      <span class="px-2.5 py-1 rounded-full bg-slate-900/95 border border-amber-500/45 text-[10px] sm:text-xs font-extrabold text-[#f3e5ab] flex items-center gap-1.5 whitespace-nowrap shrink-0">
         <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#d4af37] animate-pulse"></span>
         1 vs 1 BATTLE
       </span>
-      <button type="button" onclick="openRulesModal()"
-        class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#f3e5ab] cursor-pointer transition shadow whitespace-nowrap">
-        📖 ルール・特殊カード
-      </button>
-      <button type="button" id="title-sfx-btn" onclick="toggleAudio()"
-        class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#d4af37] cursor-pointer transition shadow whitespace-nowrap shrink-0">
-        🔊 ON
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openRulesModal()"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#f3e5ab] cursor-pointer transition shadow whitespace-nowrap flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>ルール</span>
+        </button>
+        <button type="button" data-sfx-btn onclick="toggleAudio()"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#d4af37] cursor-pointer transition shadow whitespace-nowrap shrink-0 flex items-center gap-1">
+          <span class="sfx-icon-slot"></span>
+          <span class="sfx-text-slot">ON</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Center Emblem & Mode Tabs -->
-    <div class="w-full max-w-3xl flex flex-col items-center text-center my-auto gap-2.5 sm:gap-4 z-10">
-      <!-- Title Logo Block -->
+    <!-- Center Emblem & Mode Entry Buttons -->
+    <div class="w-full max-w-2xl flex flex-col items-center text-center my-auto gap-5 sm:gap-7 z-10">
       <div class="w-full px-1">
-        <div class="inline-block px-3 py-0.5 rounded-full bg-slate-900/90 border border-amber-500/50 text-[9px] sm:text-xs font-cinzel font-extrabold tracking-[0.18em] sm:tracking-[0.25em] text-[#d4af37] mb-1">
-          ♠ PSYCHOLOGICAL BLUFF CARD GAME ♥
+        <div class="inline-block px-3.5 py-0.5 rounded-full bg-slate-900/90 border border-amber-500/50 text-[9px] sm:text-xs font-cinzel font-extrabold tracking-[0.2em] sm:tracking-[0.28em] text-[#d4af37] mb-1.5">
+          PSYCHOLOGICAL BLUFF CARD GAME
         </div>
-        <h1 class="font-cinzel text-2xl sm:text-5xl md:text-6xl font-black tracking-wider gold-gradient-text leading-tight">
+        <h1 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-black tracking-wider gold-gradient-text leading-tight">
           PHANTOM AUCTION
         </h1>
-        <p class="font-serif-jp text-xs sm:text-lg font-bold text-[#f3e5ab] tracking-wider mt-0.5">
+        <p class="font-serif-jp text-sm sm:text-lg font-bold text-[#f3e5ab] tracking-wider mt-1">
           ファントム・オークション — 伏せ札ブラフ心理戦
         </p>
       </div>
 
-      <!-- Mode Switcher Tabs -->
-      <div class="w-full max-w-md grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-amber-500/40">
-        <button type="button" id="tab-btn-cpu" onclick="switchTitleMode('cpu')"
-          class="py-2 px-2 rounded-lg font-black text-xs sm:text-sm bg-gradient-to-r from-[#d4af37] to-[#b59124] text-[#0b0f19] shadow transition cursor-pointer">
-          🤖 CPU対戦 (1人用)
+      <!-- Mode Selection Buttons (Opens Dedicated Screen) -->
+      <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 px-1">
+        <!-- CPU Mode Button -->
+        <button type="button" onclick="openCpuSelectScreen()"
+          class="group rounded-2xl bg-gradient-to-b from-amber-500/20 via-slate-900/95 to-slate-950 border-2 border-[#d4af37] hover:border-[#f3e5ab] p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-3 shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:shadow-[0_0_32px_rgba(212,175,55,0.5)] active:scale-[0.98] transition cursor-pointer">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/15 border border-amber-400/60 flex items-center justify-center text-[#f3e5ab] group-hover:scale-105 transition">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <rect x="9" y="9" width="6" height="6"/>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+            </svg>
+          </div>
+          <div class="text-base sm:text-lg font-black text-[#f3e5ab] tracking-wide">CPU対戦</div>
         </button>
-        <button type="button" id="tab-btn-online" onclick="switchTitleMode('online')"
-          class="py-2 px-2 rounded-lg font-extrabold text-xs sm:text-sm text-slate-300 hover:text-white transition cursor-pointer">
-          🌐 フレンド対戦 (合言葉)
+
+        <!-- Online Mode Button -->
+        <button type="button" onclick="openOnlineRoomScreen()"
+          class="group rounded-2xl bg-gradient-to-b from-sky-500/20 via-slate-900/95 to-slate-950 border-2 border-sky-400/85 hover:border-sky-300 p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-3 shadow-[0_0_24px_rgba(56,189,248,0.24)] hover:shadow-[0_0_32px_rgba(56,189,248,0.45)] active:scale-[0.98] transition cursor-pointer">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-500/15 border border-sky-400/60 flex items-center justify-center text-sky-300 group-hover:scale-105 transition">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="text-base sm:text-lg font-black text-sky-200 tracking-wide">オンライン対戦</div>
         </button>
-      </div>
-
-      <!-- TAB 1 PANEL: CPU Battle -->
-      <div id="title-cpu-panel" class="w-full flex flex-col items-center gap-3">
-        <div class="w-full">
-          <div class="text-xs sm:text-sm font-extrabold text-[#f3e5ab] mb-1.5">
-            ▼ 対戦相手を選択してください
-          </div>
-          <div id="title-opponent-grid" class="grid grid-cols-3 gap-2 sm:gap-3.5 text-left">
-            <!-- Opponent 1: Sebastian -->
-            <button type="button" data-opp="sebastian" onclick="selectOpponentFromTitle('sebastian')"
-              class="opp-select-btn opp-card-selected rounded-xl bg-slate-900/90 border-2 border-amber-500/40 p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 transition cursor-pointer">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-2xl sm:text-3xl leading-none">🎩</span>
-                <span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-amber-500/45 text-[9px] sm:text-[11px] font-extrabold text-[#f3e5ab] whitespace-nowrap">
-                  論理派
-                </span>
-              </div>
-              <div>
-                <div class="text-xs sm:text-base font-black text-white leading-tight">執事セバスチャン</div>
-                <p class="text-[10px] sm:text-xs text-slate-300 leading-snug mt-0.5">墓地と枚数を数える</p>
-              </div>
-            </button>
-
-            <!-- Opponent 2: Lupin -->
-            <button type="button" data-opp="lupin" onclick="selectOpponentFromTitle('lupin')"
-              class="opp-select-btn rounded-xl bg-slate-900/90 border-2 border-slate-700/80 hover:border-amber-500/60 p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 transition cursor-pointer">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-2xl sm:text-3xl leading-none">🎭</span>
-                <span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-rose-500/45 text-[9px] sm:text-[11px] font-extrabold text-rose-300 whitespace-nowrap">
-                  ブラフ派
-                </span>
-              </div>
-              <div>
-                <div class="text-xs sm:text-base font-black text-white leading-tight">怪盗ルパン</div>
-                <p class="text-[10px] sm:text-xs text-slate-300 leading-snug mt-0.5">強気な嘘で揺さぶる</p>
-              </div>
-            </button>
-
-            <!-- Opponent 3: Morgana -->
-            <button type="button" data-opp="morgana" onclick="selectOpponentFromTitle('morgana')"
-              class="opp-select-btn rounded-xl bg-slate-900/90 border-2 border-slate-700/80 hover:border-amber-500/60 p-2 sm:p-3.5 flex flex-col justify-between gap-1.5 transition cursor-pointer">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-2xl sm:text-3xl leading-none">🔮</span>
-                <span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-sky-400/45 text-[9px] sm:text-[11px] font-extrabold text-sky-300 whitespace-nowrap">
-                  罠・特殊派
-                </span>
-              </div>
-              <div>
-                <div class="text-xs sm:text-base font-black text-white leading-tight">魔女モルガナ</div>
-                <p class="text-[10px] sm:text-xs text-slate-300 leading-snug mt-0.5">道化と鏡を巧みに操る</p>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <div class="w-full max-w-md flex flex-col items-center gap-1">
-          <button type="button" onclick="startCpuMatchFromTitle()"
-            class="w-full py-3 sm:py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 active:scale-[0.99] text-[#0b0f19] font-black text-base sm:text-xl tracking-wider shadow-[0_0_28px_rgba(212,175,55,0.5)] border-2 border-white/60 transition cursor-pointer">
-            ⚔️ ゲームスタート
-          </button>
-          <span class="text-[11px] text-slate-400 font-medium">全26枚共通山札・ライフ5先取制</span>
-        </div>
-      </div>
-
-      <!-- TAB 2 PANEL: Online Friend Battle (合言葉ルーム対戦) -->
-      <div id="title-online-panel" class="hidden w-full max-w-lg flex flex-col gap-2.5 text-left">
-        <!-- Connection Status Badge -->
-        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-[11px] sm:text-xs">
-          <span class="text-slate-300 font-bold shrink-0">通信状態:</span>
-          <span id="firebase-status-text" class="font-extrabold text-amber-300 truncate">⏳ 接続準備中...</span>
-        </div>
-
-        <!-- Default Create / Join View -->
-        <div id="online-entry-box" class="flex flex-col gap-2.5">
-          <!-- Create Room Card -->
-          <div class="rounded-2xl bg-slate-900/90 border border-amber-500/45 p-3 sm:p-4 flex flex-col gap-2 shadow-lg">
-            <div class="flex items-center justify-between">
-              <span class="text-xs sm:text-sm font-black text-[#f3e5ab]">新しく対戦部屋を作る（ホスト）</span>
-              <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-[10px] font-bold text-[#f3e5ab]">先攻スタート</span>
-            </div>
-            <button type="button" id="create-room-btn" onclick="createOnlineRoom()"
-              class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 text-[#0b0f19] font-black text-xs sm:text-base shadow-lg transition cursor-pointer">
-              🔑 ルームを作成（合言葉発行）
-            </button>
-          </div>
-
-          <!-- Join Room Card -->
-          <div class="rounded-2xl bg-slate-900/90 border border-sky-400/45 p-3 sm:p-4 flex flex-col gap-2 shadow-lg">
-            <div class="flex items-center justify-between">
-              <span class="text-xs sm:text-sm font-black text-sky-300">友人の部屋に参加する（ゲスト）</span>
-              <span class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-[10px] font-bold text-sky-200">後攻スタート</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="join-room-input" type="text" inputmode="numeric" maxlength="4" placeholder="4桁の合言葉 (例: 4829)"
-                class="flex-1 min-w-0 bg-slate-950 border-2 border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-center font-cinzel text-base sm:text-lg font-black tracking-[0.25em] text-white placeholder:font-sans placeholder:tracking-normal placeholder:text-xs placeholder:font-normal placeholder:text-slate-500 focus:outline-none" />
-              <button type="button" id="join-room-btn" onclick="joinOnlineRoom()"
-                class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg transition cursor-pointer shrink-0">
-                🚪 参加する
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Host Waiting Lobby Box (Hidden until room is created) -->
-        <div id="online-lobby-box" class="hidden rounded-2xl bg-slate-900/95 border-2 border-[#d4af37] p-3.5 sm:p-4 flex flex-col items-center text-center gap-2.5 shadow-[0_0_28px_rgba(212,175,55,0.35)]">
-          <div class="px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-[11px] font-extrabold text-[#f3e5ab] flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            対戦相手の入室を待っています...
-          </div>
-          <div>
-            <div class="text-[11px] text-slate-400 font-bold">合言葉（ルームID）</div>
-            <div id="lobby-room-code" class="font-cinzel text-4xl sm:text-5xl font-black tracking-[0.28em] text-[#f3e5ab] mt-0.5 pl-2">
-              ----
-            </div>
-          </div>
-          <div class="w-full grid grid-cols-2 gap-2">
-            <button type="button" onclick="copyRoomCode()"
-              class="py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/60 text-xs font-extrabold text-[#f3e5ab] cursor-pointer transition">
-              📋 合言葉をコピー
-            </button>
-            <button type="button" onclick="copyInviteUrl()"
-              class="py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-sky-400/60 text-xs font-extrabold text-sky-300 cursor-pointer transition">
-              🔗 招待URLをコピー
-            </button>
-          </div>
-          <button type="button" onclick="cancelOnlineRoom()"
-            class="text-xs text-slate-400 hover:text-rose-400 underline font-bold cursor-pointer mt-0.5">
-            キャンセルして戻る
-          </button>
-        </div>
-
-        <!-- Inline Online Feedback Message (No alert()) -->
-        <div id="online-msg-banner" class="hidden px-3 py-2 rounded-xl bg-slate-950 border border-amber-500/50 text-xs font-bold text-center text-[#f3e5ab]"></div>
       </div>
     </div>
 
     <!-- Footer -->
     <div class="text-[10px] sm:text-xs text-slate-500 font-cinzel tracking-widest z-10 shrink-0">
-      ♦ PHANTOM AUCTION — CPU &amp; ONLINE FRIEND EDITION ♣
+      PHANTOM AUCTION — CPU &amp; ONLINE EDITION
     </div>
   </section>
 
-  <!-- ==================== 2. GAME SCREEN (#game-screen) ==================== -->
+  <!-- ==================== 2. CPU OPPONENT SELECT SCREEN (#cpu-select-screen) ==================== -->
+  <section id="cpu-select-screen" style="display: none;" class="flex-col justify-between items-center h-[100dvh] w-full px-3 sm:px-6 py-3 sm:py-5 overflow-hidden relative">
+    <!-- Top Nav Bar -->
+    <div style="padding-left: 56px;" class="w-full max-w-4xl flex items-center justify-between gap-2 z-10 shrink-0">
+      <div class="text-xs sm:text-sm font-black text-[#f3e5ab] tracking-wider truncate">
+        CPU対戦 — 対戦相手選択
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openRulesModal()"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#f3e5ab] cursor-pointer transition shadow whitespace-nowrap flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>ルール</span>
+        </button>
+        <button type="button" data-sfx-btn onclick="toggleAudio()"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#d4af37] cursor-pointer transition shadow whitespace-nowrap shrink-0 flex items-center gap-1">
+          <span class="sfx-icon-slot"></span>
+          <span class="sfx-text-slot">ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Opponent Selection Area -->
+    <div class="w-full max-w-3xl flex flex-col items-center my-auto gap-4 sm:gap-6 z-10">
+      <div class="text-center">
+        <div class="text-[11px] font-cinzel tracking-[0.25em] text-[#d4af37] font-bold">SELECT OPPONENT</div>
+        <h2 class="text-xl sm:text-3xl font-black text-[#f3e5ab] mt-0.5">対戦相手を選択</h2>
+      </div>
+
+      <div id="cpu-opponent-grid" class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 text-left">
+        <!-- Opponent 1: Sebastian -->
+        <button type="button" data-opp="sebastian" onclick="selectOpponent('sebastian')"
+          class="opp-select-btn opp-card-selected rounded-2xl bg-slate-900/90 border-2 border-yellow-400/50 p-3 sm:p-4 flex sm:flex-col items-center sm:items-stretch justify-between gap-3 transition cursor-pointer">
+          <div class="flex sm:w-full items-center justify-between gap-2">
+            <div id="select-avatar-sebastian" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-slate-950 border border-yellow-400/75 p-1 flex items-center justify-center shrink-0 shadow-inner"></div>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-950/90 border border-yellow-400/60 text-[11px] font-extrabold text-yellow-300">論理派</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm sm:text-base font-black text-white leading-tight">執事セバスチャン</div>
+              <span class="sm:hidden px-2 py-0.5 rounded bg-slate-950/90 border border-yellow-400/60 text-[10px] font-extrabold text-yellow-300">論理派</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 leading-snug mt-1">墓地と残り枚数を冷静に数え、矛盾する宣言を的確に見抜く。</p>
+          </div>
+        </button>
+
+        <!-- Opponent 2: Lupin -->
+        <button type="button" data-opp="lupin" onclick="selectOpponent('lupin')"
+          class="opp-select-btn rounded-2xl bg-slate-900/90 border-2 border-slate-700/80 hover:border-amber-500/60 p-3 sm:p-4 flex sm:flex-col items-center sm:items-stretch justify-between gap-3 transition cursor-pointer">
+          <div class="flex sm:w-full items-center justify-between gap-2">
+            <div id="select-avatar-lupin" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-slate-950 border border-rose-500/70 p-1 flex items-center justify-center shrink-0 shadow-inner"></div>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-950/90 border border-rose-500/50 text-[11px] font-extrabold text-rose-300">ブラフ派</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm sm:text-base font-black text-white leading-tight">怪盗ルパン</div>
+              <span class="sm:hidden px-2 py-0.5 rounded bg-slate-950/90 border border-rose-500/50 text-[10px] font-extrabold text-rose-300">ブラフ派</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 leading-snug mt-1">強気な大嘘で揺さぶりをかけ、積極的なダウトも仕掛けてくる。</p>
+          </div>
+        </button>
+
+        <!-- Opponent 3: Morgana -->
+        <button type="button" data-opp="morgana" onclick="selectOpponent('morgana')"
+          class="opp-select-btn rounded-2xl bg-slate-900/90 border-2 border-slate-700/80 hover:border-amber-500/60 p-3 sm:p-4 flex sm:flex-col items-center sm:items-stretch justify-between gap-3 transition cursor-pointer">
+          <div class="flex sm:w-full items-center justify-between gap-2">
+            <div id="select-avatar-morgana" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-slate-950 border border-violet-400/75 p-1 flex items-center justify-center shrink-0 shadow-inner"></div>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-950/90 border border-violet-400/60 text-[11px] font-extrabold text-violet-300">罠・特殊派</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm sm:text-base font-black text-white leading-tight">魔女モルガナ</div>
+              <span class="sm:hidden px-2 py-0.5 rounded bg-slate-950/90 border border-violet-400/60 text-[10px] font-extrabold text-violet-300">罠・特殊派</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 leading-snug mt-1">道化師の罠や鏡・暗殺者など特殊札を巧みに操り、心理戦へ誘う。</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="w-full max-w-md flex flex-col items-center">
+        <button type="button" onclick="startCpuMatchFromSelect()"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 active:scale-[0.99] text-[#0b0f19] font-black text-base sm:text-xl tracking-wider shadow-[0_0_28px_rgba(212,175,55,0.5)] border-2 border-white/60 transition cursor-pointer flex items-center justify-center">
+          <span>ゲームスタート</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Back Button -->
+    <div class="w-full max-w-4xl flex justify-center z-10 shrink-0 pb-1">
+      <button type="button" onclick="returnToTitleScreen()"
+        class="px-5 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-xs sm:text-sm font-extrabold text-[#f3e5ab] cursor-pointer transition flex items-center gap-1.5 whitespace-nowrap shadow">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>タイトルへ戻る</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ONLINE ROOM SCREEN (#online-room-screen) ==================== -->
+  <section id="online-room-screen" style="display: none;" class="flex-col justify-between items-center h-[100dvh] w-full px-3 sm:px-6 py-3 sm:py-5 overflow-hidden relative">
+    <!-- Top Nav Bar -->
+    <div style="padding-left: 56px;" class="w-full max-w-4xl flex items-center justify-between gap-2 z-10 shrink-0">
+      <div class="text-xs sm:text-sm font-black text-sky-200 tracking-wider truncate">
+        オンライン対戦 — ルーム設定
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openRulesModal()"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#f3e5ab] cursor-pointer transition shadow whitespace-nowrap flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>ルール</span>
+        </button>
+        <button type="button" data-sfx-btn onclick="toggleAudio()"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-amber-500/55 text-[11px] sm:text-xs font-extrabold text-[#d4af37] cursor-pointer transition shadow whitespace-nowrap shrink-0 flex items-center gap-1">
+          <span class="sfx-icon-slot"></span>
+          <span class="sfx-text-slot">ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Room Setup Area -->
+    <div class="w-full max-w-lg flex flex-col gap-3 my-auto z-10">
+      <div class="text-center mb-1">
+        <div class="text-[11px] font-cinzel tracking-[0.25em] text-sky-400 font-bold">ONLINE FRIEND MATCH</div>
+        <h2 class="text-xl sm:text-3xl font-black text-white mt-0.5">オンライン対戦</h2>
+      </div>
+
+      <!-- Connection Status Bar -->
+      <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs">
+        <span class="text-slate-300 font-bold shrink-0">通信状態:</span>
+        <span id="firebase-status-text" class="font-extrabold text-amber-300 flex items-center gap-1.5 truncate">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <span>接続準備中...</span>
+        </span>
+      </div>
+
+      <!-- Entry View: Create or Join -->
+      <div id="online-entry-box" class="flex flex-col gap-3">
+        <!-- Create Room Card -->
+        <div class="rounded-2xl bg-slate-900/90 border border-amber-500/45 p-4 flex flex-col gap-2.5 shadow-lg">
+          <div class="text-sm sm:text-base font-black text-[#f3e5ab]">ホスト</div>
+          <button type="button" id="create-room-btn" onclick="createOnlineRoom()"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 text-[#0b0f19] font-black text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span>ルームを作成</span>
+          </button>
+        </div>
+
+        <!-- Join Room Card -->
+        <div class="rounded-2xl bg-slate-900/90 border border-sky-400/45 p-4 flex flex-col gap-2.5 shadow-lg">
+          <div class="text-sm sm:text-base font-black text-sky-300">ゲスト</div>
+          <div class="flex items-center gap-2">
+            <input id="join-room-input" type="text" inputmode="numeric" maxlength="4" placeholder="4桁の合言葉 (例: 4829)"
+              class="flex-1 min-w-0 bg-slate-950 border-2 border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2.5 text-center font-cinzel text-base sm:text-lg font-black tracking-[0.25em] text-white placeholder:font-sans placeholder:tracking-normal placeholder:text-xs placeholder:font-normal placeholder:text-slate-500 focus:outline-none" />
+            <button type="button" id="join-room-btn" onclick="joinOnlineRoom()"
+              class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg transition cursor-pointer shrink-0 flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+              <span>参加する</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Host Waiting Lobby View -->
+      <div id="online-lobby-box" class="hidden rounded-2xl bg-slate-900/95 border-2 border-[#d4af37] p-5 flex flex-col items-center text-center gap-3 shadow-[0_0_28px_rgba(212,175,55,0.35)]">
+        <div class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/50 text-xs font-extrabold text-[#f3e5ab] flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>対戦相手の入室を待っています...</span>
+        </div>
+        <div>
+          <div class="text-xs text-slate-400 font-bold">合言葉（ルームID）</div>
+          <div id="lobby-room-code" class="font-cinzel text-4xl sm:text-5xl font-black tracking-[0.28em] text-[#f3e5ab] mt-1 pl-2">
+            ----
+          </div>
+        </div>
+        <div class="w-full grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="copyRoomCode()"
+            class="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/60 text-xs font-extrabold text-[#f3e5ab] cursor-pointer transition flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>合言葉をコピー</span>
+          </button>
+          <button type="button" onclick="copyInviteUrl()"
+            class="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-sky-400/60 text-xs font-extrabold text-sky-300 cursor-pointer transition flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>招待URLをコピー</span>
+          </button>
+        </div>
+        <button type="button" onclick="cancelOnlineRoom()"
+          class="text-xs text-slate-400 hover:text-rose-400 underline font-bold cursor-pointer mt-1">
+          キャンセルして戻る
+        </button>
+      </div>
+
+      <!-- Inline Online Feedback Message -->
+      <div id="online-msg-banner" class="hidden px-3.5 py-2 rounded-xl bg-slate-950 border border-amber-500/50 text-xs font-bold text-center text-[#f3e5ab]"></div>
+    </div>
+
+    <!-- Bottom Back Button -->
+    <div class="w-full max-w-4xl flex justify-center z-10 shrink-0 pb-1">
+      <button type="button" onclick="leaveOnlineScreenToTitle()"
+        class="px-5 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-sky-400/55 text-xs sm:text-sm font-extrabold text-sky-200 cursor-pointer transition flex items-center gap-1.5 whitespace-nowrap shadow">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>タイトルへ戻る</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 4. GAME SCREEN (#game-screen) ==================== -->
   <!-- Strictly FOUR vertical child blocks: #top-header, #cpu-panel, #arena-panel, #player-panel -->
   <div id="game-screen" style="display: none;" class="flex-col justify-between h-[100dvh] w-screen overflow-hidden p-2 sm:p-3 gap-1.5 sm:gap-2">
 
@@ -374,71 +466,72 @@
     <header id="top-header" style="padding-left: 56px;" class="shrink-0 w-full h-[42px] sm:h-[46px] rounded-xl bg-slate-900/95 border border-amber-500/35 pr-2 sm:px-4 flex items-center justify-between gap-1 shadow-md">
       <div class="flex items-center gap-1 sm:gap-2 min-w-0 shrink">
         <button type="button" onclick="confirmLeaveToTitle()"
-          class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/50 text-xs sm:text-sm font-bold text-[#f3e5ab] cursor-pointer shrink-0 transition"
+          class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/50 text-xs font-bold text-[#f3e5ab] cursor-pointer shrink-0 transition flex items-center justify-center"
           title="タイトル画面へ戻る">
-          🏠
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </button>
         <span class="px-1.5 py-0.5 rounded-md bg-slate-950 border border-amber-500/50 text-[11px] sm:text-xs font-extrabold text-[#d4af37] shrink-0">
           T<span id="turn-counter">1</span>
         </span>
         <!-- Shown in CPU mode -->
         <select id="header-cpu-select" onchange="switchCpuFromHeader(this.value)"
-          class="bg-slate-950 text-[#f3e5ab] border border-amber-500/45 rounded-lg px-1.5 py-1 text-[11px] sm:text-xs font-bold focus:outline-none cursor-pointer max-w-[104px] sm:max-w-none truncate">
-          <option value="sebastian">🎩 執事セバスチャン</option>
-          <option value="lupin">🎭 怪盗ルパン</option>
-          <option value="morgana">🔮 魔女モルガナ</option>
+          class="bg-slate-950 text-[#f3e5ab] border border-amber-500/45 rounded-lg px-1.5 py-1 text-[11px] sm:text-xs font-bold focus:outline-none cursor-pointer max-w-[116px] sm:max-w-none truncate">
+          <option value="sebastian">執事セバスチャン</option>
+          <option value="lupin">怪盗ルパン</option>
+          <option value="morgana">魔女モルガナ</option>
         </select>
         <!-- Shown in Online mode -->
         <span id="header-room-badge" class="hidden px-2 py-0.5 rounded-lg bg-sky-950 border border-sky-400/60 text-[11px] sm:text-xs font-black text-sky-200 whitespace-nowrap">
-          🌐 部屋:<span id="header-room-code">----</span>
+          部屋:<span id="header-room-code">----</span>
         </span>
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button type="button" onclick="openDeckModal()"
-          class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/45 text-[11px] sm:text-xs font-bold text-slate-200 cursor-pointer transition whitespace-nowrap"
+          class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/45 text-[11px] sm:text-xs font-bold text-slate-200 cursor-pointer transition whitespace-nowrap flex items-center gap-1"
           title="山札・墓地の残り枚数を確認">
-          🗂️ 山<span id="deck-rem" class="text-[#f3e5ab]">18</span>/墓<span id="grave-rem" class="text-[#38bdf8]">0</span>
-        </button>
-        <button type="button" onclick="openRulesModal()"
-          class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/45 text-xs sm:text-sm font-bold text-[#f3e5ab] cursor-pointer transition"
-          title="ルール・特殊カード効果">
-          📖
+          <svg class="w-3.5 h-3.5 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="12" height="16" rx="2"/><path d="M8 2h10a2 2 0 0 1 2 2v14"/></svg>
+          <span>山<span id="deck-rem" class="text-[#f3e5ab]">18</span>/墓<span id="grave-rem" class="text-[#38bdf8]">0</span></span>
         </button>
         <button type="button" id="header-reset-btn" onclick="handleHeaderReset()"
-          class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm text-slate-200 cursor-pointer transition"
+          class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 cursor-pointer transition flex items-center justify-center"
           title="リセット / 退出">
-          🔄
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         </button>
-        <button type="button" id="game-sfx-btn" onclick="toggleAudio()"
-          class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm text-[#d4af37] cursor-pointer transition"
+        <button type="button" onclick="openRulesModal()"
+          class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/55 text-[#f3e5ab] cursor-pointer transition flex items-center justify-center gap-1"
+          title="ルール・特殊カード効果">
+          <svg class="w-4 h-4 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="hidden sm:inline text-xs font-extrabold">ルール</span>
+        </button>
+        <button type="button" data-sfx-btn onclick="toggleAudio()"
+          class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[#d4af37] cursor-pointer transition flex items-center justify-center"
           title="サウンド ON/OFF">
-          🔊
+          <span class="sfx-icon-slot"></span>
         </button>
       </div>
     </header>
 
-    <!-- BLOCK 2: #cpu-panel (Opponent Panel: works for both CPU and Online Friend) -->
+    <!-- BLOCK 2: #cpu-panel (Opponent Panel) -->
     <section id="cpu-panel" class="shrink-0 w-full max-w-4xl mx-auto rounded-xl bg-slate-900/90 border-2 border-amber-500/35 px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center gap-2.5 sm:gap-4 shadow-lg transition-all duration-300">
       <div class="flex flex-col gap-1 shrink-0">
         <div class="flex items-center gap-2">
-          <div id="cpu-avatar-box" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-950 border-2 border-[#d4af37] flex items-center justify-center text-lg sm:text-2xl shrink-0">
-            🎩
+          <div id="cpu-avatar-box" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-950 border-2 border-yellow-400/80 p-0.5 flex items-center justify-center shrink-0 shadow-inner">
           </div>
           <div class="leading-tight">
             <div class="flex items-center gap-1">
               <span id="cpu-name-label" class="text-xs sm:text-sm font-extrabold text-[#f3e5ab] whitespace-nowrap">執事セバスチャン</span>
-              <span id="cpu-first-badge" class="hidden px-1 py-0.5 rounded bg-[#d4af37] text-[#0b0f19] text-[9px] font-black">先攻</span>
+              <span id="cpu-first-badge" class="hidden px-1.5 py-0.5 rounded bg-[#d4af37] text-[#0b0f19] text-[9px] font-black">先攻</span>
             </div>
             <div class="flex items-center gap-1 mt-0.5">
-              <span id="cpu-hearts" class="text-xs sm:text-sm tracking-tight"></span>
+              <span id="cpu-hearts" class="flex items-center gap-0.5"></span>
               <span id="cpu-hp-text" class="text-[10px] sm:text-xs font-bold text-slate-300">(5/5)</span>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between gap-2">
           <span id="cpu-hand-count" class="px-1.5 py-0.5 rounded bg-slate-950 border border-amber-500/40 text-[10px] sm:text-xs font-extrabold text-[#f3e5ab]">
-            ♦×4
+            手札 4枚
           </span>
           <span id="cpu-style-badge" class="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-[9px] sm:text-[10px] font-bold text-slate-300">
             論理派
@@ -446,7 +539,7 @@
         </div>
       </div>
 
-      <!-- Full-width wrapping Speech / Status Bubble -->
+      <!-- Speech / Status Bubble -->
       <div class="flex-1 min-w-0 bg-slate-950/90 border border-amber-500/30 rounded-xl px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex items-center min-h-[46px] sm:min-h-[54px]">
         <p id="cpu-speech" class="whitespace-normal break-words text-xs sm:text-sm leading-snug text-slate-100 w-full">
           「お相手いたしましょう。礼儀正しく、しかし冷徹に参ります。」
@@ -465,7 +558,7 @@
       <!-- Row A: #turn-indicator-bar -->
       <div id="turn-indicator-bar" class="w-full shrink-0 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 border-2 transition-all duration-300 bg-gradient-to-r from-amber-500/25 via-emerald-500/20 to-amber-500/25 border-[#f3e5ab]">
         <span id="turn-title-text" class="text-xs sm:text-base font-black text-[#f3e5ab] whitespace-nowrap">
-          🎭 あなたのターン
+          あなたのターン
         </span>
         <span id="turn-badge-text" class="px-2 py-0.5 rounded-md bg-slate-950/90 border border-emerald-400/60 text-[10px] sm:text-xs font-extrabold text-emerald-300 truncate">
           伏せる札を選んで宣言
@@ -512,17 +605,17 @@
     <section id="player-panel" class="shrink-0 w-full max-w-4xl mx-auto rounded-xl bg-slate-900/95 border-2 border-amber-500/40 px-2.5 sm:px-4 py-2 flex flex-col gap-1.5 shadow-2xl transition-all duration-300">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <span id="player-name-label" class="text-xs sm:text-sm font-extrabold text-[#f3e5ab]">🎭 あなた</span>
-          <span id="player-hearts" class="text-xs sm:text-base tracking-tight"></span>
+          <span id="player-name-label" class="text-xs sm:text-sm font-extrabold text-[#f3e5ab]">あなた</span>
+          <span id="player-hearts" class="flex items-center gap-0.5"></span>
           <span id="player-hp-text" class="text-[11px] sm:text-xs font-bold text-slate-300">(5/5)</span>
         </div>
         <span id="player-role-badge" class="px-2 py-0.5 rounded-md bg-[#d4af37] text-[#0b0f19] text-[10px] sm:text-xs font-black">
-          ⚡ 先攻 (親)
+          先攻 (親)
         </span>
       </div>
 
       <div id="player-guide-pill" class="w-full rounded-lg bg-slate-950/90 border border-sky-400/45 px-2.5 py-1 text-[11px] sm:text-xs font-bold text-[#38bdf8] truncate">
-        💡 下の手札から伏せて出すカードを1枚タップしてください
+        下の手札から伏せて出すカードを1枚タップしてください
       </div>
 
       <div id="player-hand-grid" class="grid grid-cols-4 gap-2 pt-0.5"></div>
@@ -534,8 +627,8 @@
   <div id="doubt-cutin" class="hidden fixed inset-0 z-40 pointer-events-none flex items-center justify-center doubt-radial-bg">
     <div class="absolute inset-x-0 h-32 sm:h-40 bg-gradient-to-r from-transparent via-rose-600/65 to-transparent border-y-2 border-[#f3e5ab] -skew-y-3 shadow-[0_0_50px_rgba(244,63,94,0.9)]"></div>
     <div id="doubt-cutin-inner" class="relative z-10 flex flex-col items-center text-center px-4">
-      <span class="px-3 py-0.5 mb-2 rounded-full bg-slate-950/95 border border-[#f3e5ab] text-xs font-cinzel font-extrabold tracking-[0.25em] text-[#f3e5ab]">
-        ⚡ OBJECTION / DOUBT ⚡
+      <span class="px-3.5 py-0.5 mb-2 rounded-full bg-slate-950/95 border border-[#f3e5ab] text-xs font-cinzel font-extrabold tracking-[0.25em] text-[#f3e5ab]">
+        OBJECTION / DOUBT
       </span>
       <div class="text-6xl sm:text-8xl font-black tracking-wider doubt-stroke leading-none">
         ダウト！
@@ -552,21 +645,24 @@
   <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-slate-900 border-2 border-[#d4af37] rounded-2xl max-w-lg w-full max-h-[88dvh] flex flex-col shadow-2xl">
       <div class="px-4 py-3 border-b border-amber-500/30 flex items-center justify-between">
-        <h2 class="text-base sm:text-lg font-extrabold text-[#f3e5ab]">📖 ルール＆特殊カード効果一覧</h2>
-        <button type="button" onclick="closeRulesModal()" class="w-8 h-8 rounded-lg bg-slate-950 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+        <h2 class="text-base sm:text-lg font-extrabold text-[#f3e5ab]">ルール＆特殊カード効果一覧</h2>
+        <button type="button" onclick="closeRulesModal()" class="w-8 h-8 rounded-lg bg-slate-950 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" aria-label="閉じる">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="p-4 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
         <div class="p-3 rounded-xl bg-slate-950 border border-amber-500/30">
           <p><strong class="text-[#d4af37]">勝利条件：</strong>お互い <strong>ライフ 5</strong> から開始し、先に相手を <strong>0</strong> にすれば勝利。共通山札は全26枚（数字1〜10が各2枚＋特殊3種が各2枚）。毎ターン終了時に手札が4枚になるよう補充され、山札が尽きると墓地を自動シャッフルします。</p>
         </div>
         <div>
-          <h3 class="font-extrabold text-[#f3e5ab] mb-1">🔄 ターン進行（先攻・後攻は毎ターン交代）</h3>
+          <h3 class="font-extrabold text-[#f3e5ab] mb-1">ターン進行（先攻・後攻は毎ターン交代）</h3>
           <ol class="list-decimal list-inside space-y-1 text-slate-300">
             <li><strong class="text-white">先攻（親）：</strong>手札1枚を裏向きに出し、カード名を宣言（嘘OK）。</li>
-            <li><strong class="text-white">後攻（子）：</strong>勝負する場合は<strong class="text-sky-300">手札を1枚タップして「⚔️ オープン！」</strong>、嘘だと思う場合は<strong class="text-rose-400">「🚨 ダウト！」</strong>を選択。</li>
+            <li><strong class="text-white">後攻（子）：</strong>勝負する場合は<strong class="text-sky-300">手札を1枚タップして「オープン！」</strong>、嘘だと思う場合は<strong class="text-rose-400">「ダウト！」</strong>を選択。</li>
+            <li><strong class="text-white">勝負（オープン）判定：</strong>お互いのカードを公開し、<strong class="text-[#f3e5ab]">相手より高い数字のカードを出した側が勝利（相手に1ダメージ）</strong>。同じ数字なら引き分け（0ダメージ）。特殊カードは下の相性ルールが適用されます。</li>
             <li><strong class="text-white">ダウト判定：</strong>
               <ul class="list-disc list-inside ml-4 text-slate-400">
-                <li>伏せ札が <strong class="text-amber-300">🃏 道化</strong> なら罠発動！ダウトした側に <strong class="text-amber-300">2ダメージ</strong>。</li>
+                <li>伏せ札が <strong class="text-amber-300">道化師</strong> なら罠発動！ダウトした側に <strong class="text-amber-300">2ダメージ</strong>。</li>
                 <li>宣言通り（真実）ならダウトした側に1ダメージ。</li>
                 <li>嘘（ブラフ）なら出した側に1ダメージ。</li>
               </ul>
@@ -574,120 +670,318 @@
           </ol>
         </div>
         <div>
-          <h3 class="font-extrabold text-[#f3e5ab] mb-1.5">✨ 特殊カードの「勝負（オープン）」時の相性</h3>
+          <h3 class="font-extrabold text-[#f3e5ab] mb-1.5">特殊カードの「勝負（オープン）」時の相性</h3>
           <div class="space-y-2">
             <div class="p-2.5 rounded-xl bg-slate-950 border border-rose-500/45">
-              <div class="font-extrabold text-rose-400">🗡️ 暗殺者</div>
-              <p class="text-slate-300 mt-0.5">・対 <strong>8 / 9 / 10 / 道化</strong>：暗殺成功で<strong>勝利（相手に1ダメージ）</strong><br>・対 <strong>1〜7</strong>：返り討ちで<strong>敗北（自分に1ダメージ）</strong><br>・対 <strong>暗殺者 / 鏡</strong>：<strong>引き分け（0ダメージ）</strong></p>
+              <div class="font-extrabold text-rose-400">暗殺者（特殊）</div>
+              <p class="text-slate-300 mt-0.5">・対 <strong>8 / 9 / 10 / 道化師</strong>：暗殺成功で<strong>勝利（相手に1ダメージ）</strong><br>・対 <strong>1〜7</strong>：返り討ちで<strong>敗北（自分に1ダメージ）</strong><br>・対 <strong>暗殺者 / 鏡</strong>：<strong>引き分け（0ダメージ）</strong></p>
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-950 border border-sky-500/45">
-              <div class="font-extrabold text-sky-400">🪞 鏡</div>
-              <p class="text-slate-300 mt-0.5">・対 <strong>すべてのカード（1〜10・暗殺者・道化・鏡）</strong>：相手カードをコピーし、<strong>強制引き分け（0ダメージ）</strong>。</p>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-purple-400/50">
+              <div class="font-extrabold text-purple-300">鏡（特殊）</div>
+              <p class="text-slate-300 mt-0.5">・対 <strong>すべてのカード（1〜10・暗殺者・道化師・鏡）</strong>：相手カードをコピーし、<strong>強制引き分け（0ダメージ）</strong>。</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-950 border border-amber-400/45">
-              <div class="font-extrabold text-amber-300">🃏 道化</div>
-              <p class="text-slate-300 mt-0.5">・<strong>ダウトされた時</strong>：<strong>罠発動でダウトした相手に2ダメージ！</strong><br>・<strong>勝負（オープン）になった時</strong>：<strong>1〜10・暗殺者に敗北（自分に1ダメージ）</strong>、鏡・道化とは引き分け。</p>
+              <div class="font-extrabold text-amber-300">道化師（罠）</div>
+              <p class="text-slate-300 mt-0.5">・<strong>ダウトされた時</strong>：<strong>罠発動でダウトした相手に2ダメージ！</strong><br>・<strong>勝負（オープン）になった時</strong>：<strong>1〜10・暗殺者に敗北（自分に1ダメージ）</strong>、鏡・道化師とは引き分け。</p>
             </div>
           </div>
         </div>
       </div>
-      <div class="px-4 py-2.5 border-t border-amber-500/30 text-right">
-        <button type="button" onclick="closeRulesModal()" class="px-5 py-1.5 rounded-lg bg-[#d4af37] text-[#0b0f19] font-extrabold text-xs sm:text-sm cursor-pointer">閉じる</button>
+      <div class="px-4 py-3 border-t border-amber-500/30 flex justify-end">
+        <button type="button" onclick="closeRulesModal()"
+          class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#b59124] hover:brightness-110 text-[#0b0f19] font-black text-xs sm:text-sm cursor-pointer transition">
+          閉じる
+        </button>
       </div>
     </div>
   </div>
 
   <!-- 2. Deck & Graveyard Counter Modal (#deck-modal) -->
   <div id="deck-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-slate-900 border-2 border-[#d4af37] rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col shadow-2xl">
+    <div class="bg-slate-900 border-2 border-[#d4af37] rounded-2xl max-w-lg w-full max-h-[88dvh] flex flex-col shadow-2xl">
       <div class="px-4 py-3 border-b border-amber-500/30 flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-extrabold text-[#f3e5ab]">🗂️ 残り枚数＆墓地カウンティング（全26枚）</h2>
-          <p class="text-[11px] text-slate-400">各カード2枚ずつ存在。墓地に2枚落ちた札は場に出ません。</p>
-        </div>
-        <button type="button" onclick="closeDeckModal()" class="w-8 h-8 rounded-lg bg-slate-950 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+        <h2 class="text-base sm:text-lg font-extrabold text-[#f3e5ab]">共通山札・墓地カウンタ（全26枚）</h2>
+        <button type="button" onclick="closeDeckModal()" class="w-8 h-8 rounded-lg bg-slate-950 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer" aria-label="閉じる">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <div id="deck-counter-grid" class="p-3.5 overflow-y-auto grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
-      <div class="px-4 py-2.5 border-t border-amber-500/30 flex items-center justify-between text-xs text-slate-400">
-        <span>※ 山札0枚で墓地を自動再シャッフル</span>
-        <button type="button" onclick="closeDeckModal()" class="px-4 py-1.5 rounded-lg bg-[#d4af37] text-[#0b0f19] font-extrabold cursor-pointer">閉じる</button>
+      <div class="p-4 overflow-y-auto space-y-3">
+        <p class="text-xs text-slate-300">各カード2枚ずつ計26枚。「未公開」は山札と双方の手札を合わせた残り枚数です。</p>
+        <div id="deck-counter-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+      </div>
+      <div class="px-4 py-3 border-t border-amber-500/30 flex justify-end">
+        <button type="button" onclick="closeDeckModal()"
+          class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#b59124] hover:brightness-110 text-[#0b0f19] font-black text-xs sm:text-sm cursor-pointer transition">
+          閉じる
+        </button>
       </div>
     </div>
   </div>
 
   <!-- 3. Match Result Modal (#result-modal) -->
-  <div id="result-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 border-2 border-[#d4af37] rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
-      <div id="result-badge" class="inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2">
-        RESULT
+  <div id="result-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-slate-900 border-2 border-[#d4af37] rounded-2xl max-w-md w-full p-5 sm:p-6 text-center shadow-2xl space-y-4">
+      <div>
+        <span id="result-badge" class="inline-block px-3.5 py-0.5 rounded-full text-xs font-extrabold tracking-widest mb-2 bg-[#d4af37] text-[#0b0f19]">VICTORY</span>
+        <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-[#f3e5ab]">あなたの勝利！</h2>
+        <p id="result-desc" class="text-xs sm:text-sm text-slate-300 mt-1">心理戦を制しました！</p>
       </div>
-      <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-[#f3e5ab] mb-1.5">あなたの勝利！</h2>
-      <p id="result-desc" class="text-xs sm:text-sm text-slate-300 mb-5">見事な心理戦でした！</p>
-
-      <div class="grid grid-cols-3 gap-2 bg-slate-950 border border-amber-500/30 rounded-xl p-3 mb-5">
-        <div>
-          <div class="text-[11px] text-slate-400">ターン数</div>
-          <div id="stat-turn" class="text-lg font-extrabold text-[#f3e5ab]">1</div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
+          <div class="text-[10px] text-slate-400 font-bold">経過ターン</div>
+          <div id="stat-turn" class="text-lg font-black text-[#f3e5ab] mt-0.5">1</div>
         </div>
-        <div>
-          <div class="text-[11px] text-slate-400">ブラフ成功</div>
-          <div id="stat-bluff" class="text-lg font-extrabold text-[#38bdf8]">0</div>
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
+          <div class="text-[10px] text-slate-400 font-bold">ブラフ成功</div>
+          <div id="stat-bluff" class="text-lg font-black text-amber-300 mt-0.5">0</div>
         </div>
-        <div>
-          <div class="text-[11px] text-slate-400">ダウト成功</div>
-          <div id="stat-doubt" class="text-lg font-extrabold text-[#f43f5e]">0</div>
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5">
+          <div class="text-[10px] text-slate-400 font-bold">ダウト成功</div>
+          <div id="stat-doubt" class="text-lg font-black text-sky-300 mt-0.5">0</div>
         </div>
       </div>
-
-      <div class="flex flex-col sm:flex-row gap-2.5">
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
         <button type="button" id="result-rematch-btn" onclick="handleResultRematch()"
-          class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#b59124] hover:brightness-110 text-[#0b0f19] font-black text-xs sm:text-sm shadow-lg transition cursor-pointer">
-          🔄 もう一度戦う
+          class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 disabled:opacity-50 text-[#0b0f19] font-black text-sm shadow-lg cursor-pointer transition">
+          もう一度戦う
         </button>
         <button type="button" onclick="confirmLeaveToTitle()"
-          class="flex-1 py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/60 text-[#f3e5ab] font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer">
-          🏠 タイトルへ戻る
+          class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm cursor-pointer transition">
+          タイトルへ戻る
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 4. Custom Confirmation Modal (Replaces window.confirm) -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border-2 border-amber-500/70 rounded-2xl max-w-xs w-full p-5 text-center shadow-2xl">
-      <h3 id="confirm-title" class="text-base sm:text-lg font-black text-[#f3e5ab] mb-2">確認</h3>
-      <p id="confirm-message" class="text-xs sm:text-sm text-slate-300 mb-5">対戦を終了してタイトル画面へ戻りますか？</p>
-      <div class="grid grid-cols-2 gap-2.5">
+  <!-- 4. Confirmation Modal (#confirm-modal) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-slate-900 border-2 border-amber-500/70 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div>
+        <h2 id="confirm-title" class="text-base sm:text-lg font-extrabold text-[#f3e5ab]">確認</h2>
+        <p id="confirm-message" class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
         <button type="button" onclick="closeConfirmModal()"
-          class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer">
+          class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-bold text-slate-200 cursor-pointer transition">
           キャンセル
         </button>
         <button type="button" id="confirm-ok-btn"
-          class="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs sm:text-sm cursor-pointer">
-          実行する
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-rose-500 hover:brightness-110 text-xs sm:text-sm font-black text-white cursor-pointer transition">
+          OK
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== GAME & FIREBASE MODULE SCRIPT ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    /* =========================================================================
-       ▼ Firebase 設定欄（オンライン対戦を使う場合はここを書き換えてください）
-       Firebaseコンソールで取得した firebaseConfig の値を貼り付けて保存します。
-       ========================================================================= */
-    const DEFAULT_FIREBASE_CONFIG = {
-     apiKey: "AIzaSyB-s9xqsXzC6PMb2vKprecskFR3gcXqdCA",
-     authDomain: "phantom-auction.firebaseapp.com",
-     projectId: "phantom-auction",
-     storageBucket: "phantom-auction.firebasestorage.app",
-     messagingSenderId: "571584442119",
-     appId: "1:571584442119:web:b591263b3168f489f29fa2"
-     };
+    /* Optional default Firebase config (leave null to use environment __firebase_config) */
+    const DEFAULT_FIREBASE_CONFIG = null;
+
+    /* ---------- Inline SVG Icon Library (Custom Proposal Set, Unique ID Safe) ---------- */
+    let svgUidSeq = 0;
+
+    function createCustomSvg(type, cls = 'w-full h-full') {
+      const u = ++svgUidSeq;
+      if (type === 'avatarSebastian') {
+        return `
+          <svg viewBox="0 0 64 64" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="seb-bg-${u}" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#422006"/><stop offset="100%" stop-color="#0f172a"/>
+              </radialGradient>
+              <linearGradient id="seb-yel-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#ca8a04"/>
+              </linearGradient>
+              <linearGradient id="seb-hat-${u}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="url(#seb-bg-${u})" stroke="url(#seb-yel-${u})" stroke-width="2.4"/>
+            <circle cx="32" cy="32" r="25.5" fill="none" stroke="#fef08a" stroke-width="0.9" opacity="0.4"/>
+            <path d="M20 12 L44 12 L41 30 L23 30 Z" fill="url(#seb-hat-${u})" stroke="url(#seb-yel-${u})" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="22.5" y="23.5" width="19" height="5" fill="url(#seb-yel-${u})"/>
+            <ellipse cx="32" cy="31" rx="20" ry="3.8" fill="#1e293b" stroke="url(#seb-yel-${u})" stroke-width="2"/>
+            <circle cx="38" cy="43" r="6.5" fill="#fef08a" fill-opacity="0.22" stroke="url(#seb-yel-${u})" stroke-width="2.2"/>
+            <path d="M35.5 40.5 L39.5 39.5" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M44.5 44 Q49 48 45 55" fill="none" stroke="url(#seb-yel-${u})" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 44 L26 48.5 L18 53 Z M34 44 L26 48.5 L34 53 Z" fill="url(#seb-yel-${u})"/>
+            <circle cx="26" cy="48.5" r="2.2" fill="#0b0f19" stroke="#fef9c3" stroke-width="1.2"/>
+          </svg>
+        `;
+      }
+      if (type === 'avatarLupin') {
+        return `
+          <svg viewBox="0 0 64 64" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lup-g-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#9f1239"/>
+              </linearGradient>
+            </defs>
+            <polygon points="32,5 57,20 51,52 32,60 13,52 7,20" fill="#180a16" stroke="#fb7185" stroke-width="2"/>
+            <polygon points="10,28 54,22 46,28 18,31" fill="url(#lup-g-${u})"/>
+            <polygon points="20,27 25,11 43,10 45,23" fill="#0f172a" stroke="#fda4af" stroke-width="1.6"/>
+            <polygon points="21,23 44.5,20 45,23 20.5,26" fill="#f43f5e"/>
+            <polygon points="36,36 47,33 43,40" fill="#fff"/>
+            <polygon points="41.5,31 42.5,35.5 47,36.5 42.5,37.5 41.5,42 40.5,37.5 36,36.5 40.5,35.5" fill="#fde047"/>
+            <polygon points="16,38 30,40 26,53 14,50" fill="#f8fafc" stroke="#f43f5e" stroke-width="1.4"/>
+            <polygon points="22,42 25,46 22,50 19,46" fill="#e11d48"/>
+          </svg>
+        `;
+      }
+      if (type === 'avatarMorgana') {
+        return `
+          <svg viewBox="0 0 64 64" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mor-bg-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6d28d9"/><stop offset="52%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <radialGradient id="mor-moon-${u}" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#e0f2fe"/><stop offset="55%" stop-color="#c084fc" stop-opacity="0.72"/><stop offset="100%" stop-color="#4c1d95" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="mor-frame-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e9d5ff"/><stop offset="50%" stop-color="#818cf8"/><stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <radialGradient id="mor-orb-${u}" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#f0f9ff"/><stop offset="48%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#4c1d95"/>
+              </radialGradient>
+              <clipPath id="mor-clip-${u}">
+                <path d="M32 3 C47 10, 56 22, 56 36 L56 54 L32 61 L8 54 L8 36 C8 22, 17 10, 32 3 Z"/>
+              </clipPath>
+            </defs>
+            <path d="M32 3 C47 10, 56 22, 56 36 L56 54 L32 61 L8 54 L8 36 C8 22, 17 10, 32 3 Z"
+              fill="url(#mor-bg-${u})" stroke="url(#mor-frame-${u})" stroke-width="2.2" stroke-linejoin="round"/>
+            <g clip-path="url(#mor-clip-${u})">
+              <circle cx="33" cy="34" r="22" fill="url(#mor-moon-${u})"/>
+              <path d="M44 13 A5.5 5.5 0 1 0 50 19.5 A4.2 4.2 0 1 1 44 13 Z" fill="#e0f2fe"/>
+              <path d="M9 28 Q23 22 41 28 Q25 27.5 9 28 Z" fill="#09071a" stroke="#e9d5ff" stroke-width="1.3"/>
+              <path d="M16 25 L26 8 L34 25 Z" fill="#09071a" stroke="#e9d5ff" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M17.5 22.5 Q25.5 20.5 33 22.5" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+              <path d="M15 27 C12 36, 11 47, 11 60 L35 60 C35 52, 32 47, 29 44 L31 41 C34 40, 35 38.5, 34 37 L36.5 35 L34.2 33.5 C35 31.5, 34.5 29, 33 27 Z"
+                fill="#09071a" stroke="#c084fc" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M29.5 32.5 L33.2 32 L31.2 34 Z" fill="#7dd3fc"/>
+              <ellipse cx="44" cy="45" rx="13" ry="4" transform="rotate(-24 44 45)" fill="none" stroke="#bae6fd" stroke-width="1.2" opacity="0.9"/>
+              <circle cx="44" cy="45" r="8.5" fill="url(#mor-orb-${u})" stroke="#e9d5ff" stroke-width="1.6"/>
+              <path d="M39 45 Q44 41 49 45 Q44 49 39 45 Z" fill="#1e1b4b" fill-opacity="0.78" stroke="#e0f2fe" stroke-width="0.9"/>
+              <circle cx="44" cy="45" r="1.9" fill="#38bdf8"/>
+              <circle cx="44" cy="45" r="0.8" fill="#ffffff"/>
+            </g>
+            <path d="M32 3 C47 10, 56 22, 56 36 L56 54 L32 61 L8 54 L8 36 C8 22, 17 10, 32 3 Z"
+              fill="none" stroke="url(#mor-frame-${u})" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+      if (type === 'specialAssassin') {
+        return `
+          <svg viewBox="0 0 64 64" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="knf-b1-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+              </linearGradient>
+              <linearGradient id="knf-b2-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+              </linearGradient>
+              <linearGradient id="knf-gd-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff4c2"/><stop offset="55%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8a6615"/>
+              </linearGradient>
+              <linearGradient id="knf-sl-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.9"/><stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 24 A24 24 0 0 1 48 11" fill="none" stroke="url(#knf-sl-${u})" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M19 52 A23 23 0 0 0 53 20" fill="none" stroke="#f43f5e" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.65"/>
+            <path d="M55 9 C47 11, 35 19, 25 32 L30 34 Z" fill="url(#knf-b1-${u})"/>
+            <path d="M55 9 C52 18, 43 30, 32 39 L30 34 Z" fill="url(#knf-b2-${u})"/>
+            <path d="M55 9 C47 11, 35 19, 25 32 L32 39 C43 30, 52 18, 55 9 Z" fill="none" stroke="#f8fafc" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M54 10 C49 18, 42 27, 33 36" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+            <line x1="46" y1="18" x2="32" y2="32" stroke="#475569" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M20 28 C23 32, 32 41, 36 44 L33 47 C28 43, 21 36, 17 31 Z" fill="url(#knf-gd-${u})" stroke="#fff4c2" stroke-width="0.9"/>
+            <path d="M23 37 L11 49 L15 53 L27 41 Z" fill="#1e1b2e" stroke="#fda4af" stroke-width="1.2"/>
+            <line x1="20" y1="40" x2="24" y2="44" stroke="#d4af37" stroke-width="1.3"/>
+            <line x1="16.5" y1="43.5" x2="20.5" y2="47.5" stroke="#d4af37" stroke-width="1.3"/>
+            <polygon points="11,49 7,57 15,53" fill="url(#knf-gd-${u})" stroke="#fff4c2" stroke-width="0.9"/>
+            <circle cx="26.5" cy="37.5" r="2.3" fill="#f43f5e" stroke="#fff4c2" stroke-width="0.9"/>
+            <path d="M55 5 L55.8 8.2 L59 9 L55.8 9.8 L55 13 L54.2 9.8 L51 9 L54.2 8.2 Z" fill="#ffffff"/>
+          </svg>
+        `;
+      }
+      if (type === 'specialMirror') {
+        return `
+          <svg viewBox="0 0 64 64" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mir-gl-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#faf5ff"/><stop offset="35%" stop-color="#c084fc"/><stop offset="72%" stop-color="#7e22ce"/><stop offset="100%" stop-color="#2e1065"/>
+              </linearGradient>
+              <linearGradient id="mir-fr-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3e8ff"/><stop offset="48%" stop-color="#a855f7"/><stop offset="100%" stop-color="#4c1d95"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 9 Q32 2 40 9" fill="none" stroke="url(#mir-fr-${u})" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="32" cy="7.5" r="2.5" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1"/>
+            <path d="M14 58 L14 25 A18 18 0 0 1 50 25 L50 58 Z" fill="url(#mir-fr-${u})" stroke="#e9d5ff" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M17.5 55 L17.5 25 A14.5 14.5 0 0 1 46.5 25 L46.5 55 Z" fill="#1e1033" stroke="#d8b4fe" stroke-width="0.9"/>
+            <path d="M19.5 53 L19.5 25.5 A12.5 12.5 0 0 1 44.5 25.5 L44.5 53 Z" fill="url(#mir-gl-${u})"/>
+            <polygon points="20.5,24 34,12 38.5,13 20.5,30" fill="#ffffff" opacity="0.58"/>
+            <polygon points="20.5,41 43.5,19 43.5,24 20.5,46" fill="#f3e8ff" opacity="0.34"/>
+            <path d="M32 27 L33.6 32.4 L39 34 L33.6 35.6 L32 41 L30.4 35.6 L25 34 L30.4 32.4 Z" fill="#ffffff"/>
+          </svg>
+        `;
+      }
+      if (type === 'specialJester') {
+        return `
+          <svg viewBox="0 0 64 64" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="jes-gd-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+              <linearGradient id="jes-pp-${u}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#581c87"/>
+              </linearGradient>
+            </defs>
+            <path d="M17 31 C11 22, 9 14, 15 11 C19 15, 22 20, 26 25 Z" fill="url(#jes-pp-${u})" stroke="#fef08a" stroke-width="1.5"/>
+            <path d="M47 31 C53 22, 55 14, 49 11 C45 15, 42 20, 38 25 Z" fill="url(#jes-gd-${u})" stroke="#fef08a" stroke-width="1.5"/>
+            <path d="M23 28 C25 16, 29 9, 32 9 C35 9, 39 16, 41 28 Z" fill="url(#jes-gd-${u})" stroke="#fef08a" stroke-width="1.5"/>
+            <circle cx="13" cy="11" r="3" fill="#fef08a"/>
+            <circle cx="32" cy="8.5" r="3.2" fill="#f43f5e" stroke="#fef08a" stroke-width="1.2"/>
+            <circle cx="51" cy="11" r="3" fill="#c084fc" stroke="#fef08a" stroke-width="1"/>
+            <path d="M18 30 L32 28 L32 56 C23 54 18 45 18 30 Z" fill="#f8fafc" stroke="#d4af37" stroke-width="1.6"/>
+            <path d="M32 28 L46 30 C46 45 41 54 32 56 Z" fill="#1e1b4b" stroke="#d4af37" stroke-width="1.6"/>
+            <path d="M21.5 38 L28 36 L25 41 Z" fill="#0f172a"/>
+            <path d="M42.5 38 L36 36 L39 41 Z" fill="#facc15"/>
+            <path d="M23 45 Q32 52 41 45" fill="none" stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      return '';
+    }
+
+    const SVG_ICONS = {
+      soundOn: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      soundOff: '<svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+      heartFull: '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+      heartEmpty: '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+      cardBackEmblem: '<svg class="w-7 h-7 sm:w-9 sm:h-9 text-[#d4af37]/85 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 19 12 12 22 5 12 12 2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',
+
+      // Opponent Avatars (Custom Proposal Art)
+      avatarSebastian: (cls = 'w-full h-full') => createCustomSvg('avatarSebastian', cls),
+      avatarLupin: (cls = 'w-full h-full') => createCustomSvg('avatarLupin', cls),
+      avatarMorgana: (cls = 'w-full h-full') => createCustomSvg('avatarMorgana', cls),
+      avatarFriend: () => '<svg class="w-6 h-6 sm:w-7 sm:h-7 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+
+      // Card Suits & Special Card Art
+      suitSpade: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 7 4 10.5 4 14.5C4 17.5 6.4 19.5 9 19.5C10.4 19.5 11.4 18.9 12 18C12.6 18.9 13.6 19.5 15 19.5C17.6 19.5 20 17.5 20 14.5C20 10.5 15 7 12 2ZM10 20L9 22H15L14 20H10Z"/></svg>`,
+      suitHeart: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/></svg>`,
+      suitDiamond: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L20 12L12 22L4 12L12 2Z"/></svg>`,
+      suitClub: (cls = 'w-3 h-3') => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C9.8 3 8 4.8 8 7C8 7.9 8.3 8.7 8.8 9.4C8.4 9.3 7.9 9.2 7.5 9.2C5.3 9.2 3.5 11 3.5 13.2C3.5 15.4 5.3 17.2 7.5 17.2C9.2 17.2 10.7 16.1 11.2 14.6L10 21H14L12.8 14.6C13.3 16.1 14.8 17.2 16.5 17.2C18.7 17.2 20.5 15.4 20.5 13.2C20.5 11 18.7 9.2 16.5 9.2C16.1 9.2 15.6 9.3 15.2 9.4C15.7 8.7 16 7.9 16 7C16 4.8 14.2 3 12 3Z"/></svg>`,
+      suitCrown: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2L5 7l4.5 4L12 5l2.5 6L19 7l2 9H3z"/></svg>`,
+
+      specialAssassin: (cls = 'w-10 h-10') => createCustomSvg('specialAssassin', cls),
+      specialMirror: (cls = 'w-10 h-10') => createCustomSvg('specialMirror', cls),
+      specialJester: (cls = 'w-10 h-10') => createCustomSvg('specialJester', cls)
+    };
 
     /* ---------- Web Audio Synthesizer ---------- */
     const AudioFX = (() => {
@@ -722,6 +1016,7 @@
 
       return {
         unlock,
+        isEnabled() { return enabled; },
         toggle() { enabled = !enabled; return enabled; },
         tap() { tone(560, 'triangle', 0.07, 0.08); },
         start() {
@@ -748,27 +1043,36 @@
       };
     })();
 
+    function syncAudioButtons() {
+      const on = AudioFX.isEnabled();
+      document.querySelectorAll('[data-sfx-btn]').forEach(btn => {
+        const iconSlot = btn.querySelector('.sfx-icon-slot');
+        const textSlot = btn.querySelector('.sfx-text-slot');
+        if (iconSlot) iconSlot.innerHTML = on ? SVG_ICONS.soundOn : SVG_ICONS.soundOff;
+        if (textSlot) textSlot.textContent = on ? 'ON' : 'OFF';
+      });
+    }
+
     window.toggleAudio = function () {
-      const on = AudioFX.toggle();
-      document.getElementById('title-sfx-btn').textContent = on ? '🔊 ON' : '🔇 OFF';
-      document.getElementById('game-sfx-btn').textContent = on ? '🔊' : '🔇';
+      AudioFX.toggle();
+      syncAudioButtons();
     };
 
     /* ---------- Card Definitions (26 Cards: 1-10 x2, Assassin x2, Mirror x2, Jester x2) ---------- */
     const CARD_DEFS = [
-      { id: '1', name: '1', power: 1, kind: 'number', suit: '♠', pill: '最弱 1', desc: '数値 1（最小数値。道化や8〜10狙いの暗殺者には勝利）' },
-      { id: '2', name: '2', power: 2, kind: 'number', suit: '♥', pill: '数値 2', desc: '数値 2（正面勝負で1・道化・暗殺者に勝利）' },
-      { id: '3', name: '3', power: 3, kind: 'number', suit: '♦', pill: '数値 3', desc: '数値 3（正面勝負で1〜2・道化・暗殺者に勝利）' },
-      { id: '4', name: '4', power: 4, kind: 'number', suit: '♣', pill: '数値 4', desc: '数値 4（正面勝負で1〜3・道化・暗殺者に勝利）' },
-      { id: '5', name: '5', power: 5, kind: 'number', suit: '♠', pill: '数値 5', desc: '数値 5（正面勝負で1〜4・道化・暗殺者に勝利）' },
-      { id: '6', name: '6', power: 6, kind: 'number', suit: '♥', pill: '数値 6', desc: '数値 6（正面勝負で1〜5・道化・暗殺者に勝利）' },
-      { id: '7', name: '7', power: 7, kind: 'number', suit: '♦', pill: '数値 7', desc: '数値 7（暗殺者を返り討ちにできる最大数値）' },
-      { id: '8', name: '8', power: 8, kind: 'number', suit: '♣', pill: '数値 8', desc: '数値 8（強力だが暗殺者に暗殺される）' },
-      { id: '9', name: '9', power: 9, kind: 'number', suit: '♠', pill: '数値 9', desc: '数値 9（非常に強力だが暗殺者に暗殺される）' },
-      { id: '10', name: '10', power: 10, kind: 'number', suit: '👑', pill: '最強 10', desc: '数値 10（数字最強。ただし暗殺者に暗殺される）' },
-      { id: 'assassin', name: '暗殺者', power: 0, kind: 'special', icon: '🗡️', badge: '特殊', pill: '8〜10を暗殺', desc: '🗡️ 暗殺者：正面勝負で「8・9・10・道化」に勝利！ただし「1〜7」には敗北。' },
-      { id: 'mirror', name: '鏡', power: 0, kind: 'special', icon: '🪞', badge: '特殊', pill: '相手と引分', desc: '🪞 鏡：正面勝負で相手カードをコピーし、全カードと強制引き分け！' },
-      { id: 'jester', name: '道化', power: 0, kind: 'special', icon: '🃏', badge: '罠', pill: 'ダウトで2ダメ', desc: '🃏 道化：ダウトされると罠発動で相手に2ダメージ！正面勝負では攻撃力0で敗北。' }
+      { id: '1', name: '1', power: 1, kind: 'number', suitKey: 'suitSpade', pill: '最弱 1', desc: '数値 1（最小数値。道化師や8〜10狙いの暗殺者には勝利）' },
+      { id: '2', name: '2', power: 2, kind: 'number', suitKey: 'suitHeart', pill: '数値 2', desc: '数値 2（正面勝負で1・道化師・暗殺者に勝利）' },
+      { id: '3', name: '3', power: 3, kind: 'number', suitKey: 'suitDiamond', pill: '数値 3', desc: '数値 3（正面勝負で1〜2・道化師・暗殺者に勝利）' },
+      { id: '4', name: '4', power: 4, kind: 'number', suitKey: 'suitClub', pill: '数値 4', desc: '数値 4（正面勝負で1〜3・道化師・暗殺者に勝利）' },
+      { id: '5', name: '5', power: 5, kind: 'number', suitKey: 'suitSpade', pill: '数値 5', desc: '数値 5（正面勝負で1〜4・道化師・暗殺者に勝利）' },
+      { id: '6', name: '6', power: 6, kind: 'number', suitKey: 'suitHeart', pill: '数値 6', desc: '数値 6（正面勝負で1〜5・道化師・暗殺者に勝利）' },
+      { id: '7', name: '7', power: 7, kind: 'number', suitKey: 'suitDiamond', pill: '数値 7', desc: '数値 7（暗殺者を返り討ちにできる最大数値）' },
+      { id: '8', name: '8', power: 8, kind: 'number', suitKey: 'suitClub', pill: '数値 8', desc: '数値 8（強力だが暗殺者に暗殺される）' },
+      { id: '9', name: '9', power: 9, kind: 'number', suitKey: 'suitSpade', pill: '数値 9', desc: '数値 9（非常に強力だが暗殺者に暗殺される）' },
+      { id: '10', name: '10', power: 10, kind: 'number', suitKey: 'suitCrown', pill: '最強 10', desc: '数値 10（数字最強。ただし暗殺者に暗殺される）' },
+      { id: 'assassin', name: '暗殺者', power: 0, kind: 'special', iconKey: 'specialAssassin', badge: '特殊', pill: '8〜10を暗殺', desc: '暗殺者：正面勝負で「8・9・10・道化師」に勝利！ただし「1〜7」には敗北。' },
+      { id: 'mirror', name: '鏡', power: 0, kind: 'special', iconKey: 'specialMirror', badge: '特殊', pill: '相手と引分', desc: '鏡：正面勝負で相手カードをコピーし、全カードと強制引き分け！' },
+      { id: 'jester', name: '道化師', power: 0, kind: 'special', iconKey: 'specialJester', badge: '罠', pill: 'ダウトで2ダメ', desc: '道化師：ダウトされると罠発動で相手に2ダメージ！正面勝負では攻撃力0で敗北。' }
     ];
 
     function getDef(id) {
@@ -777,14 +1081,15 @@
 
     function formatDeclareText(def) {
       if (!def) return '';
-      return def.kind === 'special' ? `${def.icon} ${def.name}` : `${def.name}`;
+      return def.name;
     }
 
     /* ---------- CPU Opponents ---------- */
     const OPPONENTS = {
       sebastian: {
         name: '執事セバスチャン',
-        avatar: '🎩',
+        avatarKey: 'avatarSebastian',
+        avatarBorder: 'border-yellow-400/80',
         style: '論理派',
         bluffRate: 0.22,
         doubtBase: 0.28,
@@ -802,7 +1107,8 @@
       },
       lupin: {
         name: '怪盗ルパン',
-        avatar: '🎭',
+        avatarKey: 'avatarLupin',
+        avatarBorder: 'border-rose-500/80',
         style: 'ブラフ派',
         bluffRate: 0.70,
         doubtBase: 0.45,
@@ -820,12 +1126,13 @@
       },
       morgana: {
         name: '魔女モルガナ',
-        avatar: '🔮',
+        avatarKey: 'avatarMorgana',
+        avatarBorder: 'border-violet-400/80',
         style: '罠・特殊派',
         bluffRate: 0.48,
         doubtBase: 0.36,
         lines: {
-          start: '「ふふ、鏡と道化が踊る夜……あなたの心、覗いてあげるわ。」',
+          start: '「ふふ、鏡と道化師が踊る夜……あなたの心、覗いてあげるわ。」',
           truth: (d) => `「水晶が告げているわ……この札は「${d}」よ。」`,
           bluff: (d) => `「幻惑の幕開け。私が差し出すのは「${d}」……信じる？」`,
           doubtCall: '「その言葉、偽りの香りがするわね……ダウトよ！」',
@@ -837,6 +1144,16 @@
         }
       }
     };
+
+    /* ---------- Screen Router ---------- */
+    const SCREENS = ['title-screen', 'cpu-select-screen', 'online-room-screen', 'game-screen'];
+
+    function showScreen(targetId) {
+      SCREENS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = (id === targetId) ? 'flex' : 'none';
+      });
+    }
 
     /* ---------- Firebase Initialization & State ---------- */
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'phantom-auction-default';
@@ -850,7 +1167,7 @@
       role: null, // 'host' | 'guest'
       roomCode: null,
       unsub: null,
-      localActualLeadCard: null, // Anti-cheat: kept strictly in parent's local memory until defender reacts!
+      localActualLeadCard: null, // Anti-cheat: kept strictly in parent's local memory until defender reacts
       lastResolvedKey: null,
       publishingRevealKey: null,
       submittingAction: false,
@@ -861,19 +1178,35 @@
       return doc(fbDb, 'artifacts', appId, 'public', 'data', 'phantom_rooms', code);
     }
 
-    async function initFirebase() {
+    function setFirebaseStatus(text, tone = 'amber') {
       const statusEl = document.getElementById('firebase-status-text');
+      const dotColor = tone === 'emerald'
+        ? 'bg-emerald-400'
+        : tone === 'rose'
+        ? 'bg-rose-400'
+        : 'bg-amber-400 animate-pulse';
+      const textColor = tone === 'emerald'
+        ? 'text-emerald-400'
+        : tone === 'rose'
+        ? 'text-rose-400'
+        : 'text-amber-300';
+      statusEl.className = `font-extrabold ${textColor} flex items-center gap-1.5 truncate`;
+      statusEl.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span><span class="truncate">${text}</span>`;
+    }
+
+    async function initFirebase() {
       try {
         let firebaseConfig = null;
+        let usingCustomEnvConfig = false;
         if (DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
           firebaseConfig = DEFAULT_FIREBASE_CONFIG;
         } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
           firebaseConfig = JSON.parse(__firebase_config);
+          usingCustomEnvConfig = true;
         }
 
         if (!firebaseConfig || !firebaseConfig.apiKey) {
-          statusEl.textContent = '⚠️ Firebase未設定（HTML内の DEFAULT_FIREBASE_CONFIG を設定してください）';
-          statusEl.className = 'font-extrabold text-amber-300 truncate';
+          setFirebaseStatus('Firebase未設定', 'amber');
           return;
         }
 
@@ -881,30 +1214,34 @@
         fbAuth = getAuth(app);
         fbDb = getFirestore(app);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
-          fbUser = cred.user;
+        if (usingCustomEnvConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          try {
+            const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
+            fbUser = cred.user;
+          } catch (tokenErr) {
+            console.warn('Custom token sign-in failed, falling back to anonymous auth:', tokenErr);
+            const cred = await signInAnonymously(fbAuth);
+            fbUser = cred.user;
+          }
         } else {
           const cred = await signInAnonymously(fbAuth);
           fbUser = cred.user;
         }
 
         fbReady = true;
-        statusEl.textContent = '🟢 オンライン接続完了';
-        statusEl.className = 'font-extrabold text-emerald-400 truncate';
+        setFirebaseStatus('オンライン接続完了', 'emerald');
 
-        // Check URL ?room=XXXX parameter
+        // Check URL ?room=XXXX parameter and open Online Room screen directly
         const params = new URLSearchParams(window.location.search);
         const urlRoom = params.get('room');
         if (urlRoom && /^\d{4}$/.test(urlRoom)) {
-          window.switchTitleMode('online');
+          showScreen('online-room-screen');
           document.getElementById('join-room-input').value = urlRoom;
-          showOnlineBanner(`🔗 招待リンクから合言葉「${urlRoom}」を入力しました。「参加する」を押してください。`);
+          showOnlineBanner(`招待リンクから合言葉「${urlRoom}」を入力しました。「参加する」を押してください。`);
         }
       } catch (err) {
         console.error('Firebase init error:', err);
-        statusEl.textContent = '⚠️ 接続エラー（設定値・承認済みドメインを確認してください）';
-        statusEl.className = 'font-extrabold text-rose-400 truncate';
+        setFirebaseStatus('接続エラー（承認済みドメイン等を確認）', 'rose');
       }
     }
 
@@ -930,7 +1267,7 @@
     let game = {
       mode: 'cpu', // 'cpu' | 'online'
       turn: 1,
-      lead: 'player', // 'player' | 'cpu' (in online mode, 'cpu' represents the remote opponent)
+      lead: 'player', // 'player' | 'cpu'
       phase: 'player_lead', // 'player_lead' | 'cpu_turn' | 'player_react' | 'resolving' | 'gameover'
       deck: [],
       grave: [],
@@ -952,33 +1289,48 @@
       }
     };
 
-    /* ---------- Title Screen Navigation & Mode Switching ---------- */
-    window.switchTitleMode = function (mode) {
+    /* ---------- Title & Page Navigation ---------- */
+    window.openCpuSelectScreen = function () {
+      AudioFX.unlock();
       AudioFX.tap();
-      const cpuBtn = document.getElementById('tab-btn-cpu');
-      const onlineBtn = document.getElementById('tab-btn-online');
-      const cpuPanel = document.getElementById('title-cpu-panel');
-      const onlinePanel = document.getElementById('title-online-panel');
-
-      if (mode === 'cpu') {
-        cpuBtn.className = 'py-2 px-2 rounded-lg font-black text-xs sm:text-sm bg-gradient-to-r from-[#d4af37] to-[#b59124] text-[#0b0f19] shadow transition cursor-pointer';
-        onlineBtn.className = 'py-2 px-2 rounded-lg font-extrabold text-xs sm:text-sm text-slate-300 hover:text-white transition cursor-pointer';
-        cpuPanel.classList.remove('hidden');
-        onlinePanel.classList.add('hidden');
-      } else {
-        onlineBtn.className = 'py-2 px-2 rounded-lg font-black text-xs sm:text-sm bg-gradient-to-r from-sky-400 to-indigo-400 text-[#0b0f19] shadow transition cursor-pointer';
-        cpuBtn.className = 'py-2 px-2 rounded-lg font-extrabold text-xs sm:text-sm text-slate-300 hover:text-white transition cursor-pointer';
-        onlinePanel.classList.remove('hidden');
-        cpuPanel.classList.add('hidden');
-      }
+      renderCpuOpponents();
+      showScreen('cpu-select-screen');
     };
 
-    function renderTitleOpponents() {
-      const buttons = document.querySelectorAll('#title-opponent-grid .opp-select-btn');
+    window.openOnlineRoomScreen = function () {
+      AudioFX.unlock();
+      AudioFX.tap();
+      hideOnlineBanner();
+      showScreen('online-room-screen');
+    };
+
+    window.returnToTitleScreen = function () {
+      AudioFX.tap();
+      showScreen('title-screen');
+    };
+
+    window.leaveOnlineScreenToTitle = async function () {
+      AudioFX.tap();
+      if (onlineState.active) {
+        await window.cancelOnlineRoom();
+      }
+      showScreen('title-screen');
+    };
+
+    function renderSelectAvatars() {
+      const seb = document.getElementById('select-avatar-sebastian');
+      const lup = document.getElementById('select-avatar-lupin');
+      const mor = document.getElementById('select-avatar-morgana');
+      if (seb) seb.innerHTML = SVG_ICONS.avatarSebastian();
+      if (lup) lup.innerHTML = SVG_ICONS.avatarLupin();
+      if (mor) mor.innerHTML = SVG_ICONS.avatarMorgana();
+    }
+
+    function renderCpuOpponents() {
+      const buttons = document.querySelectorAll('#cpu-opponent-grid .opp-select-btn');
       buttons.forEach(btn => {
         const key = btn.getAttribute('data-opp');
-        const active = (key === selectedCpuKey);
-        if (active) {
+        if (key === selectedCpuKey) {
           btn.classList.add('opp-card-selected');
           btn.classList.remove('border-slate-700/80');
         } else {
@@ -988,19 +1340,18 @@
       });
     }
 
-    window.selectOpponentFromTitle = function (key) {
+    window.selectOpponent = function (key) {
       if (!OPPONENTS[key]) return;
       AudioFX.tap();
       selectedCpuKey = key;
-      renderTitleOpponents();
+      renderCpuOpponents();
     };
 
-    window.startCpuMatchFromTitle = function () {
+    window.startCpuMatchFromSelect = function () {
       AudioFX.unlock();
       AudioFX.start();
       onlineState.active = false;
-      document.getElementById('title-screen').style.display = 'none';
-      document.getElementById('game-screen').style.display = 'flex';
+      showScreen('game-screen');
       document.getElementById('header-cpu-select').classList.remove('hidden');
       document.getElementById('header-room-badge').classList.add('hidden');
       document.getElementById('header-cpu-select').value = selectedCpuKey;
@@ -1009,7 +1360,7 @@
 
     window.switchCpuFromHeader = function (key) {
       selectedCpuKey = key;
-      renderTitleOpponents();
+      renderCpuOpponents();
       startNewCpuMatch();
     };
 
@@ -1032,7 +1383,7 @@
       AudioFX.unlock();
       AudioFX.tap();
       if (!fbReady || !fbUser) {
-        showOnlineBanner('Firebaseへの接続が完了していません。HTML内の DEFAULT_FIREBASE_CONFIG を確認してください。', true);
+        showOnlineBanner('Firebaseへの接続が完了していません。しばらくお待ちください。', true);
         return;
       }
 
@@ -1109,7 +1460,7 @@
       AudioFX.unlock();
       AudioFX.tap();
       if (!fbReady || !fbUser) {
-        showOnlineBanner('Firebaseへの接続が完了していません。HTML内の DEFAULT_FIREBASE_CONFIG を確認してください。', true);
+        showOnlineBanner('Firebaseへの接続が完了していません。しばらくお待ちください。', true);
         return;
       }
 
@@ -1167,7 +1518,7 @@
       AudioFX.tap();
       if (!onlineState.roomCode) return;
       copyTextToClipboard(onlineState.roomCode);
-      showOnlineBanner(`📋 合言葉「${onlineState.roomCode}」をコピーしました！`);
+      showOnlineBanner(`合言葉「${onlineState.roomCode}」をコピーしました。`);
     };
 
     window.copyInviteUrl = function () {
@@ -1176,7 +1527,7 @@
       const url = new URL(window.location.href);
       url.searchParams.set('room', onlineState.roomCode);
       copyTextToClipboard(url.toString());
-      showOnlineBanner(`🔗 招待URL（合言葉: ${onlineState.roomCode}）をコピーしました！`);
+      showOnlineBanner(`招待URL（合言葉: ${onlineState.roomCode}）をコピーしました。`);
     };
 
     function copyTextToClipboard(text) {
@@ -1213,10 +1564,10 @@
           if (onlineState.active) {
             onlineState.active = false;
             if (onlineState.unsub) { onlineState.unsub(); onlineState.unsub = null; }
-            document.getElementById('game-screen').style.display = 'none';
-            document.getElementById('title-screen').style.display = 'flex';
+            document.getElementById('result-modal').classList.add('hidden');
             document.getElementById('online-lobby-box').classList.add('hidden');
             document.getElementById('online-entry-box').classList.remove('hidden');
+            showScreen('online-room-screen');
             showOnlineBanner('相手が退室したためルームが解散されました。', true);
           }
           return;
@@ -1232,14 +1583,13 @@
     async function handleOnlineRoomSnapshot(data) {
       if (data.status === 'waiting') return;
 
-      // Transition from Lobby to Game Screen when guest joins
+      // Transition from Room Screen to Game Screen when guest joins
       const gameScreen = document.getElementById('game-screen');
       if (gameScreen.style.display !== 'flex') {
         AudioFX.start();
-        document.getElementById('title-screen').style.display = 'none';
         document.getElementById('online-lobby-box').classList.add('hidden');
         document.getElementById('online-entry-box').classList.remove('hidden');
-        gameScreen.style.display = 'flex';
+        showScreen('game-screen');
         document.getElementById('header-cpu-select').classList.add('hidden');
         document.getElementById('header-room-badge').classList.remove('hidden');
         document.getElementById('header-room-code').textContent = data.roomCode;
@@ -1289,7 +1639,7 @@
       const oppHp = isHost ? data.guestHp : data.hostHp;
       const iAmLead = (data.leadRole === onlineState.role);
 
-      // Anti-cheat stage 2: If I am parent and defender just submitted reaction, publish my actualCard to `reveal`!
+      // Anti-cheat stage 2: If I am parent and defender just submitted reaction, publish my actualCard to `reveal`
       if (iAmLead && data.phase === 'react' && data.reaction && !data.reveal) {
         const roundKey = `T${data.turn}_${data.leadRole}`;
         if (onlineState.publishingRevealKey === roundKey) return;
@@ -1329,10 +1679,10 @@
         } else {
           const rematchBtn = document.getElementById('result-rematch-btn');
           if (onlineState.rematchRequestedByMe) {
-            rematchBtn.textContent = '⏳ 相手の再戦承諾待ち...';
+            rematchBtn.textContent = '相手の再戦承諾待ち...';
             rematchBtn.disabled = true;
           } else if ((isHost && data.rematchGuest) || (!isHost && data.rematchHost)) {
-            rematchBtn.textContent = '⚔️ 相手が再戦希望！（承諾する）';
+            rematchBtn.textContent = '相手が再戦希望（承諾する）';
           }
         }
         return;
@@ -1375,14 +1725,14 @@
           document.getElementById('cpu-speech').textContent = '「あなたのターンです。手札から1枚伏せて宣言してください。」';
           if (prevPhase !== 'player_lead' || prevTurn !== data.turn) {
             game.ui.selectedHandIndex = null;
-            showTurnToast('player', '🎭 YOUR TURN — あなたのターン！');
+            showTurnToast('player', 'YOUR TURN — あなたのターン');
           }
         } else {
           game.phase = 'cpu_turn';
           game.ui.selectedHandIndex = null;
           document.getElementById('cpu-speech').textContent = '「対戦相手が伏せるカードと宣言を考えています……」';
           if (prevPhase !== 'cpu_turn' || prevTurn !== data.turn) {
-            showTurnToast('cpu', '👤 ENEMY TURN — 相手のターン');
+            showTurnToast('cpu', 'ENEMY TURN — 相手のターン');
           }
         }
       } else if (data.phase === 'react') {
@@ -1398,10 +1748,10 @@
           game.phase = 'cpu_turn';
           document.getElementById('cpu-speech').textContent = `「あなたの『${dStr}』宣言に対し、相手がオープンかダウトか考えています……」`;
           if (prevPhase !== 'cpu_turn') {
-            showTurnToast('cpu', '👤 ENEMY TURN — 相手の選択待ち');
+            showTurnToast('cpu', 'ENEMY TURN — 相手の選択待ち');
           }
         } else if (data.reaction) {
-          // Defender already submitted open/doubt; keep locked in 'resolving' until parent publishes 'reveal'
+          // Keep locked in 'resolving' until parent publishes 'reveal' (prevents double-open bug)
           game.field.leadCard = { id: 'hidden_placeholder', kind: 'hidden' };
           game.field.respCard = data.reaction.defenderCard || null;
           game.field.respRevealed = false;
@@ -1418,7 +1768,7 @@
           document.getElementById('cpu-speech').textContent = `「これは『${dStr}』だ！ 勝負するか、ダウトするか選べ！」`;
           if (prevPhase !== 'player_react') {
             game.ui.selectedHandIndex = null;
-            showTurnToast('player', '🎭 YOUR TURN — オープンかダウトを選択！');
+            showTurnToast('player', 'YOUR TURN — オープンかダウトを選択');
           }
         }
       }
@@ -1428,8 +1778,8 @@
 
     function resolveOnlineDoubtReveal(data, doubter) {
       const callerLabel = doubter === 'player'
-        ? '🎭 あなたがダウトを宣言！'
-        : '👤 対戦相手がダウトを宣言！';
+        ? 'あなたがダウトを宣言！'
+        : '対戦相手がダウトを宣言！';
 
       triggerDoubtCutin(callerLabel);
 
@@ -1453,11 +1803,11 @@
             triggerScreenShake();
             if (doubter === 'player') {
               newMyHp = Math.max(0, newMyHp - 2);
-              showResultBanner('🃏 道化の罠発動！ あなたに 2 ダメージ！', 'red');
+              showResultBanner('道化師の罠発動！ あなたに 2 ダメージ！', 'red');
             } else {
               newOppHp = Math.max(0, newOppHp - 2);
               game.stats.bluffWin++;
-              showResultBanner('🃏 道化の罠成功！ 相手に 2 ダメージ！', 'gold');
+              showResultBanner('道化師の罠成功！ 相手に 2 ダメージ！', 'gold');
             }
           } else if (isTruth) {
             AudioFX.hit();
@@ -1478,7 +1828,7 @@
             } else {
               newOppHp = Math.max(0, newOppHp - 1);
               game.stats.doubtWin++;
-              showResultBanner('🚨 ダウト成功！ 相手の嘘を見破り 1 ダメージ！', 'gold');
+              showResultBanner('ダウト成功！ 相手の嘘を見破り 1 ダメージ！', 'gold');
             }
           }
 
@@ -1666,14 +2016,14 @@
       refillHandsCpu();
       document.getElementById('cpu-speech').textContent = op.lines.start;
       renderUI();
-      showTurnToast('player', '🎭 YOUR TURN — あなたのターン！');
+      showTurnToast('player', 'YOUR TURN — あなたのターン');
     };
 
     /* ---------- UI Rendering Helpers ---------- */
     function renderHearts(hp) {
       let s = '';
       for (let i = 0; i < 5; i++) {
-        s += i < hp ? '❤️' : '🖤';
+        s += i < hp ? SVG_ICONS.heartFull : SVG_ICONS.heartEmpty;
       }
       return s;
     }
@@ -1684,22 +2034,23 @@
         const theme = card.id === 'assassin'
           ? 'border-rose-500/85 bg-gradient-to-b from-rose-950/85 to-slate-950 text-rose-200'
           : card.id === 'mirror'
-          ? 'border-sky-400/85 bg-gradient-to-b from-sky-950/85 to-slate-950 text-sky-200'
+          ? 'border-purple-400/85 bg-gradient-to-b from-purple-950/90 to-slate-950 text-purple-200'
           : 'border-amber-400/85 bg-gradient-to-b from-amber-950/85 to-slate-950 text-amber-200';
         const pillTheme = card.id === 'assassin'
           ? 'bg-rose-500/25 text-rose-200 border-rose-500/50'
           : card.id === 'mirror'
-          ? 'bg-sky-500/25 text-sky-200 border-sky-400/50'
+          ? 'bg-purple-500/25 text-purple-200 border-purple-400/50'
           : 'bg-amber-500/25 text-amber-200 border-amber-400/50';
+        const iconFn = SVG_ICONS[card.iconKey] || SVG_ICONS.specialJester;
 
         return `
           <div class="w-full h-full rounded-xl border-2 ${theme} p-1.5 flex flex-col justify-between shadow-md overflow-hidden">
             <div class="flex items-center justify-between gap-1">
-              <span class="${isSmall ? 'text-xs' : 'text-sm'} leading-none">${card.icon}</span>
+              <span class="shrink-0">${iconFn(isSmall ? 'w-3.5 h-3.5' : 'w-4 h-4')}</span>
               <span class="px-1 py-0.5 rounded border ${pillTheme} text-[8px] sm:text-[9px] font-black leading-none">${card.badge}</span>
             </div>
-            <div class="text-center my-auto">
-              <div class="${isSmall ? 'text-xl' : 'text-2xl sm:text-3xl'} leading-none">${card.icon}</div>
+            <div class="flex flex-col items-center justify-center text-center my-auto">
+              ${iconFn(isSmall ? 'w-9 h-9' : 'w-11 h-11 sm:w-14 sm:h-14')}
               <div class="${isSmall ? 'text-[10px]' : 'text-xs sm:text-sm'} font-black mt-0.5 tracking-tight">${card.name}</div>
             </div>
             <div class="text-center rounded bg-black/55 border border-white/10 py-0.5 px-1 text-[8px] sm:text-[10px] font-bold truncate">
@@ -1710,11 +2061,12 @@
       }
 
       const isHigh = card.power >= 8;
+      const suitFn = SVG_ICONS[card.suitKey] || SVG_ICONS.suitSpade;
       return `
         <div class="w-full h-full rounded-xl border-2 ${isHigh ? 'border-[#d4af37] bg-gradient-to-b from-amber-950/50 to-slate-950' : 'border-amber-500/55 bg-gradient-to-b from-slate-800 to-slate-950'} p-1.5 flex flex-col justify-between shadow-md overflow-hidden">
           <div class="flex items-center justify-between text-[10px] sm:text-xs font-black text-[#f3e5ab]">
             <span>${card.name}</span>
-            <span class="opacity-85">${card.suit}</span>
+            <span class="opacity-85 text-[#d4af37]">${suitFn(isSmall ? 'w-3 h-3' : 'w-3.5 h-3.5')}</span>
           </div>
           <div class="text-center my-auto">
             <div class="${isSmall ? 'text-2xl' : 'text-3xl sm:text-4xl'} font-black text-[#f3e5ab] leading-none">${card.name}</div>
@@ -1735,7 +2087,7 @@
       if (!revealed) {
         el.className = 'w-[74px] h-[102px] sm:w-[96px] sm:h-[134px] rounded-xl card-back flex flex-col items-center justify-center p-1.5 text-center';
         el.innerHTML = `
-          <span class="text-xl sm:text-2xl relative z-10">🂠</span>
+          ${SVG_ICONS.cardBackEmblem}
           ${declaredStr ? `<span class="mt-1.5 px-1.5 py-0.5 rounded bg-slate-950/95 border border-[#d4af37] text-[10px] sm:text-xs font-black text-[#f3e5ab] relative z-10 max-w-full truncate">「${declaredStr}」</span>` : ''}
         `;
         return;
@@ -1751,34 +2103,36 @@
       document.getElementById('turn-counter').textContent = game.turn;
       document.getElementById('deck-rem').textContent = game.deck.length;
       document.getElementById('grave-rem').textContent = game.grave.length;
-
+      const avatarBox = document.getElementById('cpu-avatar-box');
       if (isOnline) {
-        document.getElementById('cpu-avatar-box').textContent = '👤';
+        avatarBox.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-950 border-2 border-sky-400/80 p-0.5 flex items-center justify-center shrink-0 shadow-inner';
+        avatarBox.innerHTML = SVG_ICONS.avatarFriend();
         document.getElementById('cpu-name-label').textContent = '対戦相手 (フレンド)';
         document.getElementById('cpu-style-badge').textContent = onlineState.role === 'host' ? 'ゲスト' : 'ホスト';
-        document.getElementById('player-name-label').textContent = `🎭 あなた (${onlineState.role === 'host' ? 'ホスト' : 'ゲスト'})`;
+        document.getElementById('player-name-label').textContent = `あなた (${onlineState.role === 'host' ? 'ホスト' : 'ゲスト'})`;
       } else {
-        document.getElementById('cpu-avatar-box').textContent = op.avatar;
+        avatarBox.className = `w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-950 border-2 ${op.avatarBorder || 'border-[#d4af37]'} p-0.5 flex items-center justify-center shrink-0 shadow-inner`;
+        avatarBox.innerHTML = SVG_ICONS[op.avatarKey]();
         document.getElementById('cpu-name-label').textContent = op.name;
         document.getElementById('cpu-style-badge').textContent = op.style;
-        document.getElementById('player-name-label').textContent = '🎭 あなた';
+        document.getElementById('player-name-label').textContent = 'あなた';
       }
 
       document.getElementById('cpu-hearts').innerHTML = renderHearts(game.cpu.hp);
       document.getElementById('cpu-hp-text').textContent = `(${game.cpu.hp}/5)`;
       const oppCardsCount = isOnline ? game.cpu.handCount : game.cpu.hand.length;
-      document.getElementById('cpu-hand-count').textContent = `♦×${oppCardsCount}`;
+      document.getElementById('cpu-hand-count').textContent = `手札 ${oppCardsCount}枚`;
 
       const cpuFirstBadge = document.getElementById('cpu-first-badge');
       const playerRoleBadge = document.getElementById('player-role-badge');
       if (game.lead === 'cpu') {
         cpuFirstBadge.classList.remove('hidden');
         playerRoleBadge.className = 'px-2 py-0.5 rounded-md bg-slate-800 border border-slate-600 text-slate-300 text-[10px] sm:text-xs font-extrabold';
-        playerRoleBadge.textContent = '🛡️ 後攻 (子)';
+        playerRoleBadge.textContent = '後攻 (子)';
       } else {
         cpuFirstBadge.classList.add('hidden');
         playerRoleBadge.className = 'px-2 py-0.5 rounded-md bg-[#d4af37] text-[#0b0f19] text-[10px] sm:text-xs font-black';
-        playerRoleBadge.textContent = '⚡ 先攻 (親)';
+        playerRoleBadge.textContent = '先攻 (親)';
       }
 
       const turnBar = document.getElementById('turn-indicator-bar');
@@ -1797,7 +2151,7 @@
       if (activeOwner === 'player') {
         turnBar.className = 'w-full shrink-0 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 border-2 transition-all duration-300 bg-gradient-to-r from-amber-500/25 via-emerald-500/20 to-amber-500/25 border-[#f3e5ab]';
         turnTitle.className = 'text-xs sm:text-base font-black text-[#f3e5ab] whitespace-nowrap';
-        turnTitle.textContent = '🎭 あなたのターン';
+        turnTitle.textContent = 'あなたのターン';
         turnBadge.className = 'px-2 py-0.5 rounded-md bg-slate-950/90 border border-emerald-400/60 text-[10px] sm:text-xs font-extrabold text-emerald-300 truncate';
         turnBadge.textContent = game.phase === 'player_lead' ? '伏せる札を選んで宣言' : '札を選んでオープン or ダウト';
 
@@ -1806,7 +2160,7 @@
       } else if (activeOwner === 'cpu') {
         turnBar.className = 'w-full shrink-0 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 border-2 transition-all duration-300 bg-gradient-to-r from-rose-600/30 via-fuchsia-600/25 to-rose-600/30 border-rose-400';
         turnTitle.className = 'text-xs sm:text-base font-black text-rose-200 whitespace-nowrap';
-        turnTitle.textContent = isOnline ? '👤 相手のターン' : '🎩 相手のターン';
+        turnTitle.textContent = '相手のターン';
         turnBadge.className = 'px-2 py-0.5 rounded-md bg-slate-950/90 border border-rose-400/60 text-[10px] sm:text-xs font-extrabold text-rose-300 truncate';
         turnBadge.textContent = isOnline ? '相手の操作待ち...' : 'CPU思考中...';
 
@@ -1815,7 +2169,7 @@
       } else {
         turnBar.className = 'w-full shrink-0 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 border-2 transition-all duration-300 bg-slate-800/90 border-amber-500/50';
         turnTitle.className = 'text-xs sm:text-base font-black text-amber-300 whitespace-nowrap';
-        turnTitle.textContent = '⚔️ 勝敗判定中';
+        turnTitle.textContent = '勝敗判定中';
         turnBadge.className = 'px-2 py-0.5 rounded-md bg-slate-950/90 border border-amber-400/50 text-[10px] sm:text-xs font-extrabold text-amber-200 truncate';
         turnBadge.textContent = 'カード公開';
 
@@ -1878,19 +2232,19 @@
       const selCard = game.ui.selectedHandIndex !== null ? game.player.hand[game.ui.selectedHandIndex] : null;
       if (selCard && game.phase === 'player_react') {
         guideEl.className = 'w-full rounded-lg bg-slate-950 border border-[#d4af37] px-2.5 py-1 text-[11px] sm:text-xs font-bold text-[#f3e5ab] truncate';
-        guideEl.textContent = `⚔️ 勝負札セット完了：【${formatDeclareText(selCard)}】で「⚔️ オープン！」を押して勝負`;
+        guideEl.textContent = `勝負札セット完了：【${formatDeclareText(selCard)}】で「オープン！」を押して勝負`;
       } else if (selCard) {
         guideEl.className = 'w-full rounded-lg bg-slate-950 border border-[#d4af37] px-2.5 py-1 text-[11px] sm:text-xs font-bold text-[#f3e5ab] truncate';
-        guideEl.textContent = `✨ 選択中：${selCard.desc}`;
+        guideEl.textContent = `選択中：${selCard.desc}`;
       } else if (game.phase === 'player_lead') {
         guideEl.className = 'w-full rounded-lg bg-slate-950/90 border border-sky-400/45 px-2.5 py-1 text-[11px] sm:text-xs font-bold text-[#38bdf8] truncate';
-        guideEl.textContent = '💡 下の手札から伏せて出すカードを1枚タップしてください';
+        guideEl.textContent = '下の手札から伏せて出すカードを1枚タップしてください';
       } else if (game.phase === 'player_react') {
         guideEl.className = 'w-full rounded-lg bg-slate-950/90 border border-amber-400/55 px-2.5 py-1 text-[11px] sm:text-xs font-bold text-[#f3e5ab] truncate';
-        guideEl.textContent = '💡 勝負するなら手札を1枚タップして「⚔️ オープン！」／嘘なら「🚨 ダウト！」';
+        guideEl.textContent = '勝負するなら手札を1枚タップして「オープン！」／嘘なら「ダウト！」';
       } else {
         guideEl.className = 'w-full rounded-lg bg-slate-950/80 border border-slate-700 px-2.5 py-1 text-[11px] sm:text-xs font-semibold text-slate-400 truncate';
-        guideEl.textContent = '⏳ 相手の行動を確認中...';
+        guideEl.textContent = '相手の行動を確認中...';
       }
 
       renderActionControls();
@@ -1904,11 +2258,11 @@
 
       if (game.phase === 'player_lead') {
         hintEl.textContent = selCard
-          ? `【${formatDeclareText(selCard)}】を伏せます。宣言を選んで確定！`
+          ? `【${formatDeclareText(selCard)}】を伏せます。宣言を選んで確定してください`
           : '下の手札から1枚タップして選択してください';
 
         const optionsHTML = CARD_DEFS.map(d => {
-          const label = d.kind === 'special' ? `${d.icon} ${d.name}（${d.pill}）` : `${d.name}（${d.pill}）`;
+          const label = d.kind === 'special' ? `${d.name}（${d.pill}）` : `数字 ${d.name}（${d.pill}）`;
           return `<option value="${d.id}" ${game.ui.declareSelectId === d.id ? 'selected' : ''}>${label}</option>`;
         }).join('');
 
@@ -1923,7 +2277,7 @@
             </div>
             <button type="button" onclick="confirmLeadDeclare()" ${!selCard ? 'disabled' : ''}
               class="w-full py-2 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#b59124] hover:brightness-110 text-[#0b0f19] font-black text-xs sm:text-sm shadow-lg transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-              🎴 カードを伏せて宣言する
+              カードを伏せて宣言する
             </button>
           </div>
         `;
@@ -1931,7 +2285,7 @@
         const dDef = getDef(game.field.declareId);
         const selLabel = selCard ? formatDeclareText(selCard) : '';
         hintEl.textContent = selCard
-          ? `【${selLabel}】をセット中！「⚔️ オープン！」で双方を公開します`
+          ? `【${selLabel}】をセット中。「オープン！」で双方を公開します`
           : `相手は「${formatDeclareText(dDef)}」と宣言！手札を選んでオープンかダウト`;
 
         box.innerHTML = `
@@ -1942,11 +2296,11 @@
                   ? 'bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#d4af37] hover:brightness-110 text-[#0b0f19] border-2 border-white/70 shadow-[0_0_20px_rgba(212,175,55,0.65)] cursor-pointer'
                   : 'bg-slate-800/90 border border-slate-600 text-slate-400 opacity-60 cursor-not-allowed'
               }">
-              ${selCard ? `⚔️ オープン！（${selLabel}で勝負）` : '🃏 手札を選んでオープン'}
+              ${selCard ? `オープン！（${selLabel}で勝負）` : '手札を選んでオープン'}
             </button>
             <button type="button" onclick="chooseDoubtNow()"
               class="col-span-2 py-2.5 px-2 rounded-xl bg-gradient-to-r from-rose-600/55 to-rose-500/35 hover:from-rose-600/75 hover:to-rose-500/55 border-2 border-rose-500 text-rose-100 font-black text-xs sm:text-sm shadow-lg transition cursor-pointer">
-              🚨 ダウト！
+              ダウト！
             </button>
           </div>
         `;
@@ -1956,14 +2310,14 @@
           : `${OPPONENTS[game.cpu.key].name}が手を考えています...`;
         box.innerHTML = `
           <div class="w-full py-2.5 px-3 rounded-xl bg-slate-950/90 border border-rose-500/45 text-center text-xs sm:text-sm font-extrabold text-rose-300 animate-pulse">
-            ⏳ 相手の行動を待っています...
+            相手の行動を待っています...
           </div>
         `;
       } else {
         hintEl.textContent = 'カードを公開して結果を判定しています...';
         box.innerHTML = `
           <div class="w-full py-2.5 px-3 rounded-xl bg-slate-950/90 border border-amber-500/45 text-center text-xs sm:text-sm font-extrabold text-[#f3e5ab]">
-            ⚔️ 判定中...
+            判定中...
           </div>
         `;
       }
@@ -2022,7 +2376,7 @@
           console.error('Online declare error:', err);
         }
       } else {
-        showTurnToast('cpu', '🎩 ENEMY TURN — 相手のターン');
+        showTurnToast('cpu', 'ENEMY TURN — 相手のターン');
         pendingTimer = setTimeout(runCpuReactTurn, 850);
       }
     };
@@ -2138,7 +2492,7 @@
       AudioFX.place();
       document.getElementById('cpu-speech').textContent = (declareId === card.id) ? op.lines.truth(dStr) : op.lines.bluff(dStr);
       renderUI();
-      showTurnToast('player', '🎭 YOUR TURN — あなたのターン！');
+      showTurnToast('player', 'YOUR TURN — あなたのターン');
     }
 
     function runCpuReactTurn() {
@@ -2254,8 +2608,8 @@
     function resolveDoubtBattleCpu(doubter) {
       const op = OPPONENTS[game.cpu.key];
       const callerLabel = doubter === 'player'
-        ? '🎭 あなたがダウトを宣言！'
-        : `${op.avatar} ${op.name}がダウトを宣言！`;
+        ? 'あなたがダウトを宣言！'
+        : `${op.name}がダウトを宣言！`;
 
       triggerDoubtCutin(callerLabel);
 
@@ -2276,13 +2630,13 @@
             triggerScreenShake();
             if (doubter === 'player') {
               game.player.hp = Math.max(0, game.player.hp - 2);
-              document.getElementById('cpu-speech').textContent = '「ふふ、道化の罠にかかりましたね！ 2ダメージです！」';
-              showResultBanner('🃏 道化の罠発動！ あなたに 2 ダメージ！', 'red');
+              document.getElementById('cpu-speech').textContent = '「ふふ、道化師の罠にかかりましたね！ 2ダメージです！」';
+              showResultBanner('道化師の罠発動！ あなたに 2 ダメージ！', 'red');
             } else {
               game.cpu.hp = Math.max(0, game.cpu.hp - 2);
               game.stats.bluffWin++;
-              document.getElementById('cpu-speech').textContent = '「なっ……！？ 道化の罠だったとは……！」';
-              showResultBanner('🃏 道化の罠成功！ 相手に 2 ダメージ！', 'gold');
+              document.getElementById('cpu-speech').textContent = '「なっ……！？ 道化師の罠だったとは……！」';
+              showResultBanner('道化師の罠成功！ 相手に 2 ダメージ！', 'gold');
             }
           } else if (isTruth) {
             AudioFX.hit();
@@ -2307,7 +2661,7 @@
               game.cpu.hp = Math.max(0, game.cpu.hp - 1);
               game.stats.doubtWin++;
               document.getElementById('cpu-speech').textContent = op.lines.doubtWin;
-              showResultBanner('🚨 ダウト成功！ 相手の嘘を見破り 1 ダメージ！', 'gold');
+              showResultBanner('ダウト成功！ 相手の嘘を見破り 1 ダメージ！', 'gold');
             }
           }
 
@@ -2319,37 +2673,37 @@
 
     function compareCards(pCard, cCard) {
       if (pCard.id === 'mirror' || cCard.id === 'mirror') {
-        return { winner: 'draw', reason: '🪞 鏡が相手をコピーし強制引き分け！' };
+        return { winner: 'draw', reason: '鏡が相手をコピーし強制引き分け！' };
       }
       if (pCard.id === 'jester' && cCard.id === 'jester') {
-        return { winner: 'draw', reason: '🃏 道化同士で引き分け！' };
+        return { winner: 'draw', reason: '道化師同士で引き分け！' };
       }
       if (pCard.id === 'jester') {
-        return { winner: 'cpu', reason: '🃏 道化は正面勝負で無力…敗北！' };
+        return { winner: 'cpu', reason: '道化師は正面勝負で無力…敗北！' };
       }
       if (cCard.id === 'jester') {
-        return { winner: 'player', reason: '🃏 相手の道化を正面勝負で撃破！' };
+        return { winner: 'player', reason: '相手の道化師を正面勝負で撃破！' };
       }
       if (pCard.id === 'assassin' && cCard.id === 'assassin') {
-        return { winner: 'draw', reason: '🗡️ 暗殺者同士の相打ちで引き分け！' };
+        return { winner: 'draw', reason: '暗殺者同士の相打ちで引き分け！' };
       }
       if (pCard.id === 'assassin') {
         return (cCard.power >= 8)
-          ? { winner: 'player', reason: `🗡️ 暗殺成功！（${cCard.name}を撃破）` }
-          : { winner: 'cpu', reason: `🗡️ 暗殺失敗…（${cCard.name}に返り討ち）` };
+          ? { winner: 'player', reason: `暗殺成功！（${cCard.name}を撃破）` }
+          : { winner: 'cpu', reason: `暗殺失敗…（${cCard.name}に返り討ち）` };
       }
       if (cCard.id === 'assassin') {
         return (pCard.power >= 8)
-          ? { winner: 'cpu', reason: `🗡️ 相手の暗殺者に${pCard.name}を暗殺された！` }
-          : { winner: 'player', reason: `🗡️ 相手の暗殺者を${pCard.name}で返り討ち！` };
+          ? { winner: 'cpu', reason: `相手の暗殺者に${pCard.name}を暗殺された！` }
+          : { winner: 'player', reason: `相手の暗殺者を${pCard.name}で返り討ち！` };
       }
       if (pCard.power > cCard.power) {
-        return { winner: 'player', reason: `⚔️ 数値勝負勝利！（${pCard.name} ＞ ${cCard.name}）` };
+        return { winner: 'player', reason: `数値勝負勝利！（${pCard.name} ＞ ${cCard.name}）` };
       }
       if (cCard.power > pCard.power) {
-        return { winner: 'cpu', reason: `⚔️ 数値勝負敗北…（${pCard.name} ＜ ${cCard.name}）` };
+        return { winner: 'cpu', reason: `数値勝負敗北…（${pCard.name} ＜ ${cCard.name}）` };
       }
-      return { winner: 'draw', reason: `⚔️ 同値（${pCard.name} ＝ ${cCard.name}）で引き分け！` };
+      return { winner: 'draw', reason: `同値（${pCard.name} ＝ ${cCard.name}）で引き分け！` };
     }
 
     function resolveShowdownBattleCpu() {
@@ -2413,11 +2767,11 @@
       if (game.lead === 'player') {
         game.phase = 'player_lead';
         renderUI();
-        showTurnToast('player', '🎭 YOUR TURN — あなたのターン！');
+        showTurnToast('player', 'YOUR TURN — あなたのターン');
       } else {
         game.phase = 'cpu_turn';
         renderUI();
-        showTurnToast('cpu', '🎩 ENEMY TURN — 相手のターン');
+        showTurnToast('cpu', 'ENEMY TURN — 相手のターン');
         pendingTimer = setTimeout(runCpuLeadTurn, 900);
       }
     }
@@ -2433,7 +2787,7 @@
       const rematchBtn = document.getElementById('result-rematch-btn');
 
       rematchBtn.disabled = false;
-      rematchBtn.textContent = isOnline ? '🔄 再戦する' : '🔄 もう一度戦う';
+      rematchBtn.textContent = isOnline ? '再戦する' : 'もう一度戦う';
 
       if (playerWon) {
         AudioFX.win();
@@ -2464,7 +2818,7 @@
         const field = onlineState.role === 'host' ? 'rematchHost' : 'rematchGuest';
         const btn = document.getElementById('result-rematch-btn');
         btn.disabled = true;
-        btn.textContent = '⏳ 相手の再戦承諾待ち...';
+        btn.textContent = '相手の再戦承諾待ち...';
         try {
           await updateDoc(getRoomDocRef(onlineState.roomCode), {
             [field]: true,
@@ -2525,9 +2879,9 @@
       document.getElementById('result-modal').classList.add('hidden');
       document.getElementById('rules-modal').classList.add('hidden');
       document.getElementById('deck-modal').classList.add('hidden');
-      document.getElementById('game-screen').style.display = 'none';
-      document.getElementById('title-screen').style.display = 'flex';
-      renderTitleOpponents();
+      document.getElementById('online-lobby-box').classList.add('hidden');
+      document.getElementById('online-entry-box').classList.remove('hidden');
+      showScreen('title-screen');
     }
 
     /* ---------- Rules & Deck Modals ---------- */
@@ -2545,7 +2899,7 @@
       grid.innerHTML = CARD_DEFS.map(def => {
         const inGrave = game.grave.filter(c => c.id === def.id).length;
         const rem = 2 - inGrave;
-        const label = def.kind === 'special' ? `${def.icon} ${def.name}` : `数値 ${def.name}`;
+        const label = def.kind === 'special' ? def.name : `数字 ${def.name}`;
         return `
           <div class="p-2 rounded-xl border ${rem === 0 ? 'border-slate-800 bg-slate-950/40 opacity-45' : 'border-amber-500/35 bg-slate-950'} text-center">
             <div class="text-xs font-extrabold text-[#f3e5ab]">${label}</div>
@@ -2562,7 +2916,10 @@
 
     /* ---------- Initial Boot ---------- */
     window.addEventListener('DOMContentLoaded', () => {
-      renderTitleOpponents();
+      syncAudioButtons();
+      renderSelectAvatars();
+      renderCpuOpponents();
+      showScreen('title-screen');
       initFirebase();
     });
   </script>
